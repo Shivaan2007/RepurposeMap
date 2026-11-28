@@ -82,10 +82,11 @@ exist.
 - Final TransE training (`search-dim128`, 4 epochs, Kaggle GPU) and the exactly-once locked-test evaluation — see "Final TransE result (locked test)" below and [ml/experiments/transe_stage_d_final_locked_test_c8997e9.json](ml/experiments/transe_stage_d_final_locked_test_c8997e9.json)
 - Sampled R-GCN validation search, final training and the single locked-test evaluation: result in [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md) and "Final R-GCN result (locked test)" above ([ml/experiments/rgcn_final_locked_test_ca9313b1.json](ml/experiments/rgcn_final_locked_test_ca9313b1.json))
 - Precomputed ranking serving for 5 diseases, 3 masked case studies in `case_studies/`, deployment on Render (API) and Vercel (frontend), see "Live demo"
+- Time-travel test (pre-registered): later PubMed/ClinicalTrials.gov evidence for top-ranked pairs that had none at the PrimeKG release date, against popularity and random baselines, see "Time-travel test" below and [`docs/TIME_TRAVEL_RESULTS.md`](docs/TIME_TRAVEL_RESULTS.md)
 
 **Not done / out of scope for V1**
 
-- Live model inference, the triage shortlist, the results page in the frontend, the time-travel test, the TxGNN comparison, expert review
+- Live model inference, the triage shortlist, the results page in the frontend, the TxGNN comparison, expert review
 
 **Planned**
 
@@ -177,6 +178,20 @@ The frozen sampled R-GCN (`rgcn-wide`, selected on validation only, trained once
 
 **Interpretation.** R-GCN scored above TransE on both MRR (0.0334 vs 0.0100) and Hits@10 (0.0622 vs 0.0161), so by the pre-registered rule it counts as an improvement over TransE on this split. The paired bootstrap in `docs/FINAL_RESULTS.md` §3 needs TransE's per-disease outcomes, which were not saved when TransE's locked test ran (only aggregate metrics were), and rerunning that evaluation was not authorised, so no significance interval is reported and the comparison with TransE rests on the point estimates alone, on 498 pairs from 100 diseases. Absolute performance is still weak: the true drug lands in the top 10 for about 6 in 100 held-out pairs. Against the path baseline, R-GCN's Hits@10 (0.0622) is below the path baseline's (0.0863) and its MRR is about equal (0.0334 vs 0.0333), but the path baseline ranks a smaller candidate set, so no ranking between them is claimed. This does not establish clinical efficacy for any candidate.
 
+### Time-travel test
+
+PrimeKG has no per-edge dates, so the test uses the snapshot's first release date (2022-04-25) as a cutoff and looks forward: among drug-disease pairs that the final R-GCN ranks in a disease's top 50 and that had no PubMed paper and no registered trial by that date, how often does one appear by 2026-11-28? It was pre-registered in [ml/TIME_TRAVEL_PROTOCOL.md](ml/TIME_TRAVEL_PROTOCOL.md) before any lookup, and covers 50 of the 100 locked-test diseases. Popularity (the same 50 highest-degree drugs for every disease) and random drug lists are the baselines.
+
+| Ranker | New pairs (no prior evidence) | Later evidence | Hit rate |
+|---|---|---|---|
+| **R-GCN** | 2,003 | 38 | **1.9%** |
+| Popularity | 2,099 | 27 | 1.3% |
+| Random | 2,249 | 12 | 0.5% |
+
+**Interpretation.** R-GCN's hit rate is higher than random's (difference +1.4 percentage points, 95% interval +0.5 to +2.4, disease-level paired bootstrap). Against popularity there is no evidence of a difference (+0.6 points, interval -0.3 to +1.6), so the test does not show that R-GCN finds more than a rule that simply picks well-connected drugs. Absolute rates are low: about 2 in 100 new pairs gain any later evidence. A hit is a co-mention in a PubMed title or abstract, or a registered trial. It is not evidence that the drug works, and none of this is a treatment suggestion.
+
+**Caveats.** 3.9% of pairs could not be looked up on ClinicalTrials.gov (HTTP 400 on long chemical names), above the protocol's 2% line, and unevenly across rankers (random 181, R-GCN 60, popularity 50 of 2,500 each). They are excluded as pre-registered, and a labelled sensitivity analysis that keeps them gives the same conclusions. One protocol amendment (quoting trial query names) was made and logged before any result was analysed. Names are matched as written in PrimeKG, with no synonyms. Full tables, the sensitivity analysis and the errors are in [`docs/TIME_TRAVEL_RESULTS.md`](docs/TIME_TRAVEL_RESULTS.md).
+
 ## Data
 
 ### PrimeKG (real dataset, local only)
@@ -187,7 +202,7 @@ The frozen sampled R-GCN (`rgcn-wide`, selected on validation only, trained once
 - **Retrieved:** 5 October 2026.
 - **SHA-256 (of `kg.csv`, 981,751,236 bytes):** `0a5a010fcd88dcec572a573d98c26c1c244a11567092b6161d3ded611cfb5c69`. Computed read-only (verified not to modify the file or its mtime); see `repurposemap.adapters.primekg.compute_file_fingerprint`. Recorded here, and in each benchmark result artifact, so a result can be tied to the exact bytes it was computed from.
 - **Dataverse release:** `kg.csv` (datafile 6180620) is present, with the same MD5 (`aac8191d4fbc5bf09cdf8c3c78b4e75f`), in dataset versions 1.0 (released 2022-04-25), 2.0 (2022-04-28) and 2.1 (2022-05-02). The local file's MD5 matches Dataverse's, checked on 2026-10-26. Details and the raw API output: [ml/provenance/primekg_provenance.json](ml/provenance/primekg_provenance.json), produced by `ml/scripts/fetch_primekg_provenance.py`.
-- **Snapshot/build date:** unknown. Dataverse reports release times, not when the graph was built, and the dataset record was created on 2021-07-12, so the content may predate the first release. It is recorded as `null`, and none of the release, create or download dates is used in its place. The 2022-04-25 first-release time is the cutoff proposed for the time-travel test: a release date, not a rebuilt past.
+- **Snapshot/build date:** unknown. Dataverse reports release times, not when the graph was built, and the dataset record was created on 2021-07-12, so the content may predate the first release. It is recorded as `null`, and none of the release, create or download dates is used in its place. The 2022-04-25 first-release time is the cutoff used for the time-travel test: a release date, not a rebuilt past.
 - **Not the same as the retrieval date:** 2026-10-05 above is when this copy was downloaded. The in-code `PrimeKGFingerprint.release_version` / `snapshot_build_date` stay `None` on purpose; they are hashed into every export fingerprint, so filling them would invalidate the recorded TransE result.
 - **Dataset terms:** not yet verified. The PrimeKG GitHub README says the code is MIT licensed, but dataset use is governed by separate terms. It also says each of the 20 integrated resources has its own license. Check those terms before redistributing any PrimeKG data.
 - **Citation:** Chandak P, Huang K, Zitnik M. Building a knowledge graph to enable precision medicine. *Scientific Data* 10, 67 (2023). https://doi.org/10.1038/s41597-023-01960-3
