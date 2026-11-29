@@ -3,8 +3,9 @@
 > **Status as of 2026-11-28:** R-GCN final training, the single locked-test evaluation, the serving export (5 diseases)
 > and the Render/Vercel deployment are done (`docs/FINAL_RESULTS.md`, README "Live demo", `docs/DEPLOY_RUNBOOK.md`).
 > The sections below that say these are "not started", "blocked" or "awaiting approval" are dated history from before
-> then. Still not built: the triage shortlist, a results page in the frontend, the time-travel test, the TxGNN
-> comparison, expert review, and explanation paths on the served rankings.
+> then. The pre-registered time-travel test has since been run too (`docs/TIME_TRAVEL_RESULTS.md`). Still not built:
+> the triage shortlist, a results page in the frontend, the TxGNN comparison, expert review, and explanation paths on
+> the served rankings.
 
 Status against PLAN.md's Core (Version 1) feature table and researcher
 workflow, as of the current repo state. Labels are honest, not aspirational:
@@ -23,7 +24,7 @@ available" rather than a fake result), or **Missing**.
 | Safety check | Done | Real openFDA + DailyMed adapters; `boxed_warning_present` and `contraindication_text` are surfaced in both the API response and `EvidencePanel`. |
 | Triage shortlist | Missing | No code combines model score + evidence + safety into one ranked list. `repurposemap.hypothesis.RepurposingHypothesis` is a typed placeholder for this, documented as not yet wired to the ranking path (`API.md`). Blocked on ranked candidates existing at all. |
 | Evidence brief | Partial (just added) | `EvidencePanel` now has a client-side "Download brief (Markdown)" button producing a Markdown research brief from the already-fetched evidence bundle. No PDF, BibTeX/RIS citation export, or CSV table export -- deliberately not built per current scope guidance (one lightweight format only). |
-| Results page | Missing | No page publishing Hits@10/MRR/AUPRC/time-travel results exists. Correctly blocked: this is a Phase 7 deliverable and the R-GCN results it would report don't exist yet. |
+| Results page | Missing | No page in the app publishes Hits@10/MRR/time-travel results. The results themselves exist and are in `docs/FINAL_RESULTS.md`, `docs/TIME_TRAVEL_RESULTS.md` and the README; only the in-app page is not built. |
 
 ## Researcher workflow (steps 1, 2, 5, 7 are "build first" per PLAN.md)
 
