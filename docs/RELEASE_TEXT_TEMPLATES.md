@@ -62,9 +62,10 @@ Replace the "In progress / not yet complete" block with:
 > **Completed (V1)**
 > - Sampled R-GCN validation search, final training and the single locked-test evaluation: result in [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md).
 > - Precomputed ranking serving for {{FILL: N}} diseases, masked case studies ({{FILL: N}}) in `case_studies/`, deployment on Render and Vercel.
+> - Time-travel test (pre-registered): result in [`docs/TIME_TRAVEL_RESULTS.md`](docs/TIME_TRAVEL_RESULTS.md).
 >
 > **Not done / out of scope for V1**
-> - Live model inference, the triage shortlist, the results page in the frontend, the time-travel test, the TxGNN comparison, expert review.
+> - Live model inference, the triage shortlist, the results page in the frontend, the TxGNN comparison, expert review.
 
 ---
 
@@ -82,7 +83,7 @@ Replace the "In progress / not yet complete" block with:
 \resumeItem{Added typed evidence and safety lookups against PubMed, ClinicalTrials.gov, openFDA, DailyMed and Open Targets, a FastAPI + OpenAPI backend, and a React/TypeScript research workspace, with CI, mocked-network tests and a deployed demo ({{FILL: URL}})}
 \resumeItem{Ran {{FILL: N}} masked case studies: removed a known indication from the model's message-passing graph at inference time and checked where it ranks ({{FILL: ranks}}); the weights were not retrained, so this is a weaker check than a retrain-and-replay}
 ```
-Do not add the time-travel bullet, the expert-review bullet or any TxGNN claim: none was run. **Case-study limitation to state wherever case studies are cited:** `ml/scripts/run_case_study.py` masks the known edge when encoding, but the weights were trained with that edge, and PLAN.md's version (delete the edge, retrain, re-rank) was not run.
+The time-travel test has now been run (`docs/TIME_TRAVEL_RESULTS.md`): a bullet for it may be added with the real numbers, and must not say the R-GCN beats the popularity baseline, because the interval includes zero. Do not add the expert-review bullet or any TxGNN claim: none was run. **Case-study limitation to state wherever case studies are cited:** `ml/scripts/run_case_study.py` masks the known edge when encoding, but the weights were trained with that edge, and PLAN.md's version (delete the edge, retrain, re-rank) was not run.
 
 ---
 
