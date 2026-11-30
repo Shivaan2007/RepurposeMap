@@ -96,3 +96,24 @@ were random-baseline drugs, so leaving them would have dropped pairs unevenly ac
 **Change:** `query.intr` and `query.cond` are sent as quoted phrases (`"<drug>"`, `"<disease>"`) for **every** pair of
 every ranker. PubMed already used quoted phrases. Nothing else changes. The trial cache was discarded and the trial
 lookups restarted under the quoted form. No result had been looked at.
+
+## Amendment 2 (2026-11-30, after the 50-disease result was known)
+
+**Reason:** the 50-disease result (`docs/TIME_TRAVEL_RESULTS.md`) could not separate R-GCN from the popularity baseline
+(difference +0.6 percentage points, interval -0.3 to +1.6). The owner asked for the test to be run on all 100 locked-test
+diseases. This decision was made **after** seeing that result, so it is stated here and not hidden.
+
+**Change:** the same test, with the same cutoff, rankers, queries, definitions and statistics, is run on all 100
+locked-test diseases (`sample_diseases(..., n=100)` returns every one). The 50 diseases already collected are reused as
+they are, and the other 50 are queried the same way.
+
+**Window end:** stays at **2026-11-28** for every disease, including the 50 collected later, so that no disease gets a
+longer window than another.
+
+**Reporting:** three analyses are reported, none replacing another:
+1. the original 50 diseases: the pre-registered result, unchanged;
+2. the 50 added diseases on their own, which were not seen when the extension was decided, so they are the cleaner check;
+3. all 100 diseases, as the extension, with the wording rules above applied to it.
+
+The original 50-disease result stays the pre-registered one. Because the extension was chosen after a result was known,
+a difference that appears only in analysis 3 is described as exploratory, not confirmatory.

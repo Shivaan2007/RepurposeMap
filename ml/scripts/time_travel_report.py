@@ -126,22 +126,97 @@ def render(summary: dict, as_of: str) -> str:
     return "\n".join(lines)
 
 
+def restrict(rankings: dict, *, include: set[str] | None = None, exclude: set[str] | None = None) -> dict:
+    """The same rankings file, keeping only the diseases in ``include`` and none of those in ``exclude``."""
+
+    keep = [
+        d for d in rankings["diseases"]
+        if (include is None or d["disease_id"] in include) and (exclude is None or d["disease_id"] not in exclude)
+    ]
+    return {**rankings, "n_diseases": len(keep), "diseases": keep}
+
+
+def render_extension(parts: dict[str, dict], as_of: str) -> str:
+    """Amendment 2: the original 50 diseases, the 50 added ones and all 100, each reported on its own."""
+
+    lines = [
+        "# Time-travel test: extension to all 100 locked-test diseases", "",
+        f"Protocol: `ml/TIME_TRAVEL_PROTOCOL.md`, Amendment 2 (2026-11-30). The extension was chosen **after** the 50-disease result was known. "
+        f"Cutoff {tt.CUTOFF}; later evidence counted through {as_of} for every disease. Top 50 drugs per ranker. "
+        "A hit is a co-mention in a PubMed title/abstract or a registered trial, not evidence that a drug works.", "",
+    ]
+    titles = {
+        "original": "Original 50 diseases (the pre-registered result)",
+        "added": "The 50 added diseases on their own (not seen when the extension was decided)",
+        "all": "All 100 diseases (exploratory: the extension was chosen after a result was known)",
+    }
+    for key in ("original", "added", "all"):
+        summary = parts[key]
+        lines += [f"## {titles[key]}", ""] + table(summary["methods"]) + [""]
+        for other in ("popularity", "random"):
+            c = summary["comparisons"][f"rgcn_minus_{other}"]
+            lines.append(f"- {verdict('rgcn', other, c)} Resamples used {c['resamples_used']}, dropped {c['resamples_dropped']}.")
+        sens = summary.get("sensitivity_trial_errors_as_zero")
+        if sens:
+            lines += ["", "Sensitivity (failed trial lookups counted as no trials, not the pre-registered rule):"]
+            for other in ("popularity", "random"):
+                c = sens["comparisons"][f"rgcn_minus_{other}"]
+                lines.append(f"- {verdict('rgcn', other, c)}")
+        lines.append("")
+    errors = {k: parts["all"]["methods"][k]["errors"] for k in METHODS}
+    total = sum(parts["all"]["methods"][k]["pairs"] for k in METHODS)
+    lines += [
+        "## Reading this result", "",
+        f"- Lookup errors over all 100 diseases: {sum(errors.values())} of {total} ranker-pairs "
+        f"(R-GCN {errors['rgcn']}, popularity {errors['popularity']}, random {errors['random']}), mostly HTTP 400 from ClinicalTrials.gov on long chemical names. "
+        "They are excluded, as pre-registered.",
+        "- Wording rules from the protocol apply to each analysis separately. A difference seen only in the 100-disease analysis is exploratory.",
+        "- Name matching uses PrimeKG's own names with no synonyms, and popular drugs gain papers faster over time, so popularity is a strong baseline.", "",
+    ]
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rankings", type=Path, required=True)
     parser.add_argument("--as-of", required=True)
-    parser.add_argument("--docs-output", type=Path, default=REPO / "docs" / "TIME_TRAVEL_RESULTS.md")
+    parser.add_argument("--docs-output", type=Path, default=None, help="default: docs/TIME_TRAVEL_RESULTS.md, or docs/TIME_TRAVEL_RESULTS_100.md with --original-rankings")
+    parser.add_argument(
+        "--original-rankings", type=Path, default=None,
+        help="Amendment 2: the original 50-disease rankings file. --rankings is then the 100-disease file, and three analyses are reported",
+    )
     args = parser.parse_args(argv)
+    if args.docs_output is None:
+        args.docs_output = REPO / "docs" / ("TIME_TRAVEL_RESULTS_100.md" if args.original_rankings else "TIME_TRAVEL_RESULTS.md")
     directory = args.rankings.parent
     rankings = json.loads(args.rankings.read_text())
-    summary = analyse(rankings, load_jsonl(directory / "pubmed_cache.jsonl"), load_jsonl(directory / "trials_cache.jsonl"))
-    summary["as_of"] = args.as_of
-    summary["sensitivity_trial_errors_as_zero"] = analyse(
-        rankings, load_jsonl(directory / "pubmed_cache.jsonl"), load_jsonl(directory / "trials_cache.jsonl"), trial_error_as_zero=True
-    )
-    (directory / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
-    args.docs_output.write_text(render(summary, args.as_of))
-    print(render(summary, args.as_of))
+    pubmed, trials = load_jsonl(directory / "pubmed_cache.jsonl"), load_jsonl(directory / "trials_cache.jsonl")
+
+    def full(subset: dict) -> dict:
+        summary = analyse(subset, pubmed, trials)
+        summary["as_of"] = args.as_of
+        summary["sensitivity_trial_errors_as_zero"] = analyse(subset, pubmed, trials, trial_error_as_zero=True)
+        return summary
+
+    if args.original_rankings is None:
+        summary = full(rankings)
+        (directory / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+        args.docs_output.write_text(render(summary, args.as_of))
+        print(render(summary, args.as_of))
+        return 0
+
+    original_ids = {d["disease_id"] for d in json.loads(args.original_rankings.read_text())["diseases"]}
+    parts = {
+        "original": full(restrict(rankings, include=original_ids)),
+        "added": full(restrict(rankings, exclude=original_ids)),
+        "all": full(rankings),
+    }
+    for key, part in parts.items():
+        part["n_diseases"] = len(restrict(rankings, include=original_ids if key == "original" else None, exclude=original_ids if key == "added" else None)["diseases"])
+    (directory / "summary_extension.json").write_text(json.dumps(parts, indent=1) + "\n")
+    text = render_extension(parts, args.as_of)
+    args.docs_output.write_text(text)
+    print(text)
     return 0
 
 
