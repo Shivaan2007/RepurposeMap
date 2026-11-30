@@ -52,3 +52,7 @@ colab_upload_bundle/
 
 # Local-only marker written by scripts/post_checkpoint.py before the one locked-test evaluation
 ml/results/.rgcn_locked_test_started
+
+# Time-travel raw lookups: large, and the counts change over time. The summary and results are tracked.
+ml/results/time_travel/*.jsonl
+ml/results/time_travel/rankings.json
