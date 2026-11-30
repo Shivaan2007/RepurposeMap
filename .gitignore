@@ -56,3 +56,4 @@ ml/results/.rgcn_locked_test_started
 # Time-travel raw lookups: large, and the counts change over time. The summary and results are tracked.
 ml/results/time_travel/*.jsonl
 ml/results/time_travel/rankings.json
+ml/results/time_travel/rankings_100.json

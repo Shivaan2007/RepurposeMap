@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from repurposemap.evidence.clinicaltrials import ClinicalTrialsRequestError
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
@@ -98,3 +99,21 @@ def test_extension_report_has_the_three_analyses_and_the_exploratory_warning():
     text = report.render_extension({"original": summary, "added": summary, "all": summary}, "2026-11-28")
     assert "Original 50 diseases" in text and "50 added diseases" in text and "All 100 diseases" in text
     assert "exploratory" in text and "Amendment 2" in text
+
+
+def test_a_rejected_query_is_not_retried_but_a_rate_limit_is():
+    sleeps, calls = [], []
+
+    def rejected():
+        calls.append(1)
+        raise ClinicalTrialsRequestError("bad name", status=400)
+
+    assert "error" in collect._with_retries(rejected, sleeps.append) and len(calls) == 1 and sleeps == []
+
+    calls.clear()
+
+    def limited():
+        calls.append(1)
+        raise ClinicalTrialsRequestError("slow down", status=429, retry_after="1")
+
+    assert "error" in collect._with_retries(limited, sleeps.append) and len(calls) == collect.RETRIES + 1

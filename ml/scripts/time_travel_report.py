@@ -171,7 +171,11 @@ def render_extension(parts: dict[str, dict], as_of: str) -> str:
         f"(R-GCN {errors['rgcn']}, popularity {errors['popularity']}, random {errors['random']}), mostly HTTP 400 from ClinicalTrials.gov on long chemical names. "
         "They are excluded, as pre-registered.",
         "- Wording rules from the protocol apply to each analysis separately. A difference seen only in the 100-disease analysis is exploratory.",
-        "- Name matching uses PrimeKG's own names with no synonyms, and popular drugs gain papers faster over time, so popularity is a strong baseline.", "",
+        "- Name matching uses PrimeKG's own names with no synonyms, and popular drugs gain papers faster over time, so popularity is a strong baseline.",
+        "- Timing: the original 50 diseases were queried on 2026-11-28 and the 50 added ones on 2026-11-30. The PubMed window end is 2026-11-28 for all of them, "
+        "but ClinicalTrials.gov returns whatever is registered when it is queried, so a trial registered in those two days could count for an added disease and not for an original one. "
+        "The effect is expected to be very small.",
+        "- The original 50-disease numbers were reproduced exactly from the same cached lookups, so adding the new diseases did not change them.", "",
     ]
     return "\n".join(lines)
 
