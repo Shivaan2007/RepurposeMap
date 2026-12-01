@@ -70,6 +70,9 @@ def _with_retries(call: Callable[[], dict], sleep: Callable[[float], None]) -> d
             return call()
         except (PubMedError, ClinicalTrialsError) as error:
             last = f"{type(error).__name__}: {error}"
+            status = getattr(error, "status", None)
+            if status is not None and 400 <= status < 500 and status != 429:
+                break  # a rejected query (for example HTTP 400 on a chemical name) will be rejected every time
             retry_after = getattr(error, "retry_after", None)
             if attempt < RETRIES:
                 sleep(float(retry_after) if retry_after and str(retry_after).isdigit() else 2.0 * 2**attempt)

@@ -1,0 +1,356 @@
+{
+ "original": {
+  "methods": {
+   "rgcn": {
+    "pairs": 2500,
+    "prior": 437,
+    "new": 2003,
+    "hits": 38,
+    "errors": 60,
+    "hit_rate": 0.018971542685971045,
+    "paper_hit_rate": 0.016475287069395907,
+    "trial_hit_rate": 0.003494757863205192,
+    "macro_hit_rate": 0.030532885406728758,
+    "diseases_with_new_pairs": 49
+   },
+   "popularity": {
+    "pairs": 2500,
+    "prior": 351,
+    "new": 2099,
+    "hits": 27,
+    "errors": 50,
+    "hit_rate": 0.012863268222963315,
+    "paper_hit_rate": 0.011434016198189614,
+    "trial_hit_rate": 0.0028585040495474035,
+    "macro_hit_rate": 0.016566642068586747,
+    "diseases_with_new_pairs": 49
+   },
+   "random": {
+    "pairs": 2500,
+    "prior": 70,
+    "new": 2249,
+    "hits": 12,
+    "errors": 181,
+    "hit_rate": 0.005335704757670075,
+    "paper_hit_rate": 0.0031124944419742106,
+    "trial_hit_rate": 0.0022232103156958646,
+    "macro_hit_rate": 0.0057475335412749,
+    "diseases_with_new_pairs": 49
+   }
+  },
+  "comparisons": {
+   "rgcn_minus_popularity": {
+    "difference": 0.00610827446300773,
+    "ci_low": -0.002945013630714523,
+    "ci_high": 0.015613400109949304,
+    "excludes_zero": false,
+    "resamples_used": 10000,
+    "resamples_dropped": 0
+   },
+   "rgcn_minus_random": {
+    "difference": 0.013635837928300969,
+    "ci_low": 0.00533976869395891,
+    "ci_high": 0.023699234308292707,
+    "excludes_zero": true,
+    "resamples_used": 10000,
+    "resamples_dropped": 0
+   }
+  },
+  "as_of": "2026-11-28",
+  "sensitivity_trial_errors_as_zero": {
+   "methods": {
+    "rgcn": {
+     "pairs": 2500,
+     "prior": 437,
+     "new": 2063,
+     "hits": 38,
+     "errors": 0,
+     "hit_rate": 0.018419777023751818,
+     "paper_hit_rate": 0.015996122152205527,
+     "trial_hit_rate": 0.0033931168201648087,
+     "macro_hit_rate": 0.029922227698594185,
+     "diseases_with_new_pairs": 50
+    },
+    "popularity": {
+     "pairs": 2500,
+     "prior": 351,
+     "new": 2149,
+     "hits": 27,
+     "errors": 0,
+     "hit_rate": 0.012563983248022336,
+     "paper_hit_rate": 0.011167985109353188,
+     "trial_hit_rate": 0.002791996277338297,
+     "macro_hit_rate": 0.016235309227215014,
+     "diseases_with_new_pairs": 50
+    },
+    "random": {
+     "pairs": 2500,
+     "prior": 70,
+     "new": 2430,
+     "hits": 12,
+     "errors": 0,
+     "hit_rate": 0.0049382716049382715,
+     "paper_hit_rate": 0.002880658436213992,
+     "trial_hit_rate": 0.00205761316872428,
+     "macro_hit_rate": 0.005248030054915376,
+     "diseases_with_new_pairs": 50
+    }
+   },
+   "comparisons": {
+    "rgcn_minus_popularity": {
+     "difference": 0.005855793775729482,
+     "ci_low": -0.002950659124672774,
+     "ci_high": 0.015180777199663079,
+     "excludes_zero": false,
+     "resamples_used": 10000,
+     "resamples_dropped": 0
+    },
+    "rgcn_minus_random": {
+     "difference": 0.013481505418813548,
+     "ci_low": 0.005419767721492328,
+     "ci_high": 0.023410432028305672,
+     "excludes_zero": true,
+     "resamples_used": 10000,
+     "resamples_dropped": 0
+    }
+   }
+  },
+  "n_diseases": 50
+ },
+ "added": {
+  "methods": {
+   "rgcn": {
+    "pairs": 2500,
+    "prior": 454,
+    "new": 2039,
+    "hits": 40,
+    "errors": 7,
+    "hit_rate": 0.0196174595389897,
+    "paper_hit_rate": 0.01569396763119176,
+    "trial_hit_rate": 0.00392349190779794,
+    "macro_hit_rate": 0.024580209374595333,
+    "diseases_with_new_pairs": 50
+   },
+   "popularity": {
+    "pairs": 2500,
+    "prior": 431,
+    "new": 2069,
+    "hits": 35,
+    "errors": 0,
+    "hit_rate": 0.016916384726921217,
+    "paper_hit_rate": 0.014499758337361043,
+    "trial_hit_rate": 0.002416626389560174,
+    "macro_hit_rate": 0.03448549805551084,
+    "diseases_with_new_pairs": 50
+   },
+   "random": {
+    "pairs": 2500,
+    "prior": 83,
+    "new": 2291,
+    "hits": 12,
+    "errors": 126,
+    "hit_rate": 0.005237887385421213,
+    "paper_hit_rate": 0.004364906154517678,
+    "trial_hit_rate": 0.0008729812309035355,
+    "macro_hit_rate": 0.005538813720239345,
+    "diseases_with_new_pairs": 50
+   }
+  },
+  "comparisons": {
+   "rgcn_minus_popularity": {
+    "difference": 0.002701074812068483,
+    "ci_low": -0.004954858641840074,
+    "ci_high": 0.010218519107459797,
+    "excludes_zero": false,
+    "resamples_used": 10000,
+    "resamples_dropped": 0
+   },
+   "rgcn_minus_random": {
+    "difference": 0.014379572153568488,
+    "ci_low": 0.007020220801102862,
+    "ci_high": 0.023130940840361602,
+    "excludes_zero": true,
+    "resamples_used": 10000,
+    "resamples_dropped": 0
+   }
+  },
+  "as_of": "2026-11-28",
+  "sensitivity_trial_errors_as_zero": {
+   "methods": {
+    "rgcn": {
+     "pairs": 2500,
+     "prior": 454,
+     "new": 2046,
+     "hits": 40,
+     "errors": 0,
+     "hit_rate": 0.019550342130987292,
+     "paper_hit_rate": 0.015640273704789834,
+     "trial_hit_rate": 0.0039100684261974585,
+     "macro_hit_rate": 0.024570108364494324,
+     "diseases_with_new_pairs": 50
+    },
+    "popularity": {
+     "pairs": 2500,
+     "prior": 431,
+     "new": 2069,
+     "hits": 35,
+     "errors": 0,
+     "hit_rate": 0.016916384726921217,
+     "paper_hit_rate": 0.014499758337361043,
+     "trial_hit_rate": 0.002416626389560174,
+     "macro_hit_rate": 0.03448549805551084,
+     "diseases_with_new_pairs": 50
+    },
+    "random": {
+     "pairs": 2500,
+     "prior": 83,
+     "new": 2417,
+     "hits": 12,
+     "errors": 0,
+     "hit_rate": 0.004964832436905255,
+     "paper_hit_rate": 0.004137360364087712,
+     "trial_hit_rate": 0.0008274720728175424,
+     "macro_hit_rate": 0.005220627902998724,
+     "diseases_with_new_pairs": 50
+    }
+   },
+   "comparisons": {
+    "rgcn_minus_popularity": {
+     "difference": 0.002633957404066075,
+     "ci_low": -0.005004830940273026,
+     "ci_high": 0.010127802184692756,
+     "excludes_zero": false,
+     "resamples_used": 10000,
+     "resamples_dropped": 0
+    },
+    "rgcn_minus_random": {
+     "difference": 0.014585509694082038,
+     "ci_low": 0.0072590340302769295,
+     "ci_high": 0.023357027142445173,
+     "excludes_zero": true,
+     "resamples_used": 10000,
+     "resamples_dropped": 0
+    }
+   }
+  },
+  "n_diseases": 50
+ },
+ "all": {
+  "methods": {
+   "rgcn": {
+    "pairs": 5000,
+    "prior": 891,
+    "new": 4042,
+    "hits": 78,
+    "errors": 67,
+    "hit_rate": 0.01929737753587333,
+    "paper_hit_rate": 0.016081147946561108,
+    "trial_hit_rate": 0.003711034141514102,
+    "macro_hit_rate": 0.027526483370297734,
+    "diseases_with_new_pairs": 99
+   },
+   "popularity": {
+    "pairs": 5000,
+    "prior": 782,
+    "new": 4168,
+    "hits": 62,
+    "errors": 50,
+    "hit_rate": 0.014875239923224568,
+    "paper_hit_rate": 0.012955854126679463,
+    "trial_hit_rate": 0.00263915547024952,
+    "macro_hit_rate": 0.02561656933471003,
+    "diseases_with_new_pairs": 99
+   },
+   "random": {
+    "pairs": 5000,
+    "prior": 153,
+    "new": 4540,
+    "hits": 24,
+    "errors": 307,
+    "hit_rate": 0.0052863436123348016,
+    "paper_hit_rate": 0.0037444933920704844,
+    "trial_hit_rate": 0.0015418502202643172,
+    "macro_hit_rate": 0.0056421194902468415,
+    "diseases_with_new_pairs": 99
+   }
+  },
+  "comparisons": {
+   "rgcn_minus_popularity": {
+    "difference": 0.004422137612648761,
+    "ci_low": -0.00129334346489723,
+    "ci_high": 0.010246472481701662,
+    "excludes_zero": false,
+    "resamples_used": 10000,
+    "resamples_dropped": 0
+   },
+   "rgcn_minus_random": {
+    "difference": 0.014011033923538528,
+    "ci_low": 0.008227304618680669,
+    "ci_high": 0.020451563217624927,
+    "excludes_zero": true,
+    "resamples_used": 10000,
+    "resamples_dropped": 0
+   }
+  },
+  "as_of": "2026-11-28",
+  "sensitivity_trial_errors_as_zero": {
+   "methods": {
+    "rgcn": {
+     "pairs": 5000,
+     "prior": 891,
+     "new": 4109,
+     "hits": 78,
+     "errors": 0,
+     "hit_rate": 0.01898272085665612,
+     "paper_hit_rate": 0.015818934047213434,
+     "trial_hit_rate": 0.0036505232416646385,
+     "macro_hit_rate": 0.027246168031544254,
+     "diseases_with_new_pairs": 100
+    },
+    "popularity": {
+     "pairs": 5000,
+     "prior": 782,
+     "new": 4218,
+     "hits": 62,
+     "errors": 0,
+     "hit_rate": 0.01469890943575154,
+     "paper_hit_rate": 0.012802275960170697,
+     "trial_hit_rate": 0.0026078710289236607,
+     "macro_hit_rate": 0.025360403641362928,
+     "diseases_with_new_pairs": 100
+    },
+    "random": {
+     "pairs": 5000,
+     "prior": 153,
+     "new": 4847,
+     "hits": 24,
+     "errors": 0,
+     "hit_rate": 0.004951516401898081,
+     "paper_hit_rate": 0.003507324118011141,
+     "trial_hit_rate": 0.0014441922838869404,
+     "macro_hit_rate": 0.005234328978957049,
+     "diseases_with_new_pairs": 100
+    }
+   },
+   "comparisons": {
+    "rgcn_minus_popularity": {
+     "difference": 0.004283811420904579,
+     "ci_low": -0.0013489931429165303,
+     "ci_high": 0.010059688692447857,
+     "excludes_zero": false,
+     "resamples_used": 10000,
+     "resamples_dropped": 0
+    },
+    "rgcn_minus_random": {
+     "difference": 0.014031204454758039,
+     "ci_low": 0.008307676690760527,
+     "ci_high": 0.020371408948170633,
+     "excludes_zero": true,
+     "resamples_used": 10000,
+     "resamples_dropped": 0
+    }
+   }
+  },
+  "n_diseases": 100
+ }
+}

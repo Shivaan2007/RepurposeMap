@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from repurposemap.evidence.clinicaltrials import ClinicalTrialsRequestError
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
@@ -81,3 +82,38 @@ def test_popularity_degrees_counts_head_or_tail():
 def test_trial_names_are_sent_as_quoted_phrases():
     assert collect.quoted("N-[(2S)-x]") == '"N-[(2S)-x]"'
     assert collect.quoted('a "b" c') == '"a  b  c"'
+
+
+def test_restrict_splits_original_and_added_diseases():
+    rankings = {"n_diseases": 3, "diseases": [{"disease_id": "1"}, {"disease_id": "2"}, {"disease_id": "3"}]}
+    assert [d["disease_id"] for d in report.restrict(rankings, include={"1", "2"})["diseases"]] == ["1", "2"]
+    assert [d["disease_id"] for d in report.restrict(rankings, exclude={"1", "2"})["diseases"]] == ["3"]
+    assert report.restrict(rankings, exclude={"1"})["n_diseases"] == 2
+
+
+def test_extension_report_has_the_three_analyses_and_the_exploratory_warning():
+    r = _rankings()
+    pubmed = {f"{d}|9": {"key": f"{d}|9", "prior_papers": 0, "later_papers": 1} for d in "1234"}
+    trials = {f"{d}|9": {"key": f"{d}|9", "prior_trials": 0, "later_trials": 0} for d in "1234"}
+    summary = report.analyse(r, pubmed, trials)
+    text = report.render_extension({"original": summary, "added": summary, "all": summary}, "2026-11-28")
+    assert "Original 50 diseases" in text and "50 added diseases" in text and "All 100 diseases" in text
+    assert "exploratory" in text and "Amendment 2" in text
+
+
+def test_a_rejected_query_is_not_retried_but_a_rate_limit_is():
+    sleeps, calls = [], []
+
+    def rejected():
+        calls.append(1)
+        raise ClinicalTrialsRequestError("bad name", status=400)
+
+    assert "error" in collect._with_retries(rejected, sleeps.append) and len(calls) == 1 and sleeps == []
+
+    calls.clear()
+
+    def limited():
+        calls.append(1)
+        raise ClinicalTrialsRequestError("slow down", status=429, retry_after="1")
+
+    assert "error" in collect._with_retries(limited, sleeps.append) and len(calls) == collect.RETRIES + 1

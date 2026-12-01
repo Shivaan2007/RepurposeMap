@@ -1,10 +1,11 @@
-"""Stage 1 of the time-travel test: the three top-50 lists for 50 locked-test diseases.
+"""Stage 1 of the time-travel test: the three top-50 lists for the locked-test diseases.
 
     python ml/scripts/time_travel_rankings.py --export-dir <export> --checkpoint <final.pt> \\
-        --primekg-csv data/raw/primekg/kg.csv --output ml/results/time_travel/rankings.json
+        --primekg-csv data/raw/primekg/kg.csv --output ml/results/time_travel/rankings.json [--n-diseases 100]
 
 Follows ``ml/TIME_TRAVEL_PROTOCOL.md``. Reads only disease IDs and names (no locked-test label, no manifest). Needs the
-final checkpoint and the export, so it runs where they live. Writes one JSON file the collector reads.
+final checkpoint and the export, so it runs where they live. Writes one JSON file the collector reads. 50 diseases is the
+original test; ``--n-diseases 100`` is Amendment 2 (all locked-test diseases).
 """
 
 from __future__ import annotations
@@ -59,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--primekg-csv", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--n-diseases", type=int, default=tt.N_DISEASES, help="50 for the original test; 100 for all locked-test diseases (Amendment 2)")
     args = parser.parse_args(argv)
 
     from export_model_rankings import FinalModelRequiredError, _build_score_fn, rank_disease
@@ -71,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
         raise FinalModelRequiredError(f"{args.checkpoint} is not the final checkpoint")
     loaded = load_export(args.export_dir)
 
-    disease_ids = tt.sample_diseases(loaded.test_disease_ids)
+    disease_ids = tt.sample_diseases(loaded.test_disease_ids, n=args.n_diseases)
     degrees = popularity_degrees(loaded.final_triples, loaded.entity_index, loaded.drug_ids)
     popular_ids = tt.popularity_top(degrees)
     score_fn = _build_score_fn("rgcn", checkpoint, loaded)
