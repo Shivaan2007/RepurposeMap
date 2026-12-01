@@ -82,7 +82,7 @@ exist.
 - Final TransE training (`search-dim128`, 4 epochs, Kaggle GPU) and the exactly-once locked-test evaluation — see "Final TransE result (locked test)" below and [ml/experiments/transe_stage_d_final_locked_test_c8997e9.json](ml/experiments/transe_stage_d_final_locked_test_c8997e9.json)
 - Sampled R-GCN validation search, final training and the single locked-test evaluation: result in [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md) and "Final R-GCN result (locked test)" above ([ml/experiments/rgcn_final_locked_test_ca9313b1.json](ml/experiments/rgcn_final_locked_test_ca9313b1.json))
 - Precomputed ranking serving for 5 diseases, 3 masked case studies in `case_studies/`, deployment on Render (API) and Vercel (frontend), see "Live demo"
-- Time-travel test (pre-registered): later PubMed/ClinicalTrials.gov evidence for top-ranked pairs that had none at the PrimeKG release date, against popularity and random baselines, see "Time-travel test" below and [`docs/TIME_TRAVEL_RESULTS.md`](docs/TIME_TRAVEL_RESULTS.md)
+- Time-travel test (pre-registered): later PubMed/ClinicalTrials.gov evidence for top-ranked pairs that had none at the PrimeKG release date, against popularity and random baselines, see "Time-travel test" below, [`docs/TIME_TRAVEL_RESULTS.md`](docs/TIME_TRAVEL_RESULTS.md) and its extension to all 100 test diseases, [`docs/TIME_TRAVEL_RESULTS_100.md`](docs/TIME_TRAVEL_RESULTS_100.md)
 
 **Not done / out of scope for V1**
 
@@ -190,7 +190,17 @@ PrimeKG has no per-edge dates, so the test uses the snapshot's first release dat
 
 **Interpretation.** R-GCN's hit rate is higher than random's (difference +1.4 percentage points, 95% interval +0.5 to +2.4, disease-level paired bootstrap). Against popularity there is no evidence of a difference (+0.6 points, interval -0.3 to +1.6), so the test does not show that R-GCN finds more than a rule that simply picks well-connected drugs. Absolute rates are low: about 2 in 100 new pairs gain any later evidence. A hit is a co-mention in a PubMed title or abstract, or a registered trial. It is not evidence that the drug works, and none of this is a treatment suggestion.
 
-**Caveats.** 3.9% of pairs could not be looked up on ClinicalTrials.gov (HTTP 400 on long chemical names), above the protocol's 2% line, and unevenly across rankers (random 181, R-GCN 60, popularity 50 of 2,500 each). They are excluded as pre-registered, and a labelled sensitivity analysis that keeps them gives the same conclusions. One protocol amendment (quoting trial query names) was made and logged before any result was analysed. Names are matched as written in PrimeKG, with no synonyms. Full tables, the sensitivity analysis and the errors are in [`docs/TIME_TRAVEL_RESULTS.md`](docs/TIME_TRAVEL_RESULTS.md).
+**Caveats.** 3.9% of pairs could not be looked up on ClinicalTrials.gov (HTTP 400 on long chemical names), above the protocol's 2% line, and unevenly across rankers (random 181, R-GCN 60, popularity 50 of 2,500 each). They are excluded as pre-registered, and a labelled sensitivity analysis that keeps them gives the same conclusions. Two protocol amendments are logged: quoting trial query names (made before any result was analysed), and the extension to all 100 diseases below (made after the 50-disease result was known). Names are matched as written in PrimeKG, with no synonyms. Full tables, the sensitivity analysis and the errors are in [`docs/TIME_TRAVEL_RESULTS.md`](docs/TIME_TRAVEL_RESULTS.md).
+
+**Extension to all 100 diseases (exploratory).** Because the 50-disease result could not separate R-GCN from popularity, the same test was run on all 100 locked-test diseases (Amendment 2 in the protocol). That choice was made after the first result was known, so the 100-disease analysis is labelled exploratory, and the pre-registered 50-disease result above stays the primary one. The 50 added diseases are also reported on their own, since they were not seen when the extension was decided.
+
+| Ranker | New pairs (no prior evidence) | Later evidence | Hit rate |
+|---|---|---|---|
+| **R-GCN** | 4,042 | 78 | **1.9%** |
+| Popularity | 4,168 | 62 | 1.5% |
+| Random | 4,540 | 24 | 0.5% |
+
+Over all 100 diseases, R-GCN's hit rate is higher than random's (difference +1.4 percentage points, 95% interval +0.8 to +2.0). Against popularity there is still no evidence of a difference (+0.4 points, interval -0.1 to +1.0). The 50 added diseases alone give the same picture (R-GCN 2.0%, popularity 1.7%, random 0.5%; versus popularity +0.3 points, interval -0.5 to +1.0). More data narrowed the popularity interval but did not move it off zero, so the test still does not show that R-GCN beats a popularity baseline. About 2.9% of pairs again failed to look up on ClinicalTrials.gov (HTTP 400, mostly random-baseline drugs), and the added diseases were queried two days after the original 50 (same PubMed window end). Details: [`docs/TIME_TRAVEL_RESULTS_100.md`](docs/TIME_TRAVEL_RESULTS_100.md).
 
 ## Data
 
