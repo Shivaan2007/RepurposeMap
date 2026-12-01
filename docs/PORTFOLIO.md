@@ -35,7 +35,9 @@ no real ranking exists.
   were checked against PubMed and ClinicalTrials.gov for evidence appearing after the PrimeKG release date. Among
   pairs with no prior evidence, the R-GCN's later-evidence rate was 1.9% (38 of 2,003) vs 0.5% for random (higher,
   95% interval excludes zero) and 1.3% for a popularity baseline (no evidence of a difference). A co-mention is not
-  evidence that a drug works. Reported with its failed-lookup rate (3.9%) and a sensitivity analysis.
+  evidence that a drug works. Reported with its failed-lookup rate (3.9%) and a sensitivity analysis. Extended to all
+  100 held-out diseases (an exploratory follow-up chosen after that result): R-GCN 1.9% (78 of 4,042) vs 1.5% for
+  popularity (still no evidence of a difference) and 0.5% for random (higher).
 
 ## What this project does not show
 
@@ -45,7 +47,7 @@ no real ranking exists.
   baseline ranks a smaller candidate set, so no ranking against it is claimed.
 - Rankings are precomputed for 5 diseases, not live, and carry scores but no explanation paths.
 - The time-travel test does not show that the R-GCN beats a popularity baseline (no evidence of a difference on
-  50 diseases), its hits are literature co-mentions and registered trials rather than demonstrated efficacy, and
+  50 diseases, nor on all 100), its hits are literature co-mentions and registered trials rather than demonstrated efficacy, and
   3.9% of pairs could not be looked up on ClinicalTrials.gov.
 - Not built: the TxGNN comparison, expert review, a triage shortlist.
 
@@ -79,8 +81,10 @@ no real ranking exists.
   re-encode, then re-rank), used for 3 case studies. Limitation stated everywhere it is cited: the weights were
   trained with that edge and not retrained, so this is weaker than a retrain-and-replay.
 - A pre-registered time-travel protocol (cutoff, rankers, hit definition, statistics and result wording fixed before
-  any lookup), with one dated amendment made before results were analysed and a labelled sensitivity analysis for
-  the pairs that could not be looked up. See [`docs/TIME_TRAVEL_RESULTS.md`](TIME_TRAVEL_RESULTS.md).
+  any lookup), with a dated amendment made before results were analysed, a second one extending it to all 100 diseases
+  that states it was decided after a result was known (so that analysis is labelled exploratory), and a labelled
+  sensitivity analysis for the pairs that could not be looked up. See [`docs/TIME_TRAVEL_RESULTS.md`](TIME_TRAVEL_RESULTS.md)
+  and [`docs/TIME_TRAVEL_RESULTS_100.md`](TIME_TRAVEL_RESULTS_100.md).
 
 ## Engineering contribution
 
@@ -104,3 +108,5 @@ no real ranking exists.
 The one locked-test result for the frozen R-GCN, next to the path, popularity and TransE baselines, is in [`docs/FINAL_RESULTS.md`](FINAL_RESULTS.md). Headline: the frozen sampled R-GCN (`rgcn-wide`), evaluated once on the 100-disease / 498-pair locked test, beat the final TransE baseline on both MRR (0.0334 vs. 0.0100) and Hits@10 (0.0622 vs. 0.0161) under the pre-registered decision rule, though absolute performance on the full 7,957-drug universe remains weak. Caveats stated there: a small test set (100 diseases, 498 pairs), a path baseline that ranks a different candidate set, and no claim of clinical efficacy.
 
 The pre-registered time-travel test is in [`docs/TIME_TRAVEL_RESULTS.md`](TIME_TRAVEL_RESULTS.md). Among top-50 pairs with no evidence at the PrimeKG release date (2022-04-25), later PubMed or trial evidence appeared for 1.9% of R-GCN pairs, 1.3% of popularity pairs and 0.5% of random pairs. The R-GCN rate is higher than random's (difference +1.4 points, 95% interval +0.5 to +2.4); against popularity there is no evidence of a difference (+0.6 points, interval -0.3 to +1.6). A hit is a co-mention or a registered trial, not evidence that a drug works.
+
+The same test on all 100 locked-test diseases ([`docs/TIME_TRAVEL_RESULTS_100.md`](TIME_TRAVEL_RESULTS_100.md)) is exploratory, because that extension was chosen after the 50-disease result was known. Hit rates were 1.9% for R-GCN (78 of 4,042 new pairs), 1.5% for popularity and 0.5% for random. R-GCN is higher than random (difference +1.4 points, 95% interval +0.8 to +2.0); against popularity there is still no evidence of a difference (+0.4 points, interval -0.1 to +1.0), and the 50 added diseases on their own give the same picture.
