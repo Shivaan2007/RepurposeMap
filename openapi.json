@@ -995,6 +995,36 @@
         "title": "RankingResponse",
         "type": "object"
       },
+      "ReadyResponse": {
+        "description": "What ``GET /ready`` returns: whether the precomputed ranking files this\ndeployment serves loaded and validated. Unlike ``/health`` it reads them.",
+        "properties": {
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "served_diseases": {
+            "title": "Served Diseases",
+            "type": "integer"
+          },
+          "service": {
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "const": "ready",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "status",
+          "api_version",
+          "served_diseases"
+        ],
+        "title": "ReadyResponse",
+        "type": "object"
+      },
       "SafetyEvidence": {
         "description": "One raw safety signal from DailyMed/openFDA, before it is\ndistilled into an API-facing ``repurposemap.api.schemas.SafetyFlag``.\nNever a dosing recommendation or clinical judgment, never a safety\nscore, and never an inferred contraindication beyond what the\nsource's own label text says -- a pointer to a real external record\nonly.",
         "properties": {
@@ -1732,6 +1762,24 @@
           }
         },
         "summary": "Get Health"
+      }
+    },
+    "/ready": {
+      "get": {
+        "operationId": "get_ready_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Ready"
       }
     }
   }

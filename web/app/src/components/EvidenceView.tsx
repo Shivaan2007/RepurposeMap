@@ -4,6 +4,7 @@ import type { components } from "@repurposemap/api-client";
 
 import { apiClient } from "../api.js";
 import { useLookup } from "../hooks/useLookup.js";
+import { track } from "../lib/analytics.js";
 import { shortDate } from "../lib/format.js";
 import { Chip, Notice, Skeleton, Tabs, ViewHeader } from "./ui.js";
 import type { ChipTone } from "./ui.js";
@@ -121,6 +122,7 @@ function Result({ result, drug, disease, tab, onTab }: { result: EvidenceLookupR
           className="btn btn-small"
           onClick={() => {
             const slug = `${drug}-${disease}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+            track("brief_downloaded");
             downloadMarkdown(`evidence-brief-${slug}.md`, buildEvidenceBriefMarkdown(result, drug, disease));
           }}
         >

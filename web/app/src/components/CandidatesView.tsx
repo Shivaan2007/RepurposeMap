@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { components } from "@repurposemap/api-client";
 
+import { track } from "../lib/analytics.js";
 import { fixed } from "../lib/format.js";
 import { Chip, Notice, ScoreBar, Skeleton, ViewHeader } from "./ui.js";
 
@@ -55,7 +56,10 @@ export function CandidatesView({ disease, state, pins, maxPins, onTogglePin, onE
             pins={pins}
             maxPins={maxPins}
             openId={openId}
-            onOpen={(id) => setOpenId((current) => (current === id ? null : id))}
+            onOpen={(id) => {
+              track("candidate_opened");
+              setOpenId((current) => (current === id ? null : id));
+            }}
             onTogglePin={onTogglePin}
             onEvidence={onEvidence}
             onNotebook={onNotebook}
