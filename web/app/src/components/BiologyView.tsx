@@ -93,6 +93,8 @@ function Result({ result, sort, onSort, onOpenTarget }: { result: DiseaseBiology
         </p>
       )}
 
+      {targets.length === 0 ? null : (
+        <>
       <div className="list-head">
         <h3>
           Associated genes <span className="muted">{targets.length} of {module.total_associated_targets.toLocaleString()}</span>
@@ -112,8 +114,14 @@ function Result({ result, sort, onSort, onOpenTarget }: { result: DiseaseBiology
         <span className="legend-scale">Both bars run from 0 to 1, as reported by Open Targets.</span>
       </p>
 
+        </>
+      )}
+
       {targets.length === 0 ? (
-        <Notice>No associated targets.</Notice>
+        <Notice>
+          Open Targets lists no gene associations for this exact term. For narrow or rare subtypes it usually records
+          the evidence on a broader parent disease, so try a more general name.
+        </Notice>
       ) : (
         <ol className="gene-list">
           {targets.map((target, index) => (

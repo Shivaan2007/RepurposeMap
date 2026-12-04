@@ -14,19 +14,19 @@ validated benchmark. Update this file, `docs/DEMO_SCRIPT.md` and `docs/PORTFOLIO
 
 ## Screenshots
 
-Captured on 2026-11-28 from the live deployment in a real browser (1280 px wide, light mode), with real data in every
+Retaken on 2026-12-04, after the interface redesign, from the live deployment in a real browser (1280 px wide, light mode), with real data in every
 field. Nothing is mocked or edited.
 
 | File | What it shows |
 |---|---|
-| [`01-status-and-query.png`](screenshots/01-status-and-query.png) | System status ("API: Connected") and the list of diseases that have a deployed ranking. "Model: Unavailable" means live inference is unavailable; the rankings are precomputed. |
+| [`01-status-and-query.png`](screenshots/01-status-and-query.png) | The left rail: system status ("API Connected", rankings precomputed for 5 diseases, live inference off) and the diseases that have a deployed ranking. |
 | [`02-ranked-candidates.png`](screenshots/02-ranked-candidates.png) | Lead image: a real ranked candidate list for "breast neoplasm", labelled "Precomputed ranking ... Not a live model inference result". Scores only; no explanation paths. |
 | [`03-not-available.png`](screenshots/03-not-available.png) | The honest empty state for a disease with no ranking. |
-| [`04-disease-biology.png`](screenshots/04-disease-biology.png) | Disease biology for breast cancer: real Open Targets genes (top of the panel). |
+| [`04-disease-biology.png`](screenshots/04-disease-biology.png) | Disease biology for breast cancer: real Open Targets genes (top of the view). |
 | [`05-target-scorecard.png`](screenshots/05-target-scorecard.png) | Target scorecard for ERBB2 from Open Targets. |
-| [`06-evidence-lookup.png`](screenshots/06-evidence-lookup.png) | Evidence lookup for doxorubicin and breast cancer: PubMed, ClinicalTrials.gov, openFDA and DailyMed all "ok" (top of the panel; the safety section below it is much longer). |
+| [`06-evidence-lookup.png`](screenshots/06-evidence-lookup.png) | Evidence lookup for doxorubicin and breast cancer: PubMed, ClinicalTrials.gov, openFDA and DailyMed all "ok" (top of the view; the safety section below it is much longer). |
 
-Not captured: the Markdown brief download, the candidate comparison panel and the hypothesis notebook.
+Not captured: the Markdown brief download, the Compare view and the notebook.
 
 ## 60-90 second demo script (elevator pitch)
 
@@ -39,7 +39,7 @@ video intro, a hallway conversation, the first 90 seconds of a longer demo.
 > candidate it finds, it pulls in live evidence: has anyone studied this
 > combination, is there a clinical trial, is there a safety warning. The
 > part I actually care about most is that it never pretends to know
-> something it doesn't -- [open the status panel] this tells you honestly
+> something it doesn't -- [open the system block in the left rail] this tells you honestly
 > whether a real ranking model is available right now, instead of showing
 > a plausible-looking fake number. That's a deliberate design choice, not
 > a missing feature: a wrong confident number in a drug-discovery tool is
