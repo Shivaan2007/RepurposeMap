@@ -20,6 +20,10 @@ dependencies = []
 api = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
+    # fastapi 0.165.1 + opentelemetry-api 1.46.0 raises TypeError in
+    # fastapi/telemetry/_asgi.py (get_logger signature changed) on every
+    # request. Drop this cap once fastapi supports the newer release.
+    "opentelemetry-api<1.46",
 ]
 # CLI commands and the embeddings/graph/scoring modules (search, path
 # explanation, TransE/R-GCN training) need the full ML stack.
@@ -33,6 +37,7 @@ ml = [
 # blockers" section for why GPU/torch-importing tests are out of scope
 # here).
 dev = [
+    "opentelemetry-api<1.46",
     "pytest>=8.0",
     "httpx>=0.27",
     "pandas>=2.2",

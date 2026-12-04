@@ -45,3 +45,18 @@ push them, and the Render API will serve them after its next deploy. The app rea
 - These 100 are diseases the model never saw during training, so their rankings are the held-out kind described in
   `docs/FINAL_RESULTS.md`. State that wherever you describe them.
 - A ranking is a research hypothesis. Nobody has reviewed these lists clinically.
+
+## Adding explanation paths (optional flag)
+
+Add `--with-explanation-paths` to the same command, plus `--primekg-csv data/raw/primekg/kg.csv` if the graph is not at the
+default path. For each ranked drug it attaches up to 3 short graph paths (at most 3 hops) from the drug to the disease, using
+the same relation policy and path scoring as the path baseline. It prints how many candidates got at least one path.
+
+What it does and does not do:
+
+- It never changes a rank or a score. A test checks this.
+- Every direct drug-disease edge is hidden, so a known indication is never shown as its own explanation.
+- A drug with no path within 3 hops gets none, shown honestly as no path.
+- A path is connectivity in a knowledge graph. It is not evidence that the drug works.
+- Tested here on a small synthetic graph. The end-to-end script test needs torch and was skipped in this environment, so run the
+  command on a few diseases first and open one output file before running all 105.

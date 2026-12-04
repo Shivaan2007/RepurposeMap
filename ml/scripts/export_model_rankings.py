@@ -88,6 +88,11 @@ from repurposemap.embeddings.transe_model import TransE
 from repurposemap.embeddings.transe_train_gpu import load_checkpoint
 from repurposemap.evaluation.artifact import get_git_commit
 from repurposemap.serving.export_rankings import build_bundle
+from repurposemap.serving.explanation_paths import (
+    DEFAULT_EXPLANATION_MAX_LENGTH,
+    DEFAULT_PATHS_PER_CANDIDATE,
+    explanation_paths_for,
+)
 from repurposemap.serving.schemas import slugify_disease_id
 
 
@@ -200,6 +205,13 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--top-k", type=int, required=True)
     parser.add_argument("--ranking-method", required=True, help='e.g. "rgcn" or "transe" -- stored in the bundle')
     parser.add_argument("--source-experiment-file", default=None)
+    parser.add_argument(
+        "--with-explanation-paths", action="store_true",
+        help="attach graph-connectivity paths (drug -> ... -> disease) to each ranked drug; scores and ranks are "
+        "never changed, and direct drug-disease edges are hidden. Not evidence that a drug works.",
+    )
+    parser.add_argument("--explanation-max-length", type=int, default=DEFAULT_EXPLANATION_MAX_LENGTH)
+    parser.add_argument("--explanation-paths-per-drug", type=int, default=DEFAULT_PATHS_PER_CANDIDATE)
     parser.add_argument("--source-commit", default=None, help="defaults to the current git commit if omitted")
     parser.add_argument("--output-dir", type=Path, default=Path("data/serving"))
     parser.add_argument(
@@ -247,6 +259,16 @@ def main(argv: list[str] | None = None) -> int:
         candidates = rank_disease(
             disease_id, score_fn=score_fn, drug_ids=loaded.drug_ids, drug_names=drug_names, top_k=args.top_k
         )
+
+        if args.with_explanation_paths:
+            paths_by_drug = explanation_paths_for(
+                graph, disease_id, [c["drug_id"] for c in candidates],
+                max_length=args.explanation_max_length, paths_per_candidate=args.explanation_paths_per_drug,
+            )
+            for candidate in candidates:
+                candidate["explanation_paths"] = paths_by_drug[candidate["drug_id"]]
+            with_path = sum(1 for c in candidates if c["explanation_paths"])
+            print(f"  explanation paths: {with_path}/{len(candidates)} candidates have at least one")
 
         if args.raw_ranking_output_dir is not None:
             raw_path = args.raw_ranking_output_dir / f"{slugify_disease_id(disease_id)}.json"

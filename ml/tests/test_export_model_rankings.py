@@ -164,3 +164,21 @@ def test_rejects_a_disease_id_that_is_actually_a_gene(primekg_csv, export_dir, f
     )
     assert result.returncode != 0
     assert "node_type" in result.stderr
+
+
+def test_with_explanation_paths_leaves_scores_and_ranks_unchanged(primekg_csv, export_dir, final_rgcn_checkpoint, tmp_path):
+    base_dir, paths_dir = tmp_path / "base", tmp_path / "paths"
+    common = [
+        "--export-dir", str(export_dir), "--checkpoint", str(final_rgcn_checkpoint), "--model", "rgcn",
+        "--primekg-csv", str(primekg_csv), "--disease-id", _DISEASE_ID, "--top-k", "3", "--ranking-method", "rgcn",
+    ]
+    assert _run([*common, "--output-dir", str(base_dir)]).returncode == 0
+    result = _run([*common, "--output-dir", str(paths_dir), "--with-explanation-paths"])
+    assert result.returncode == 0, result.stderr
+    assert "explanation paths:" in result.stdout
+
+    base = load_bundle_for_disease(_DISEASE_ID, serving_dir=base_dir)
+    with_paths = load_bundle_for_disease(_DISEASE_ID, serving_dir=paths_dir)
+    assert [(c.drug_id, c.rank, c.score) for c in base.candidates] == [
+        (c.drug_id, c.rank, c.score) for c in with_paths.candidates
+    ]
