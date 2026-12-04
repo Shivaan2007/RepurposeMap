@@ -135,7 +135,7 @@ correctness against the commands and env vars documented here.
   for moving this to a background job (Redis + RQ) once that
   infrastructure exists in this repo -- it does not yet.
 - **The hypothesis notebook has no server-side persistence.** It is a
-  deliberate, documented limitation (see `HypothesisNotebookPanel.tsx`),
+  deliberate, documented limitation (see `useNotebook.ts`),
   not an oversight.
 - **The R-GCN result is modest.** The frozen R-GCN was evaluated once on the locked test:
   Hits@10 0.0622 and MRR 0.0334, above TransE (0.0161 / 0.0100) but below the path baseline's

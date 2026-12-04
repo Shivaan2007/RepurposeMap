@@ -2,12 +2,12 @@
 layer, not just that each layer passes its own unit tests:
 
     drug + disease -> evidence adapters -> FastAPI endpoint
-    -> response shape -> fields EvidencePanel.tsx actually reads
+    -> response shape -> fields EvidenceView.tsx actually reads
 
 This does not re-test adapter internals (see test_pubmed_adapter.py etc.)
 or per-source failure isolation (see test_api_evidence.py) -- it proves the
 whole chain is wired together correctly: the response JSON shape matches
-what the request declares, every field EvidencePanel.tsx reads by name is
+what the request declares, every field EvidenceView.tsx reads by name is
 present with the expected type, a partial-source failure stays visible
 rather than collapsing into a fake empty success, and no disclaimer/record
 text makes a clinical recommendation.
@@ -16,7 +16,7 @@ Field names below (``pmid``, ``url``, ``title``, ``journal``,
 ``publication_date``, ``strength``, ``nct_id``, ``status``, ``phase``,
 ``sponsor``, ``enrollment``, ``source``, ``description``,
 ``boxed_warning_present``, ``contraindication_text``) are copied directly
-from web/app/src/components/EvidencePanel.tsx's own field accesses -- if
+from web/app/src/components/EvidenceView.tsx's own field accesses -- if
 this test and that file ever disagree, the frontend is reading a field the
 backend stopped sending (or vice versa), which is exactly the class of bug
 per-layer unit tests cannot catch."""
@@ -46,7 +46,7 @@ from repurposemap.evidence import (  # noqa: E402
     SafetyEvidence,
 )
 
-# Fields EvidencePanel.tsx reads from each record type, by name.
+# Fields EvidenceView.tsx reads from each record type, by name.
 PUBMED_FIELDS_READ_BY_UI = {"pmid", "url", "title", "journal", "publication_date", "strength"}
 TRIAL_FIELDS_READ_BY_UI = {"nct_id", "url", "title", "status", "phase", "strength", "sponsor", "enrollment"}
 SAFETY_FIELDS_READ_BY_UI = {"source", "url", "description", "boxed_warning_present", "contraindication_text"}
@@ -117,7 +117,7 @@ def full_safety_record(source, source_id):
 
 
 def test_request_and_response_shapes_match_what_the_frontend_sends_and_reads(client):
-    """The request body EvidencePanel.tsx sends, and the response shape it
+    """The request body EvidenceView.tsx sends, and the response shape it
     reads back, round-trip through the real FastAPI schema -- not a
     hand-maintained assumption about it."""
     app.dependency_overrides[get_pubmed_adapter] = _override(_StubAdapter([full_pubmed_record()]))
@@ -125,7 +125,7 @@ def test_request_and_response_shapes_match_what_the_frontend_sends_and_reads(cli
     app.dependency_overrides[get_openfda_adapter] = _override(_StubAdapter([full_safety_record(EvidenceSource.OPENFDA, "FDA-1")]))
     app.dependency_overrides[get_dailymed_adapter] = _override(_StubAdapter([full_safety_record(EvidenceSource.DAILYMED, "DM-1")]))
 
-    # Exactly the request shape EvidencePanel.handleSubmit builds.
+    # Exactly the request shape EvidenceView.handleSubmit builds.
     response = client.post("/api/v1/evidence", json={"drug_name": "sildenafil", "disease_name": "pulmonary arterial hypertension", "max_results": 5})
     assert response.status_code == 200
     body = response.json()

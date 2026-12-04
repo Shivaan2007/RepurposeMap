@@ -141,7 +141,7 @@ source adds directly to response latency. `PLAN.md`'s tech stack calls
 for this to move into a background job (RQ + Redis) once that
 infrastructure exists in this repo -- it does not yet, so this is a
 deliberate stepping stone, not the final design. The frontend's
-`EvidencePanel` (`web/app/src/components/EvidencePanel.tsx`) is a thin,
+`EvidenceView` (`web/app/src/components/EvidenceView.tsx`) is a thin,
 synchronous caller of the same endpoint.
 
 ## Disease biology domain
@@ -167,7 +167,7 @@ raises a real HTTP error (`404` for an unresolvable name or unknown ID,
 `502` for an Open Targets failure) rather than returning `200` with an
 empty module. **This call is synchronous** for the same reason
 `/api/v1/evidence` is -- see that section above. The frontend's
-`DiseaseBiologyPanel` (`web/app/src/components/DiseaseBiologyPanel.tsx`)
+`BiologyView` (`web/app/src/components/BiologyView.tsx`)
 is a thin, synchronous caller of the same endpoint.
 
 **Step 2 ("Which proteins are worth hitting?")**: for one target, with
@@ -181,8 +181,8 @@ never re-labelled), and its ten highest-expressing tissues.
 `ensembl_id`, with the same name-resolution and error-shape convention
 as `/api/v1/disease-biology` (`resolved_from`, `404`/`502` on a real
 failure). Also synchronous, for the same reason. The frontend's
-`TargetScorecardPanel`
-(`web/app/src/components/TargetScorecardPanel.tsx`) is a thin,
+`TargetsView`
+(`web/app/src/components/TargetsView.tsx`) is a thin,
 synchronous caller.
 
 `repurposemap.hypothesis.RepurposingHypothesis` shows how a model score,
