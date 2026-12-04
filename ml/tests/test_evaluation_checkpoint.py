@@ -155,7 +155,7 @@ def test_resuming_an_old_schema_checkpoint_fills_in_popularity_for_new_diseases_
     path = tmp_path / "mixed_schema.jsonl"
     graph, config = eval_graph(), _config()
 
-    full = run_with_checkpoint(graph, config, path)
+    run_with_checkpoint(graph, config, path)
     lines = path.read_text().splitlines()
     first_disease_id = json.loads(lines[0])["disease_id"]
 
@@ -166,7 +166,6 @@ def test_resuming_an_old_schema_checkpoint_fills_in_popularity_for_new_diseases_
     path.write_text(json.dumps(old_style) + "\n" + "\n".join(lines[1:]) + "\n")
 
     resumed = run_with_checkpoint(graph, config, path)
-    by_drug = {o.drug_id: o for o in resumed.outcomes}
     # The disease read back from the old-style line keeps popularity_rank=None (not recomputed).
     old_disease_drugs = [o for o in resumed.outcomes if o.disease_id == first_disease_id]
     assert all(o.popularity_rank is None for o in old_disease_drugs)

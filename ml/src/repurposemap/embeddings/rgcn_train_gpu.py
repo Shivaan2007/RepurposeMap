@@ -33,7 +33,7 @@ from repurposemap.embeddings.batched_negative_sampling import BatchedTypeAwareNe
 from repurposemap.embeddings.checkpointing import (
     _restore_rng_state,
     build_checkpoint,
-    load_checkpoint,
+    load_checkpoint,  # noqa: F401  (re-exported: scripts import it from this module)
     save_checkpoint,
 )
 from repurposemap.embeddings.negative_sampling import TypePools
