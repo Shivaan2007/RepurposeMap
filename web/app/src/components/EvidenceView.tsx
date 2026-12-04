@@ -37,13 +37,11 @@ export function EvidenceView({ request, workspaceDisease }: { request: EvidenceR
   const [disease, setDisease] = useState(request?.disease ?? workspaceDisease);
   const [tab, setTab] = useState<TabId>("literature");
   const { state, key, run } = useLookup<EvidenceLookupResponse>("evidence");
-  const [asked, setAsked] = useState<{ drug: string; disease: string } | null>(null);
 
   function lookup(drugName: string, diseaseName: string) {
     const d = drugName.trim();
     const x = diseaseName.trim();
     if (d.length === 0 || x.length === 0) return;
-    setAsked({ drug: d, disease: x });
     void run(
       evidenceKey(d, x),
       () => apiClient.lookupEvidence({ drug_name: d, disease_name: x, max_results: 5 }),
@@ -71,7 +69,6 @@ export function EvidenceView({ request, workspaceDisease }: { request: EvidenceR
     lookup(drug, disease);
   }
 
-  const shown = asked ?? (key ? { drug, disease } : null);
 
   return (
     <div className="view">
@@ -97,7 +94,7 @@ export function EvidenceView({ request, workspaceDisease }: { request: EvidenceR
         {state.phase === "idle" && <Notice>Open a candidate and choose "Look up evidence", or type a drug and disease above.</Notice>}
         {state.phase === "loading" && <Skeleton rows={7} label="Querying PubMed, ClinicalTrials.gov, openFDA and DailyMed" />}
         {state.phase === "error" && <Notice tone="bad">{state.message}</Notice>}
-        {state.phase === "done" && shown && <Result result={state.result} drug={shown.drug} disease={shown.disease} tab={tab} onTab={setTab} />}
+        {state.phase === "done" && <Result result={state.result} drug={state.result.query.drug_name} disease={state.result.query.disease_name} tab={tab} onTab={setTab} />}
       </div>
     </div>
   );
