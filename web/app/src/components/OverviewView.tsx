@@ -30,6 +30,7 @@ export function OverviewView({
   onView,
   onEvidence,
   onOpenTarget,
+  onBrief,
 }: {
   disease: string;
   state: QueryState;
@@ -39,6 +40,7 @@ export function OverviewView({
   onView: (view: View) => void;
   onEvidence: (drug: string) => void;
   onOpenTarget: (gene: string) => void;
+  onBrief: () => void;
 }) {
   const biology = useLookup<DiseaseBiologyResponse>("biology");
 
@@ -72,6 +74,9 @@ export function OverviewView({
           <h2>{disease}</h2>
           <p className="lede">Everything we have for this disease on one page. Each part says where it comes from.</p>
         </div>
+        <button type="button" className="btn" onClick={onBrief} title="Ranking, compared candidates, your notes and provenance, as one Markdown file">
+          Download research brief
+        </button>
       </header>
       <SearchBox initial={disease} options={rankedNames} busy={busy} onSearch={onSearch} />
 

@@ -7,7 +7,7 @@ import { CandidatesView } from "./components/CandidatesView.js";
 import type { Pin, QueryState } from "./components/CandidatesView.js";
 import { AboutView } from "./components/AboutView.js";
 import { CompareView } from "./components/CompareView.js";
-import { EvidenceView } from "./components/EvidenceView.js";
+import { EvidenceView, evidenceKey } from "./components/EvidenceView.js";
 import type { EvidenceRequest } from "./components/EvidenceView.js";
 import { HomeView } from "./components/HomeView.js";
 import { NotebookView } from "./components/NotebookView.js";
@@ -16,12 +16,16 @@ import { Rail } from "./components/Rail.js";
 import { TargetsView } from "./components/TargetsView.js";
 import type { TargetRequest } from "./components/TargetsView.js";
 import { useHashView } from "./hooks/useHashView.js";
+import { peekLookup } from "./hooks/useLookup.js";
 import { useNotebook } from "./hooks/useNotebook.js";
 import { useTheme } from "./hooks/useTheme.js";
 import { track } from "./lib/analytics.js";
+import { downloadMarkdown, slugify } from "./lib/download.js";
+import { buildResearchBrief } from "./lib/researchBrief.js";
 
 type SystemInfoResponse = components["schemas"]["SystemInfoResponse"];
 type SupportedDiseaseSummary = components["schemas"]["SupportedDiseaseSummary"];
+type EvidenceLookupResponse = components["schemas"]["EvidenceLookupResponse"];
 
 const MAX_PINS = 4;
 
@@ -131,6 +135,26 @@ export function App() {
     [setView],
   );
 
+  const downloadBrief = useCallback(() => {
+    track("brief_downloaded");
+    const markdown = buildResearchBrief({
+      disease,
+      ranking: queryState.phase === "done" ? queryState.result : null,
+      pins: pins.map((pin) => ({
+        drugName: pin.drugName,
+        rank: pin.rank,
+        score: pin.score,
+        evidence: peekLookup<EvidenceLookupResponse>("evidence", evidenceKey(pin.drugName, disease)),
+      })),
+      notes: notebook.entries
+        .filter((entry) => entry.diseaseName.trim().toLowerCase() === disease.trim().toLowerCase())
+        .map((entry) => ({ drugName: entry.drugName, status: entry.status, notes: entry.notes })),
+      dataSource: systemInfo?.data_provenance?.source ?? null,
+      generatedAt: new Date().toISOString(),
+    });
+    downloadMarkdown(`research-brief-${slugify(disease)}.md`, markdown);
+  }, [disease, queryState, pins, notebook.entries, systemInfo]);
+
   const rankedNames = (supported ?? []).map((item) => item.disease_name);
   const candidateCount = queryState.phase === "done" && queryState.result.model_status !== "not_available" ? (queryState.result.candidates ?? []).length : 0;
 
@@ -165,6 +189,7 @@ export function App() {
             onView={setView}
             onEvidence={openEvidence}
             onOpenTarget={openTarget}
+            onBrief={downloadBrief}
           />
         )}
         {view === "about" && <AboutView />}
@@ -196,7 +221,7 @@ export function App() {
             onEvidence={openEvidence}
           />
         )}
-        {view === "notebook" && <NotebookView notebook={notebook} workspaceDisease={disease} />}
+        {view === "notebook" && <NotebookView notebook={notebook} workspaceDisease={disease} onBrief={downloadBrief} />}
         <footer className="stage-foot">
           <p>Research hypothesis ranking. Not a treatment recommendation. Every output requires expert review.</p>
         </footer>
