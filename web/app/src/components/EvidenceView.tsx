@@ -101,7 +101,7 @@ export function EvidenceView({ request, workspaceDisease }: { request: EvidenceR
 }
 
 function Result({ result, drug, disease, tab, onTab }: { result: EvidenceLookupResponse; drug: string; disease: string; tab: TabId; onTab: (tab: TabId) => void }) {
-  const pubmed = result.bundle.pubmed ?? [];
+  const pubmed = byDrugInTitle(result.bundle.pubmed ?? [], drug);
   const trials = result.bundle.clinical_trials ?? [];
   const safety = result.bundle.safety ?? [];
 
@@ -127,7 +127,7 @@ function Result({ result, drug, disease, tab, onTab }: { result: EvidenceLookupR
           Download brief (Markdown)
         </button>
       </div>
-      <p className="axis-note">Up to five records per source are shown.</p>
+      <p className="axis-note">Up to five records per source are shown. Papers whose title names the drug are listed first; that is a keyword match, not a relevance judgement.</p>
 
       <Tabs
         label="Evidence type"
@@ -141,7 +141,7 @@ function Result({ result, drug, disease, tab, onTab }: { result: EvidenceLookupR
       />
       <div role="tabpanel" className="tabpanel">
         {tab === "literature" &&
-          (pubmed.length === 0 ? <Notice>No matching papers.</Notice> : <ul className="records">{pubmed.map((record) => <PubMedItem key={record.pmid} record={record} />)}</ul>)}
+          (pubmed.length === 0 ? <Notice>No matching papers.</Notice> : <ul className="records">{pubmed.map((record) => <PubMedItem key={record.pmid} record={record} drug={drug} />)}</ul>)}
         {tab === "trials" &&
           (trials.length === 0 ? <Notice>No matching trials.</Notice> : <ul className="records">{trials.map((record) => <TrialItem key={record.nct_id} record={record} />)}</ul>)}
         {tab === "labels" &&
@@ -152,11 +152,29 @@ function Result({ result, drug, disease, tab, onTab }: { result: EvidenceLookupR
   );
 }
 
+/** True when the title itself names the drug. This only reorders the list; it says nothing about whether the paper supports the drug. */
+function titleNamesDrug(title: string, drug: string): boolean {
+  const name = drug.trim().toLowerCase();
+  return name.length > 0 && title.toLowerCase().includes(name);
+}
+
+function byDrugInTitle<T extends { title: string }>(records: T[], drug: string): T[] {
+  return [...records.filter((r) => titleNamesDrug(r.title, drug)), ...records.filter((r) => !titleNamesDrug(r.title, drug))];
+}
+
+const BRIEF_NOTE_LIMIT = 300;
+const UI_TITLE_LIMIT = 240;
+
+function clip(text: string, limit: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  return clean.length <= limit ? clean : `${clean.slice(0, limit).trimEnd()}... (shortened, see the label)`;
+}
+
 function strengthTone(strength: string): ChipTone {
   return strength === "systematic_review" || strength === "controlled_trial" ? "ok" : "plain";
 }
 
-function PubMedItem({ record }: { record: PubMedEvidence }) {
+function PubMedItem({ record, drug }: { record: PubMedEvidence; drug: string }) {
   return (
     <li className="record">
       <span className="record-date mono">{shortDate(record.publication_date) || "n/d"}</span>
@@ -173,6 +191,7 @@ function PubMedItem({ record }: { record: PubMedEvidence }) {
         <p className="record-meta">
           {record.journal ?? "Journal not reported"}
           {record.strength !== "unknown" ? <Chip tone={strengthTone(record.strength)}>{record.strength.replace("_", " ")}</Chip> : null}
+          {titleNamesDrug(record.title, drug) ? <Chip tone="signal">title names the drug</Chip> : null}
         </p>
       </div>
     </li>
@@ -220,21 +239,26 @@ function SafetyItem({ record }: { record: SafetyEvidence }) {
         <p className="record-title">
           {record.url ? (
             <a href={record.url} target="_blank" rel="noreferrer">
-              {record.description}
+              {clip(record.description, UI_TITLE_LIMIT)}
             </a>
           ) : (
-            record.description
+            clip(record.description, UI_TITLE_LIMIT)
           )}
         </p>
         <p className="record-meta">{record.boxed_warning_present ? <Chip tone="bad">boxed warning</Chip> : null}</p>
-        {record.contraindication_text ? <p className="record-note">Contraindications: {record.contraindication_text}</p> : null}
+        {record.contraindication_text ? (
+          <details className="record-note">
+            <summary>Contraindications</summary>
+            <p>{record.contraindication_text}</p>
+          </details>
+        ) : null}
       </div>
     </li>
   );
 }
 
 export function buildEvidenceBriefMarkdown(result: EvidenceLookupResponse, drugName: string, diseaseName: string): string {
-  const pubmed = result.bundle.pubmed ?? [];
+  const pubmed = byDrugInTitle(result.bundle.pubmed ?? [], drugName);
   const clinicalTrials = result.bundle.clinical_trials ?? [];
   const safety = result.bundle.safety ?? [];
   const lines: string[] = [];
@@ -258,7 +282,8 @@ export function buildEvidenceBriefMarkdown(result: EvidenceLookupResponse, drugN
       const parts = [record.journal, record.publication_date, record.strength !== "unknown" ? record.strength : null].filter(Boolean);
       const suffix = parts.length > 0 ? ` (${parts.join(", ")})` : "";
       const titleMarkdown = record.url ? `[${record.title}](${record.url})` : record.title;
-      lines.push(`- ${titleMarkdown}${suffix}`);
+      const named = titleNamesDrug(record.title, drugName) ? " -- title names the drug" : "";
+      lines.push(`- ${titleMarkdown}${suffix}${named}`);
     }
   }
 
@@ -283,9 +308,9 @@ export function buildEvidenceBriefMarkdown(result: EvidenceLookupResponse, drugN
     for (const record of safety) {
       const label = SOURCE_LABEL[record.source] ?? record.source;
       const warning = record.boxed_warning_present ? " **boxed warning**" : "";
-      lines.push(`- ${label}: ${record.description}${warning}`);
+      lines.push(`- ${label}: ${clip(record.description, BRIEF_NOTE_LIMIT)}${warning}`);
       if (record.contraindication_text) {
-        lines.push(`  - Contraindications: ${record.contraindication_text}`);
+        lines.push(`  - Contraindications: ${clip(record.contraindication_text, BRIEF_NOTE_LIMIT)}`);
       }
     }
   }
