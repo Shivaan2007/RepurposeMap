@@ -5,7 +5,7 @@ import { STATUS_LABEL, STATUS_ORDER } from "../hooks/useNotebook.js";
 import type { HypothesisEntry, HypothesisStatus, Notebook } from "../hooks/useNotebook.js";
 import { Notice, ViewHeader } from "./ui.js";
 
-export function NotebookView({ notebook, workspaceDisease }: { notebook: Notebook; workspaceDisease: string }) {
+export function NotebookView({ notebook, workspaceDisease, onBrief }: { notebook: Notebook; workspaceDisease: string; onBrief: () => void }) {
   const [drug, setDrug] = useState("");
   const [disease, setDisease] = useState(workspaceDisease);
   const [message, setMessage] = useState<string | null>(null);
@@ -25,7 +25,13 @@ export function NotebookView({ notebook, workspaceDisease }: { notebook: Noteboo
       <ViewHeader
         title="Notebook"
         lede="Keep track of hypotheses while you review them, with a stage and your own notes. Stored only in this browser. It is not on a server, it is lost if this browser's site data is cleared, and it is not shared with any other device or person."
-      />
+      >
+        {workspaceDisease ? (
+          <button type="button" className="btn" onClick={onBrief} title="Ranking, compared candidates, your notes and provenance for the current disease, as one Markdown file">
+            Download research brief
+          </button>
+        ) : null}
+      </ViewHeader>
       <form className="inline-form two-fields" onSubmit={add}>
         <div className="field">
           <label htmlFor="notebook-drug-input">Drug</label>

@@ -193,7 +193,6 @@ def test_duplicate_records_from_a_source_are_passed_through_as_reported(client):
     endpoint never deduplicates, since two identical-looking records could be
     genuinely distinct source entries (e.g. two revisions of the same label)."""
 
-    from repurposemap.evidence import EvidenceSource
 
     duplicate_trial = demo_trial("NCT90000001")
     app.dependency_overrides[get_pubmed_adapter] = _override(_StubAdapter([]))

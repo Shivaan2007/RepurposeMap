@@ -11,7 +11,6 @@ pytest.importorskip("fastapi")
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-import repurposemap.api.app as app_module  # noqa: E402
 from repurposemap.api import cors as cors_module  # noqa: E402
 
 

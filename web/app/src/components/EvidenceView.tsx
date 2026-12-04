@@ -5,6 +5,7 @@ import type { components } from "@repurposemap/api-client";
 import { apiClient } from "../api.js";
 import { useLookup } from "../hooks/useLookup.js";
 import { track } from "../lib/analytics.js";
+import { downloadMarkdown, slugify } from "../lib/download.js";
 import { shortDate } from "../lib/format.js";
 import { Chip, Notice, Skeleton, Tabs, ViewHeader } from "./ui.js";
 import type { ChipTone } from "./ui.js";
@@ -121,7 +122,7 @@ function Result({ result, drug, disease, tab, onTab }: { result: EvidenceLookupR
           type="button"
           className="btn btn-small"
           onClick={() => {
-            const slug = `${drug}-${disease}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+            const slug = slugify(drug, disease);
             track("brief_downloaded");
             downloadMarkdown(`evidence-brief-${slug}.md`, buildEvidenceBriefMarkdown(result, drug, disease));
           }}
@@ -320,14 +321,4 @@ export function buildEvidenceBriefMarkdown(result: EvidenceLookupResponse, drugN
   lines.push("");
   lines.push("_Research hypothesis only, not a treatment recommendation. A record's presence is not proof of efficacy or safety -- see each item's own source._");
   return lines.join("\n");
-}
-
-function downloadMarkdown(filename: string, markdown: string): void {
-  const blob = new Blob([markdown], { type: "text/markdown" });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  URL.revokeObjectURL(url);
 }

@@ -20,6 +20,9 @@ jobs:
       # No torch: the GPU-only tests are skipped by ml/tests/conftest.py, which is what
       # the documented `pip install -e ".[api,dev]"` path gives a normal contributor.
       - run: pip install -e ".[api,dev]"
+      - run: pip install ruff
+      # Real defects only (unused or undefined names); the repo has no wider style rule set.
+      - run: ruff check ml --select F
       - run: python -m pytest -q
 
   frontend:
@@ -39,5 +42,7 @@ jobs:
         working-directory: web/app
       - run: npm test
         working-directory: web/client
+      - run: npm test
+        working-directory: web/app
       - run: npm run build
         working-directory: web/app

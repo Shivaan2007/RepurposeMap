@@ -15,7 +15,6 @@ import numpy as np  # noqa: E402
 
 from repurposemap.embeddings.negative_sampling import TypePools  # noqa: E402
 from repurposemap.embeddings.positive_store import build_positive_store  # noqa: E402
-from repurposemap.embeddings.rgcn_model import RGCN  # noqa: E402
 from repurposemap.embeddings.rgcn_train_gpu import (  # noqa: E402
     RGCNGPUTrainingConfig,
     SEARCH_CONFIGS,

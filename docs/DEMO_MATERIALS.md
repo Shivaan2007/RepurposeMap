@@ -6,7 +6,7 @@ GitHub project description. Companion to `docs/DEMO_SCRIPT.md` (the full
 click-through demo walkthrough) and `docs/PORTFOLIO.md` (resume bullets,
 tech stack, research/engineering contributions).
 
-State as of 2026-11-28: the frozen R-GCN has been evaluated once on the locked test (see
+State as of 2026-12-04: the frozen R-GCN has been evaluated once on the locked test (see
 [`docs/FINAL_RESULTS.md`](FINAL_RESULTS.md)), 5 precomputed R-GCN rankings are served, and the app is live at
 https://repurposemap.vercel.app (API: https://repurposemap-api.onrender.com). Same ground rule as before: state only what
 is true, and **never** describe the rankings as live model inference, as evidence that a drug works, or as a
@@ -19,14 +19,18 @@ field. Nothing is mocked or edited.
 
 | File | What it shows |
 |---|---|
-| [`01-status-and-query.png`](screenshots/01-status-and-query.png) | The left rail: system status ("API Connected", rankings precomputed for 5 diseases, live inference off) and the diseases that have a deployed ranking. |
-| [`02-ranked-candidates.png`](screenshots/02-ranked-candidates.png) | Lead image: a real ranked candidate list for "breast neoplasm", labelled "Precomputed ranking ... Not a live model inference result". Scores only; no explanation paths. |
-| [`03-not-available.png`](screenshots/03-not-available.png) | The honest empty state for a disease with no ranking. |
-| [`04-disease-biology.png`](screenshots/04-disease-biology.png) | Disease biology for breast cancer: real Open Targets genes (top of the view). |
-| [`05-target-scorecard.png`](screenshots/05-target-scorecard.png) | Target scorecard for ERBB2 from Open Targets. |
-| [`06-evidence-lookup.png`](screenshots/06-evidence-lookup.png) | Evidence lookup for doxorubicin and breast cancer: PubMed, ClinicalTrials.gov, openFDA and DailyMed all "ok" (top of the view; the safety section below it is much longer). |
+| [`01-home.png`](screenshots/01-home.png) | Home page: plain-language intro, search box, the 5 diseases with a ranking, the research-only notice. |
+| [`02-overview.png`](screenshots/02-overview.png) | Overview for breast cancer: top 5 drugs, top 5 genes, how to read it, research-brief button. |
+| [`03-ranked-candidates.png`](screenshots/03-ranked-candidates.png) | Full candidate list, labelled as a precomputed ranking, raw scores, no explanation paths. |
+| [`04-evidence-lookup.png`](screenshots/04-evidence-lookup.png) | Evidence lookup (PubMed, ClinicalTrials.gov, openFDA, DailyMed) with per-source status. |
+| [`05-compare.png`](screenshots/05-compare.png) | Compare view: two drugs side by side, bars from zero, "not looked up" shown explicitly. |
+| [`06-research-brief.png`](screenshots/06-research-brief.png) | Notebook with a saved hypothesis and the "Download research brief" button. |
+| [`07-not-ranked-overview.png`](screenshots/07-not-ranked-overview.png) | A disease with no ranking: honest explanation, did-you-mean chips, biology still shown. |
+| [`08-disease-biology.png`](screenshots/08-disease-biology.png) | Disease biology from Open Targets. |
+| [`09-target-scorecard.png`](screenshots/09-target-scorecard.png) | Target scorecard from Open Targets. |
+| [`10-how-well-does-it-work.png`](screenshots/10-how-well-does-it-work.png) | About page: results and limits in plain language. |
 
-Not captured: the Markdown brief download, the Compare view and the notebook.
+Not captured: the Markdown file the brief button downloads (its structure is covered by unit tests).
 
 ## 60-90 second demo script (elevator pitch)
 
