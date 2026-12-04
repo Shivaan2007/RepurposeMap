@@ -27,9 +27,28 @@ RepurposeMap is **not** a treatment recommendation system. It does not:
 - Candidate rankings are **precomputed** for 5 diseases and served from files, not computed live (`serving_mode: "precomputed"`). Any other disease honestly returns `model_status: "not_available"`.
 - Deployment details and how updates reach each side: [docs/DEPLOY_RUNBOOK.md](docs/DEPLOY_RUNBOOK.md).
 
-![Ranked candidates for breast neoplasm, from the live site](docs/screenshots/02-ranked-candidates.png)
+![Overview for breast cancer: top candidate drugs, top genes, how to read it](docs/screenshots/02-overview.png)
 
-More screenshots, all from the live site: [docs/DEMO_MATERIALS.md](docs/DEMO_MATERIALS.md).
+### The workflow
+
+Home (search) -> Overview -> Candidates -> Biology -> Targets -> Evidence -> Compare -> Notebook -> downloadable research brief (Markdown).
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/01-home.png) | ![Candidates](docs/screenshots/03-ranked-candidates.png) |
+| ![Evidence](docs/screenshots/04-evidence-lookup.png) | ![Compare](docs/screenshots/05-compare.png) |
+| ![Notebook and research brief](docs/screenshots/06-research-brief.png) | ![A disease with no ranking](docs/screenshots/07-not-ranked-overview.png) |
+| ![Disease biology](docs/screenshots/08-disease-biology.png) | ![How well does it work](docs/screenshots/10-how-well-does-it-work.png) |
+
+All captured from the live site on 2026-12-04, nothing mocked. Details: [docs/DEMO_MATERIALS.md](docs/DEMO_MATERIALS.md). Which diseases to try, and what each one shows: [docs/DEMO_DISEASES.md](docs/DEMO_DISEASES.md). How to widen rankings beyond 5 diseases (needs the trained checkpoint): [docs/EXPAND_RANKINGS.md](docs/EXPAND_RANKINGS.md).
+
+### Headline results and limits
+
+- Locked test (100 diseases, 498 pairs, evaluated once): R-GCN Hits@10 0.062, MRR 0.033, versus TransE 0.016. Low in absolute terms; a research baseline, not a validated predictor. Full tables: [docs/FINAL_RESULTS.md](docs/FINAL_RESULTS.md).
+- Time-travel check (exploratory): R-GCN recovered 1.9% of later-approved pairs, popularity 1.5% (no clear difference), random 0.5%.
+- Significance against TransE could not be computed (per-disease outcomes were not saved); this is documented, not hidden.
+- Served rankings carry scores only, no explanation paths, and cover 5 diseases. No clinician has reviewed any output.
+- Tech stack: React 18, TypeScript, Vite, hand-written CSS (Tailwind was not used), generated typed API client, FastAPI. Analytics are off unless `VITE_PLAUSIBLE_DOMAIN` is set; no error-monitoring service is connected.
 
 ## Architecture
 
@@ -127,7 +146,7 @@ Not implemented yet, as of this writing:
 The split is **by disease**, not by edge: every indication edge of a held-out disease is removed from training in both directions (`drug -> disease` and `disease -> drug`), all at once. See "Why not split by edge" in [ml/README.md](ml/README.md).
 
 - **100 locked test diseases**, holding out **498 indication pairs**, fixed once by `repurposemap.embeddings.export` and recorded in a local-only `locked_test_manifest.json` (never uploaded to Kaggle, never used for tuning).
-- A separate **validation** split (distinct from the locked test) is what the TransE 3-config search used for model selection. The R-GCN search, not yet run, uses the same validation split and the same selection rule (see [ml/RGCN_EVALUATION_PROTOCOL.md](ml/RGCN_EVALUATION_PROTOCOL.md)).
+- A separate **validation** split (distinct from the locked test) is what the TransE 3-config search used for model selection. The R-GCN search used the same validation split and the same selection rule, and its winner (`rgcn-wide`) is the model evaluated once on the locked test (see [ml/RGCN_EVALUATION_PROTOCOL.md](ml/RGCN_EVALUATION_PROTOCOL.md) and [docs/FINAL_RESULTS.md](docs/FINAL_RESULTS.md)).
 - The locked test is evaluated **exactly once**, after final training — `assert_eligible_for_locked_test_evaluation` refuses the run unless the checkpoint is marked `is_final_training`, the manifest's export fingerprint matches the checkpoint's, and the manifest's recomputed content fingerprint matches what the checkpoint recorded as expected.
 - Locked-test labels are kept out of the Kaggle training environment entirely; only `triples.npz`, `metadata.json` and `validation_indications.json` are uploaded.
 - No test-driven retuning: hyperparameters are chosen on validation metrics, never on the locked test.
