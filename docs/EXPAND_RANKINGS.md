@@ -1,7 +1,6 @@
-# Widening the ranked-disease list from 5 to 100
+# Widening the ranked-disease list from 5 to 105
 
-The app only shows a drug ranking for diseases that have a file in `data/serving/`. Today that is 5 diseases. The other
-100 diseases of the 100-disease locked test have no file yet. The ranking numbers have to come from the trained model, so
+The app only shows a drug ranking for diseases that have a file in `data/serving/`. Today that is 5 diseases, none of which is in the 100-disease locked test. The 100 locked-test diseases have no file yet. The ranking numbers have to come from the trained model, so
 this step has to run on the machine that has the final R-GCN checkpoint and its export directory (where `rgcn-final` was
 trained and evaluated). It does not run on the web host.
 
