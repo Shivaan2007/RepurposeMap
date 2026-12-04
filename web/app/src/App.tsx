@@ -1,82 +1,152 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { components } from "@repurposemap/api-client";
 
 import { apiClient } from "./api.js";
-import { CandidateComparisonPanel } from "./components/CandidateComparisonPanel.js";
-import { CandidateList } from "./components/CandidateList.js";
-import { DiseaseBiologyPanel } from "./components/DiseaseBiologyPanel.js";
-import { EvidencePanel } from "./components/EvidencePanel.js";
-import { HypothesisNotebookPanel } from "./components/HypothesisNotebookPanel.js";
-import { QueryForm } from "./components/QueryForm.js";
-import { StatusPanel } from "./components/StatusPanel.js";
-import { TargetScorecardPanel } from "./components/TargetScorecardPanel.js";
+import { BiologyView } from "./components/BiologyView.js";
+import { CandidatesView } from "./components/CandidatesView.js";
+import type { Pin, QueryState } from "./components/CandidatesView.js";
+import { CompareView } from "./components/CompareView.js";
+import { EvidenceView } from "./components/EvidenceView.js";
+import type { EvidenceRequest } from "./components/EvidenceView.js";
+import { NotebookView } from "./components/NotebookView.js";
+import { Rail } from "./components/Rail.js";
+import { TargetsView } from "./components/TargetsView.js";
+import type { TargetRequest } from "./components/TargetsView.js";
+import { useHashView } from "./hooks/useHashView.js";
+import { useNotebook } from "./hooks/useNotebook.js";
+import { useTheme } from "./hooks/useTheme.js";
 
 type SystemInfoResponse = components["schemas"]["SystemInfoResponse"];
-type RankingResponse = components["schemas"]["RankingResponse"];
+type SupportedDiseaseSummary = components["schemas"]["SupportedDiseaseSummary"];
 
-type QueryState =
-  | { phase: "idle" }
-  | { phase: "loading" }
-  | { phase: "error"; message: string }
-  | { phase: "done"; result: RankingResponse };
+const MAX_PINS = 4;
 
 export function App() {
+  const { choice: theme, cycle: cycleTheme } = useTheme();
+  const notebook = useNotebook();
+  const [view, setView] = useHashView();
+
   const [systemInfo, setSystemInfo] = useState<SystemInfoResponse | null>(null);
   const [systemInfoError, setSystemInfoError] = useState<string | null>(null);
+  const [supported, setSupported] = useState<SupportedDiseaseSummary[] | null>(null);
+
+  const [disease, setDisease] = useState("");
   const [queryState, setQueryState] = useState<QueryState>({ phase: "idle" });
-  const [sharedDiseaseName, setSharedDiseaseName] = useState("");
+  const [pins, setPins] = useState<Pin[]>([]);
+  const [evidenceRequest, setEvidenceRequest] = useState<EvidenceRequest | null>(null);
+  const [targetRequest, setTargetRequest] = useState<TargetRequest | null>(null);
+  const rankToken = useRef(0);
 
   useEffect(() => {
     apiClient
       .systemInfo()
       .then(setSystemInfo)
-      .catch(() => setSystemInfoError("API unreachable"));
+      .catch(() => setSystemInfoError("Unreachable"));
+    apiClient
+      .listSupportedDiseases()
+      .then((response) => setSupported(response.diseases ?? []))
+      .catch(() => setSupported([]));
   }, []);
 
-  async function handleSubmit(diseaseName: string) {
-    setSharedDiseaseName(diseaseName);
-    setQueryState({ phase: "loading" });
-    try {
-      const result = await apiClient.rankCandidates({ disease_name: diseaseName, top_k: 10 });
-      setQueryState({ phase: "done", result });
-    } catch {
-      setQueryState({ phase: "error", message: "Could not reach the ranking API." });
-    }
-  }
+  const rank = useCallback(
+    async (name: string) => {
+      const mine = ++rankToken.current;
+      setDisease(name);
+      setPins([]);
+      setQueryState({ phase: "loading" });
+      setView("candidates");
+      try {
+        const result = await apiClient.rankCandidates({ disease_name: name, top_k: 10 });
+        if (mine === rankToken.current) setQueryState({ phase: "done", result });
+      } catch {
+        if (mine === rankToken.current) setQueryState({ phase: "error", message: "Could not reach the ranking API." });
+      }
+    },
+    [setView],
+  );
+
+  const togglePin = useCallback((pin: Pin) => {
+    setPins((current) => {
+      if (current.some((existing) => existing.drugId === pin.drugId)) return current.filter((existing) => existing.drugId !== pin.drugId);
+      return current.length >= MAX_PINS ? current : [...current, pin];
+    });
+  }, []);
+
+  const addByName = useCallback((drugName: string) => {
+    setPins((current) => {
+      const drugId = `name:${drugName.toLowerCase()}`;
+      if (current.length >= MAX_PINS || current.some((existing) => existing.drugId === drugId || existing.drugName.toLowerCase() === drugName.toLowerCase())) return current;
+      return [...current, { drugId, drugName, rank: null, score: null }];
+    });
+  }, []);
+
+  const openEvidence = useCallback(
+    (drug: string) => {
+      setEvidenceRequest({ drug, disease, nonce: Date.now() });
+      setView("evidence");
+    },
+    [disease, setView],
+  );
+
+  const openTarget = useCallback(
+    (gene: string) => {
+      setTargetRequest({ gene, nonce: Date.now() });
+      setView("targets");
+    },
+    [setView],
+  );
+
+  const candidateCount = queryState.phase === "done" && queryState.result.model_status !== "not_available" ? (queryState.result.candidates ?? []).length : 0;
 
   return (
-    <div className="page">
-      <header className="page-header">
-        <h1>RepurposeMap</h1>
-        <p className="tagline">Explainable drug-repurposing research workspace</p>
-      </header>
-
-      <StatusPanel systemInfo={systemInfo} error={systemInfoError} />
-
-      <QueryForm onSubmit={handleSubmit} disabled={queryState.phase === "loading"} />
-
-      <section className="results" aria-live="polite">
-        {queryState.phase === "idle" && (
-          <p className="hint">Enter a disease or condition above, then generate and inspect drug-repurposing hypotheses.</p>
+    <div className="app">
+      <a className="skip-link" href="#main">
+        Skip to the main content
+      </a>
+      <Rail
+        systemInfo={systemInfo}
+        systemInfoError={systemInfoError}
+        supported={supported}
+        disease={disease}
+        busy={queryState.phase === "loading"}
+        onDisease={(name) => void rank(name)}
+        view={view}
+        onView={setView}
+        counts={{ candidates: candidateCount, compare: pins.length, notebook: notebook.entries.length }}
+        theme={theme}
+        onTheme={cycleTheme}
+      />
+      <main className="stage" id="main" tabIndex={-1}>
+        {view === "candidates" && (
+          <CandidatesView
+            disease={disease}
+            state={queryState}
+            pins={pins}
+            maxPins={MAX_PINS}
+            onTogglePin={togglePin}
+            onEvidence={openEvidence}
+            onNotebook={(drugName) => notebook.add(drugName, disease)}
+            inNotebook={(drugName) => notebook.has(drugName, disease)}
+          />
         )}
-        {queryState.phase === "loading" && <p className="hint">Querying the ranking API...</p>}
-        {queryState.phase === "error" && <p className="error">{queryState.message}</p>}
-        {queryState.phase === "done" && <CandidateList result={queryState.result} />}
-      </section>
-
-      <DiseaseBiologyPanel initialDiseaseName={sharedDiseaseName} />
-
-      <TargetScorecardPanel />
-
-      <EvidencePanel initialDiseaseName={sharedDiseaseName} />
-
-      <HypothesisNotebookPanel initialDiseaseName={sharedDiseaseName} />
-
-      <CandidateComparisonPanel initialDiseaseName={sharedDiseaseName} />
-
-      <footer className="page-footer">
-        <p>Research hypothesis ranking. Not a treatment recommendation. Every output requires expert review.</p>
-      </footer>
+        {view === "biology" && <BiologyView disease={disease} onOpenTarget={openTarget} />}
+        {view === "targets" && <TargetsView request={targetRequest} />}
+        {view === "evidence" && <EvidenceView request={evidenceRequest} workspaceDisease={disease} />}
+        {view === "compare" && (
+          <CompareView
+            disease={disease}
+            pins={pins}
+            maxPins={MAX_PINS}
+            onUnpin={(drugId) => setPins((current) => current.filter((pin) => pin.drugId !== drugId))}
+            onAddByName={addByName}
+            onEvidence={openEvidence}
+          />
+        )}
+        {view === "notebook" && <NotebookView notebook={notebook} workspaceDisease={disease} />}
+        <footer className="stage-foot">
+          <p>Research hypothesis ranking. Not a treatment recommendation. Every output requires expert review.</p>
+        </footer>
+      </main>
     </div>
   );
 }

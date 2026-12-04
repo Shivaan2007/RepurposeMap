@@ -79,7 +79,7 @@ disease still returns `model_status: "not_available"` with zero candidates. The 
 bundles carry scores but no explanation paths. Wiring a real model in from here is a *data*
 step, not a *code* step: run `repurposemap.serving.export_rankings` against
 the model's approved ranking output for each deployed demo disease. The
-frontend rendering (`CandidateList.tsx`, `QueryForm.tsx`) and
+frontend rendering (`CandidatesView.tsx`, `Rail.tsx`) and
 `RepurposingHypothesis` assembly point are already shaped to consume a real
 bundle once one lands.
 
