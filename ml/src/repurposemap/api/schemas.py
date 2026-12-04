@@ -37,6 +37,16 @@ class HealthResponse(BaseModel):
     api_version: str
 
 
+class ReadyResponse(BaseModel):
+    """What ``GET /ready`` returns: whether the precomputed ranking files this
+    deployment serves loaded and validated. Unlike ``/health`` it reads them."""
+
+    service: str
+    status: Literal["ready"]
+    api_version: str
+    served_diseases: int
+
+
 class ModelStatus(BaseModel):
     """Whether a real ranking model is configured. ``available=False`` is
     the honest default until a specific, eligible model is explicitly

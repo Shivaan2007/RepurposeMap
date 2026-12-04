@@ -18,6 +18,7 @@ import type { TargetRequest } from "./components/TargetsView.js";
 import { useHashView } from "./hooks/useHashView.js";
 import { useNotebook } from "./hooks/useNotebook.js";
 import { useTheme } from "./hooks/useTheme.js";
+import { track } from "./lib/analytics.js";
 
 type SystemInfoResponse = components["schemas"]["SystemInfoResponse"];
 type SupportedDiseaseSummary = components["schemas"]["SupportedDiseaseSummary"];
@@ -72,6 +73,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    track("session_started");
     apiClient
       .listSupportedDiseases()
       .then((response) => setSupported(response.diseases ?? []))
@@ -81,6 +83,7 @@ export function App() {
   const rank = useCallback(
     async (name: string) => {
       const mine = ++rankToken.current;
+      track("disease_searched");
       setDisease(name);
       setPins([]);
       setQueryState({ phase: "loading" });
@@ -96,6 +99,7 @@ export function App() {
   );
 
   const togglePin = useCallback((pin: Pin) => {
+    track("comparison_used");
     setPins((current) => {
       if (current.some((existing) => existing.drugId === pin.drugId)) return current.filter((existing) => existing.drugId !== pin.drugId);
       return current.length >= MAX_PINS ? current : [...current, pin];
@@ -112,6 +116,7 @@ export function App() {
 
   const openEvidence = useCallback(
     (drug: string) => {
+      track("evidence_opened");
       setEvidenceRequest({ drug, disease, nonce: Date.now() });
       setView("evidence");
     },
@@ -171,7 +176,10 @@ export function App() {
             maxPins={MAX_PINS}
             onTogglePin={togglePin}
             onEvidence={openEvidence}
-            onNotebook={(drugName) => notebook.add(drugName, disease)}
+            onNotebook={(drugName) => {
+              track("notebook_saved");
+              return notebook.add(drugName, disease);
+            }}
             inNotebook={(drugName) => notebook.has(drugName, disease)}
           />
         )}
