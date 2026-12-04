@@ -22,17 +22,19 @@ verbatim** from the existing locked-test table -- no new locked-test
 evaluation is run to produce this file.
 
 The R-GCN row was filled mechanically from `ml/experiments/rgcn_final_locked_test_ca9313b1.json`
-(`ml/scripts/fill_final_results.py`), not by hand.
+(`ml/scripts/fill_final_results.py`), not by hand. On 2026-12-04 every number in this table was re-checked against the frozen artifacts
+(`ml/experiments/rgcn_final_locked_test_ca9313b1.json`, `ml/results/rgcn_final_locked_test_ca9313b1_raw.json`,
+`ml/experiments/transe_stage_d_final_locked_test_c8997e9.json`); no evaluation was re-run.
 
-| | Hits@1 | Hits@3 | Hits@10 | MRR | Macro AP |
-|---|---|---|---|---|---|
-| Path baseline (bounded candidates) | 0.01004 | 0.04016 | 0.08635 | 0.03329 | not computed¹ |
-| Popularity baseline (full universe, *approximate*) | 0.0 | ~0.004 | ~0.014 | ~0.0062 | not computed¹ |
-| Final TransE (full universe) | 0.0020 | 0.0040 | 0.0161 | 0.0100 | not computed¹ |
-| **Final R-GCN (full universe)** | 0.0120 | 0.0281 | 0.0622 | 0.0334 | 0.0332 |
+| | Hits@1 | Hits@3 | Hits@10 | MRR | Macro AP | Micro AP |
+|---|---|---|---|---|---|---|
+| Path baseline (bounded candidates) | 0.01004 | 0.04016 | 0.08635 | 0.03329 | not computed¹ | not computed¹ |
+| Popularity baseline (full universe, *approximate*) | 0.0 | ~0.004 | ~0.014 | ~0.0062 | not computed¹ | not computed¹ |
+| Final TransE (full universe) | 0.0020 | 0.0040 | 0.0161 | 0.0100 | 0.0141 | 0.0031 |
+| **Final R-GCN (full universe)** | 0.0120 | 0.0281 | 0.0622 | 0.0334 | 0.0332 | 0.0320 |
 
-¹ Macro AP was computed for R-GCN's validation-search selection rule and for the final R-GCN locked-test
-run. It was not computed against the locked test for the path, popularity and TransE rows, and it is left
+¹ Macro and micro AP were recorded in the locked-test artifacts for the final TransE and the final R-GCN only. They were not computed
+against the locked test for the path and popularity rows, and are left
 blank rather than backfilled: doing so would mean re-reading the locked-test labels for models whose one
 evaluation has already run.
 
