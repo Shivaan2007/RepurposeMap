@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 
-export const VIEWS = ["candidates", "biology", "targets", "evidence", "compare", "notebook"] as const;
+export const VIEWS = ["home", "overview", "candidates", "biology", "targets", "evidence", "compare", "notebook", "about"] as const;
 export type View = (typeof VIEWS)[number];
 
 function fromHash(): View {
   const raw = window.location.hash.replace(/^#\/?/, "");
-  return (VIEWS as readonly string[]).includes(raw) ? (raw as View) : "candidates";
+  return (VIEWS as readonly string[]).includes(raw) ? (raw as View) : "home";
 }
 
 /** Which workspace view is showing, kept in the URL hash so a view can be
@@ -22,6 +22,7 @@ export function useHashView(): [View, (view: View) => void] {
   const setView = useCallback((next: View) => {
     if (window.location.hash !== `#/${next}`) window.location.hash = `/${next}`;
     setViewState(next);
+    window.scrollTo({ top: 0 });
   }, []);
 
   return [view, setView];

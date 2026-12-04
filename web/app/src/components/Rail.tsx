@@ -10,6 +10,7 @@ type SystemInfoResponse = components["schemas"]["SystemInfoResponse"];
 type SupportedDiseaseSummary = components["schemas"]["SupportedDiseaseSummary"];
 
 const NAV: { id: View; label: string; hint: string }[] = [
+  { id: "overview", label: "Overview", hint: "Everything on one disease, on one page" },
   { id: "candidates", label: "Candidates", hint: "Ranked drugs for the disease" },
   { id: "biology", label: "Biology", hint: "Genes behind the disease" },
   { id: "targets", label: "Targets", hint: "Is a gene druggable?" },
@@ -54,13 +55,13 @@ export function Rail({ systemInfo, systemInfoError, supported, disease, busy, on
     <aside className="rail" aria-label="Workspace">
       <div className="rail-head">
         <Contours />
-        <div className="brand">
+        <button type="button" className="brand" onClick={() => onView("home")} aria-label="RepurposeMap home">
           <Mark />
-          <div>
-            <h1>RepurposeMap</h1>
-            <p>Drug-repurposing research workspace</p>
-          </div>
-        </div>
+          <span>
+            <span className="brand-name">RepurposeMap</span>
+            <span className="brand-sub">Drug-repurposing explorer</span>
+          </span>
+        </button>
       </div>
 
       <section className="rail-section" aria-label="Disease">
@@ -77,7 +78,7 @@ export function Rail({ systemInfo, systemInfoError, supported, disease, busy, on
             disabled={busy}
           />
           <button type="submit" disabled={busy || draft.trim().length === 0}>
-            Rank
+            Search
           </button>
         </form>
         <div className="chip-set" role="group" aria-label="Diseases with a precomputed ranking">
@@ -134,8 +135,8 @@ export function Rail({ systemInfo, systemInfoError, supported, disease, busy, on
           <div>
             <dt>Rankings</dt>
             <dd>
-              <span className={`dot dot-${supportedCount > 0 ? "ok" : "warn"}`} aria-hidden="true" />
-              {supportedCount > 0 ? `Precomputed, ${supportedCount} diseases` : "None deployed"}
+              <span className={`dot dot-${supported === null ? "wait" : supportedCount > 0 ? "ok" : "warn"}`} aria-hidden="true" />
+              {supported === null ? "Checking" : supportedCount > 0 ? `Precomputed, ${supportedCount} diseases` : "None deployed"}
             </dd>
           </div>
           <div>
@@ -154,6 +155,9 @@ export function Rail({ systemInfo, systemInfoError, supported, disease, busy, on
       </section>
 
       <div className="rail-foot">
+        <button type="button" className="rail-link" aria-current={view === "about" ? "page" : undefined} onClick={() => onView("about")}>
+          How well does it work?
+        </button>
         <button type="button" className="theme-toggle" onClick={onTheme} aria-label={`Colour theme: ${theme}. Click to change.`}>
           Theme: {theme}
         </button>

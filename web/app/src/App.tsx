@@ -5,10 +5,13 @@ import { apiClient } from "./api.js";
 import { BiologyView } from "./components/BiologyView.js";
 import { CandidatesView } from "./components/CandidatesView.js";
 import type { Pin, QueryState } from "./components/CandidatesView.js";
+import { AboutView } from "./components/AboutView.js";
 import { CompareView } from "./components/CompareView.js";
 import { EvidenceView } from "./components/EvidenceView.js";
 import type { EvidenceRequest } from "./components/EvidenceView.js";
+import { HomeView } from "./components/HomeView.js";
 import { NotebookView } from "./components/NotebookView.js";
+import { OverviewView } from "./components/OverviewView.js";
 import { Rail } from "./components/Rail.js";
 import { TargetsView } from "./components/TargetsView.js";
 import type { TargetRequest } from "./components/TargetsView.js";
@@ -37,11 +40,38 @@ export function App() {
   const [targetRequest, setTargetRequest] = useState<TargetRequest | null>(null);
   const rankToken = useRef(0);
 
+  const [waking, setWaking] = useState(false);
+
+  // The free host sleeps when idle and takes up to a minute to wake: keep trying, and say so, before calling it unreachable.
   useEffect(() => {
-    apiClient
-      .systemInfo()
-      .then(setSystemInfo)
-      .catch(() => setSystemInfoError("Unreachable"));
+    let cancelled = false;
+    const attempt = (n: number) => {
+      apiClient
+        .systemInfo()
+        .then((info) => {
+          if (cancelled) return;
+          setSystemInfo(info);
+          setSystemInfoError(null);
+          setWaking(false);
+        })
+        .catch(() => {
+          if (cancelled) return;
+          if (n >= 8) {
+            setWaking(false);
+            setSystemInfoError("Unreachable");
+            return;
+          }
+          setWaking(true);
+          window.setTimeout(() => attempt(n + 1), 6000);
+        });
+    };
+    attempt(0);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     apiClient
       .listSupportedDiseases()
       .then((response) => setSupported(response.diseases ?? []))
@@ -54,7 +84,7 @@ export function App() {
       setDisease(name);
       setPins([]);
       setQueryState({ phase: "loading" });
-      setView("candidates");
+      setView("overview");
       try {
         const result = await apiClient.rankCandidates({ disease_name: name, top_k: 10 });
         if (mine === rankToken.current) setQueryState({ phase: "done", result });
@@ -96,6 +126,7 @@ export function App() {
     [setView],
   );
 
+  const rankedNames = (supported ?? []).map((item) => item.disease_name);
   const candidateCount = queryState.phase === "done" && queryState.result.model_status !== "not_available" ? (queryState.result.candidates ?? []).length : 0;
 
   return (
@@ -117,6 +148,21 @@ export function App() {
         onTheme={cycleTheme}
       />
       <main className="stage" id="main" tabIndex={-1}>
+        <h1 className="visually-hidden">RepurposeMap</h1>
+        {view === "home" && <HomeView rankedNames={rankedNames} waking={waking} apiDown={systemInfoError !== null} onSearch={(name) => void rank(name)} onView={setView} />}
+        {view === "overview" && (
+          <OverviewView
+            disease={disease}
+            state={queryState}
+            rankedNames={rankedNames}
+            busy={queryState.phase === "loading"}
+            onSearch={(name) => void rank(name)}
+            onView={setView}
+            onEvidence={openEvidence}
+            onOpenTarget={openTarget}
+          />
+        )}
+        {view === "about" && <AboutView />}
         {view === "candidates" && (
           <CandidatesView
             disease={disease}

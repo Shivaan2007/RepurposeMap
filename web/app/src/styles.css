@@ -235,14 +235,27 @@ button {
   color: var(--signal);
 }
 
-.brand h1 {
+.brand {
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.brand-name,
+.brand-sub {
+  display: block;
+}
+.brand-name {
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 
-.brand p {
+.brand-sub {
   color: var(--ink-3);
   font-size: 0.8rem;
   line-height: 1.3;
@@ -1600,5 +1613,192 @@ button:disabled {
   .record {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
+  }
+}
+
+
+/* ---- Home, overview, about ---- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.rail-link {
+  display: block;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.rail-link[aria-current="page"],
+.rail-link:hover {
+  color: var(--signal-ink);
+}
+.searchbox {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 44rem;
+}
+.searchbox input {
+  flex: 1;
+  min-width: 0;
+}
+.searchbox-large input {
+  padding: 0.85rem 1rem;
+  font-size: 1.05rem;
+}
+.searchbox-large .btn {
+  padding-inline: 1.4rem;
+  font-size: 1rem;
+}
+.hero {
+  padding: 1.5rem 0 1.25rem;
+  max-width: 48rem;
+}
+.eyebrow {
+  margin-bottom: 0.6rem;
+  color: var(--signal-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.hero-lede {
+  margin: 1rem 0 1.4rem;
+  max-width: 40rem;
+  color: var(--ink-2);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+.hero .notice {
+  margin-top: 1rem;
+}
+.try {
+  margin-top: 1.1rem;
+}
+.try-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--ink-3);
+  font-size: 0.82rem;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--signal);
+  border-radius: 50%;
+  color: var(--signal-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.step h3,
+.safety h3,
+.ov-panel h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.step p {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.safety {
+  max-width: 48rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--signal);
+  background: var(--signal-wash);
+}
+.safety ul {
+  margin: 0.4rem 0 0.6rem 1.1rem;
+  line-height: 1.5;
+}
+.ov-panel {
+  max-width: 48rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.ov-panel p,
+.ov-panel li {
+  line-height: 1.55;
+}
+.ov-panel ul:not(.ov-list) {
+  margin-left: 1.1rem;
+}
+.ov-panel p + p {
+  margin-top: 0.6rem;
+}
+.ov-list {
+  list-style: none;
+  margin: 0.5rem 0 0.25rem;
+  padding: 0;
+}
+.ov-list li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 9rem auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.ov-rank {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.ov-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.ov-empty-title {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.ov-empty p + p,
+.ov-empty .try {
+  margin-top: 0.7rem;
+}
+.about-view .ov-panel:first-of-type {
+  border-top: 0;
+}
+@media (max-width: 40rem) {
+  .searchbox {
+    flex-direction: column;
+  }
+  .ov-list li {
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  }
+  .ov-list li .bar {
+    display: none;
   }
 }
