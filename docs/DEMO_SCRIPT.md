@@ -16,7 +16,7 @@ never pretends to have an answer it doesn't have."
 
 ## 2. System status tells the truth
 
-Open the app. Point at the status panel (`GET /api/v1/system/info`) --
+Open the app. Point at the system block in the left rail (`GET /api/v1/system/info`) --
 it reports whether a ranking model is actually available. Today it
 reports `False`, honestly, because no R-GCN/TransE checkpoint is wired in
 yet. Say this is deliberate: "this never fakes a model being ready."
