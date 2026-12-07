@@ -210,6 +210,10 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="attach graph-connectivity paths (drug -> ... -> disease) to each ranked drug; scores and ranks are "
         "never changed, and direct drug-disease edges are hidden. Not evidence that a drug works.",
     )
+    parser.add_argument(
+        "--include-caution-paths", action="store_true",
+        help="also keep explanation paths with caution hops (side effects, exposures, ontology parents); off by default",
+    )
     parser.add_argument("--explanation-max-length", type=int, default=DEFAULT_EXPLANATION_MAX_LENGTH)
     parser.add_argument("--explanation-paths-per-drug", type=int, default=DEFAULT_PATHS_PER_CANDIDATE)
     parser.add_argument("--source-commit", default=None, help="defaults to the current git commit if omitted")
@@ -264,6 +268,7 @@ def main(argv: list[str] | None = None) -> int:
             paths_by_drug = explanation_paths_for(
                 graph, disease_id, [c["drug_id"] for c in candidates],
                 max_length=args.explanation_max_length, paths_per_candidate=args.explanation_paths_per_drug,
+                exclude_caution=not args.include_caution_paths,
             )
             for candidate in candidates:
                 candidate["explanation_paths"] = paths_by_drug[candidate["drug_id"]]

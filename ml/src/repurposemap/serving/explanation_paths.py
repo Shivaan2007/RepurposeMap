@@ -13,6 +13,10 @@ Rules, all reused from the path baseline rather than re-invented:
 * Paths are scored with ``repurposemap.scoring.path_quality`` and only valid
   ones are kept, best first. ``path_score`` is that heuristic, not a
   probability.
+* Paths containing any "caution" hop (side-effect links, exposures, ontology
+  parent-child hops, absent-phenotype links) are dropped by default. The path
+  baseline penalises these; as an *explanation* a drug's side effect matching
+  a disease symptom would mislead. ``exclude_caution=False`` keeps them.
 * A drug with no valid path within ``max_length`` gets an empty list. That is
   shown honestly as "no path", never padded.
 """
@@ -43,6 +47,7 @@ def explanation_paths_for(
     neighbour_counts: Mapping[str, int] | None = None,
     time_limit_s: float = 5.0,
     max_edge_checks: int = 1_000_000,
+    exclude_caution: bool = True,
 ) -> dict[str, list[dict]]:
     """Return ``{drug_id: [ExplanationPathRecord-shaped dict, ...]}``.
 
@@ -79,7 +84,10 @@ def explanation_paths_for(
             time_limit_s=time_limit_s,
             max_edge_checks=max_edge_checks,
         )
-        ranked = rank_paths(result.paths, policy, neighbour_counts)[:paths_per_candidate]
+        ranked = rank_paths(result.paths, policy, neighbour_counts)
+        if exclude_caution:
+            ranked = [p for p in ranked if "caution" not in p.score.hop_categories]
+        ranked = ranked[:paths_per_candidate]
         out[drug_id] = [
             {
                 "steps": [
