@@ -56,6 +56,7 @@ What it does and does not do:
 
 - It never changes a rank or a score. A test checks this.
 - Every direct drug-disease edge is hidden, so a known indication is never shown as its own explanation.
+- Paths with any "caution" hop (a drug's side effect matching a disease symptom, exposures, ontology parent links) are dropped; add `--include-caution-paths` to keep them.
 - A drug with no path within 3 hops gets none, shown honestly as no path.
 - A path is connectivity in a knowledge graph. It is not evidence that the drug works.
 - Tested here on a small synthetic graph. The end-to-end script test needs torch and was skipped in this environment, so run the
