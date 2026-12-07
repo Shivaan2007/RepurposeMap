@@ -61,3 +61,13 @@ What it does and does not do:
 - A path is connectivity in a knowledge graph. It is not evidence that the drug works.
 - Tested here on a small synthetic graph. The end-to-end script test needs torch and was skipped in this environment, so run the
   command on a few diseases first and open one output file before running all 105.
+
+## Check the output before committing
+
+```bash
+PYTHONPATH=ml/src python3 ml/scripts/check_serving_bundles.py data/serving --expected-count 105 --baseline-dir <folder holding the previous 5 bundles>
+```
+
+It never edits files. It confirms every file validates, each has 10 candidates, every path runs from the drug to the disease, no
+path uses an indication/contraindication/off-label relation or a caution hop, and (with `--baseline-dir`) that the diseases
+that were already served kept identical drugs and scores. It prints `OK` or lists each problem and exits non-zero.
