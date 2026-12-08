@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "disease_id": "84319",
+  "disease_name": "acute myeloid leukemia with abnormal bone marrow eosinophils inv(16)(p13q22) or t(16;16)(p13;q22)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14504",
+      "drug_name": "Floxuridine",
+      "rank": 1,
+      "score": 3.134208917617798,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14186",
+      "drug_name": "Cisplatin",
+      "rank": 2,
+      "score": 3.128615379333496,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "715",
+              "target_name": "MYH11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "715",
+              "source_name": "MYH11",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84319",
+              "target_name": "acute myeloid leukemia with abnormal bone marrow eosinophils inv(16)(p13q22) or t(16;16)(p13;q22)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15413",
+      "drug_name": "Gemcitabine",
+      "rank": 3,
+      "score": 2.9702954292297363,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 4,
+      "score": 2.8069510459899902,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15149",
+      "drug_name": "Idarubicin",
+      "rank": 5,
+      "score": 2.641327381134033,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14780",
+      "drug_name": "Cytarabine",
+      "rank": 6,
+      "score": 2.6013636589050293,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14789",
+      "drug_name": "Daunorubicin",
+      "rank": 7,
+      "score": 2.565582036972046,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15805",
+      "drug_name": "Clofarabine",
+      "rank": 8,
+      "score": 2.4642629623413086,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14604",
+      "drug_name": "Etoposide",
+      "rank": 9,
+      "score": 2.398603677749634,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20212",
+      "drug_name": "Melphalan",
+      "rank": 10,
+      "score": 2.304713726043701,
+      "explanation_paths": []
+    }
+  ]
+}

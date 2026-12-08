@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "disease_id": "37613",
+  "disease_name": "hypereosinophilic syndrome",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14142",
+      "drug_name": "Metoprolol",
+      "rank": 1,
+      "score": 2.5758769512176514,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14162",
+      "drug_name": "Atenolol",
+      "rank": 2,
+      "score": 2.3878889083862305,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 3,
+      "score": 2.2776129245758057,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14467",
+      "drug_name": "Copanlisib",
+      "rank": 4,
+      "score": 2.107893943786621,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14369",
+      "drug_name": "Nebivolol",
+      "rank": 5,
+      "score": 1.91419517993927,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16837",
+      "drug_name": "Urea",
+      "rank": 6,
+      "score": 1.8712811470031738,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16837",
+              "source_name": "Urea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1533",
+              "target_name": "IL6ST",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1533",
+              "source_name": "IL6ST",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16837",
+              "source_name": "Urea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3259",
+              "target_name": "TLR4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3259",
+              "source_name": "TLR4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14373",
+      "drug_name": "Vandetanib",
+      "rank": 7,
+      "score": 1.7416921854019165,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14373",
+              "source_name": "Vandetanib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1770",
+              "target_name": "TLR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1770",
+              "source_name": "TLR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14373",
+              "source_name": "Vandetanib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1327",
+              "target_name": "PTK6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1327",
+              "source_name": "PTK6",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1559",
+              "target_name": "GATA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1559",
+              "source_name": "GATA3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14373",
+              "source_name": "Vandetanib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2674",
+              "target_name": "TEK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2674",
+              "source_name": "TEK",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1559",
+              "target_name": "GATA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1559",
+              "source_name": "GATA3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14955",
+      "drug_name": "Vincristine",
+      "rank": 8,
+      "score": 1.7288379669189453,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14955",
+              "source_name": "Vincristine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12607",
+              "target_name": "TUBB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12607",
+              "source_name": "TUBB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1770",
+              "target_name": "TLR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1770",
+              "source_name": "TLR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14955",
+              "source_name": "Vincristine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4125",
+              "target_name": "RALBP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4125",
+              "source_name": "RALBP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1559",
+              "target_name": "GATA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1559",
+              "source_name": "GATA3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14955",
+              "source_name": "Vincristine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12607",
+              "target_name": "TUBB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12607",
+              "source_name": "TUBB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4975",
+              "target_name": "MYD88",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4975",
+              "source_name": "MYD88",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14590",
+      "drug_name": "Ozanimod",
+      "rank": 9,
+      "score": 1.7137463092803955,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14590",
+              "source_name": "Ozanimod",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3800",
+              "target_name": "AKR1C2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3800",
+              "source_name": "AKR1C2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1533",
+              "target_name": "IL6ST",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1533",
+              "source_name": "IL6ST",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 10,
+      "score": 1.6995185613632202,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14033",
+              "source_name": "Fluocinonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4738",
+              "target_name": "IL5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4738",
+              "source_name": "IL5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14033",
+              "source_name": "Fluocinonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1559",
+              "target_name": "GATA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1559",
+              "source_name": "GATA3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37613",
+              "target_name": "hypereosinophilic syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    }
+  ]
+}

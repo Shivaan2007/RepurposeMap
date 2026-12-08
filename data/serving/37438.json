@@ -1,0 +1,1113 @@
+{
+  "schema_version": 1,
+  "disease_id": "37438",
+  "disease_name": "ependymoblastoma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14142",
+      "drug_name": "Metoprolol",
+      "rank": 1,
+      "score": 5.608869552612305,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2077",
+              "target_name": "RAB3A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2077",
+              "source_name": "RAB3A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13807",
+              "target_name": "CYP2D6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13807",
+              "source_name": "CYP2D6",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15597",
+      "drug_name": "Ruxolitinib",
+      "rank": 2,
+      "score": 5.208949089050293,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1618",
+              "target_name": "JAK2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1618",
+              "source_name": "JAK2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "34911",
+              "target_name": "HES5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "34911",
+              "source_name": "HES5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1410",
+              "target_name": "JAK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1410",
+              "source_name": "JAK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1410",
+              "target_name": "JAK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1410",
+              "source_name": "JAK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3911",
+              "target_name": "TGFBR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3911",
+              "source_name": "TGFBR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15481",
+      "drug_name": "Topotecan",
+      "rank": 3,
+      "score": 4.993574142456055,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "139",
+              "target_name": "PCNA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "139",
+              "source_name": "PCNA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "236",
+              "target_name": "CDKN2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "236",
+              "source_name": "CDKN2A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14604",
+      "drug_name": "Etoposide",
+      "rank": 4,
+      "score": 4.838747024536133,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "1497",
+              "target_name": "GSTP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1497",
+              "source_name": "GSTP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "1497",
+              "target_name": "GSTP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1497",
+              "source_name": "GSTP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1395",
+              "target_name": "TGM2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1395",
+              "source_name": "TGM2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14934",
+      "drug_name": "Cyclosporine",
+      "rank": 5,
+      "score": 4.702128887176514,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14934",
+              "source_name": "Cyclosporine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3238",
+              "target_name": "CAMLG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3238",
+              "source_name": "CAMLG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14934",
+              "source_name": "Cyclosporine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4238",
+              "target_name": "PPIA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4238",
+              "source_name": "PPIA",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "139",
+              "target_name": "PCNA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "139",
+              "source_name": "PCNA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14934",
+              "source_name": "Cyclosporine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5875",
+              "target_name": "PPP3R2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5875",
+              "source_name": "PPP3R2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1748",
+              "target_name": "CCND1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1748",
+              "source_name": "CCND1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14162",
+      "drug_name": "Atenolol",
+      "rank": 6,
+      "score": 4.699067115783691,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2077",
+              "target_name": "RAB3A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2077",
+              "source_name": "RAB3A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13807",
+              "target_name": "CYP2D6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13807",
+              "source_name": "CYP2D6",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14275",
+      "drug_name": "Doxorubicin",
+      "rank": 7,
+      "score": 4.463205337524414,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "11369",
+              "target_name": "POR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11369",
+              "source_name": "POR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8583",
+              "target_name": "CBR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8583",
+              "source_name": "CBR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14975",
+      "drug_name": "Sirolimus",
+      "rank": 8,
+      "score": 4.375160217285156,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6705",
+              "target_name": "FKBP1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6705",
+              "source_name": "FKBP1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "799",
+              "target_name": "FGF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "799",
+              "source_name": "FGF2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7214",
+              "target_name": "S100B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7214",
+              "source_name": "S100B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2927",
+              "target_name": "HRAS",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2927",
+              "source_name": "HRAS",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14719",
+      "drug_name": "Epirubicin",
+      "rank": 9,
+      "score": 4.374934196472168,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14719",
+              "source_name": "Epirubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8077",
+              "target_name": "PLA2G4A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8077",
+              "source_name": "PLA2G4A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14719",
+              "source_name": "Epirubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8077",
+              "target_name": "PLA2G4A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8077",
+              "source_name": "PLA2G4A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "772",
+              "target_name": "RELA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "772",
+              "source_name": "RELA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14719",
+              "source_name": "Epirubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14789",
+      "drug_name": "Daunorubicin",
+      "rank": 10,
+      "score": 4.196390151977539,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14789",
+              "source_name": "Daunorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "11369",
+              "target_name": "POR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11369",
+              "source_name": "POR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14789",
+              "source_name": "Daunorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37438",
+              "target_name": "ependymoblastoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    }
+  ]
+}

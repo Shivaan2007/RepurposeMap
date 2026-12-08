@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "disease_id": "29887",
+  "disease_name": "Meniere disease",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "19223",
+      "drug_name": "Pargyline",
+      "rank": 1,
+      "score": 2.5976722240448,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14914",
+      "drug_name": "Procarbazine",
+      "rank": 2,
+      "score": 1.987342119216919,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14884",
+      "drug_name": "Phenelzine",
+      "rank": 3,
+      "score": 1.9518179893493652,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14904",
+      "drug_name": "Safinamide",
+      "rank": 4,
+      "score": 1.8131535053253174,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15333",
+      "drug_name": "Rasagiline",
+      "rank": 5,
+      "score": 1.6940340995788574,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14897",
+      "drug_name": "Zolmitriptan",
+      "rank": 6,
+      "score": 1.6390793323516846,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15780",
+      "drug_name": "Sulfapyridine",
+      "rank": 7,
+      "score": 1.5830802917480469,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19222",
+      "drug_name": "Isocarboxazid",
+      "rank": 8,
+      "score": 1.5595920085906982,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14128",
+      "drug_name": "Ascorbic acid",
+      "rank": 9,
+      "score": 1.5265958309173584,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14153",
+      "drug_name": "Valproic acid",
+      "rank": 10,
+      "score": 1.4953597784042358,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14153",
+              "source_name": "Valproic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1122",
+              "target_name": "PPARA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1122",
+              "source_name": "PPARA",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "194",
+              "target_name": "PRKCB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "194",
+              "source_name": "PRKCB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "29887",
+              "target_name": "Meniere disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    }
+  ]
+}

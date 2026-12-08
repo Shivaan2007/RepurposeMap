@@ -6,9 +6,9 @@
   "provenance": {
     "ranking_method": "rgcn",
     "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
-    "source_commit": "4e148af51e1d3fb1c8d02eb62a55cd478d3e62f6"
+    "source_commit": null
   },
-  "generated_at": "2026-11-27T03:38:15.045691+00:00",
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
   "candidate_universe": {
     "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
     "size": 7957
@@ -19,70 +19,950 @@
       "drug_name": "Hydroxyurea",
       "rank": 1,
       "score": 7.63011360168457,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1164",
+              "target_name": "EEF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1164",
+              "source_name": "EEF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1552",
+              "target_name": "MDM2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1552",
+              "source_name": "MDM2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5445",
+              "target_name": "RIF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5445",
+              "source_name": "RIF1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
     },
     {
       "drug_id": "15481",
       "drug_name": "Topotecan",
       "rank": 2,
       "score": 6.559678077697754,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9101",
+              "target_name": "UTP20",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9101",
+              "source_name": "UTP20",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "999",
+              "target_name": "PRICKLE3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "999",
+              "source_name": "PRICKLE3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
     },
     {
       "drug_id": "14155",
       "drug_name": "Gefitinib",
       "rank": 3,
       "score": 6.210831642150879,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14155",
+              "source_name": "Gefitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14155",
+              "source_name": "Gefitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4735",
+              "target_name": "ORM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4735",
+              "source_name": "ORM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "34119",
+              "target_name": "GSDMB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "34119",
+              "source_name": "GSDMB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14155",
+              "source_name": "Gefitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10035",
+              "target_name": "RAPH1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10035",
+              "source_name": "RAPH1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
     },
     {
       "drug_id": "14242",
       "drug_name": "Meloxicam",
       "rank": 4,
       "score": 5.945030212402344,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4425",
+              "target_name": "PTGS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4425",
+              "source_name": "PTGS2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3901",
+              "target_name": "ABCC4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3901",
+              "source_name": "ABCC4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2969",
+              "target_name": "PDZK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2969",
+              "source_name": "PDZK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        }
+      ]
     },
     {
       "drug_id": "14186",
       "drug_name": "Cisplatin",
       "rank": 5,
       "score": 5.825654983520508,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3841",
+              "target_name": "NQO1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3841",
+              "source_name": "NQO1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "7034",
+              "target_name": "XDH",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7034",
+              "source_name": "XDH",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "8946",
+              "target_name": "ATP7B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8946",
+              "source_name": "ATP7B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        }
+      ]
     },
     {
       "drug_id": "14612",
       "drug_name": "Trabectedin",
       "rank": 6,
       "score": 5.817802429199219,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13807",
+              "target_name": "CYP2D6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13807",
+              "source_name": "CYP2D6",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
     },
     {
       "drug_id": "14231",
       "drug_name": "Irinotecan",
       "rank": 7,
       "score": 5.77109432220459,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9101",
+              "target_name": "UTP20",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9101",
+              "source_name": "UTP20",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "999",
+              "target_name": "PRICKLE3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "999",
+              "source_name": "PRICKLE3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
     },
     {
       "drug_id": "14955",
       "drug_name": "Vincristine",
       "rank": 8,
       "score": 5.725423336029053,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14955",
+              "source_name": "Vincristine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "10647",
+              "target_name": "SLCO1B1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10647",
+              "source_name": "SLCO1B1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14955",
+              "source_name": "Vincristine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3419",
+              "target_name": "ABCC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3419",
+              "source_name": "ABCC1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14955",
+              "source_name": "Vincristine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3419",
+              "target_name": "ABCC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3419",
+              "source_name": "ABCC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1948",
+              "target_name": "RPS7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1948",
+              "source_name": "RPS7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        }
+      ]
     },
     {
       "drug_id": "15413",
       "drug_name": "Gemcitabine",
       "rank": 9,
       "score": 5.620678901672363,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15413",
+              "source_name": "Gemcitabine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "2300",
+              "target_name": "CDA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2300",
+              "source_name": "CDA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15413",
+              "source_name": "Gemcitabine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3509",
+              "target_name": "TYMS",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3509",
+              "source_name": "TYMS",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15413",
+              "source_name": "Gemcitabine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "34101",
+              "target_name": "SLC28A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "34101",
+              "source_name": "SLC28A1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        }
+      ]
     },
     {
       "drug_id": "15057",
       "drug_name": "Rucaparib",
       "rank": 10,
       "score": 5.581296920776367,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15057",
+              "source_name": "Rucaparib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "568",
+              "target_name": "PARP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "568",
+              "source_name": "PARP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15057",
+              "source_name": "Rucaparib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "10647",
+              "target_name": "SLCO1B1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10647",
+              "source_name": "SLCO1B1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15057",
+              "source_name": "Rucaparib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13214",
+              "target_name": "UGT1A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13214",
+              "source_name": "UGT1A1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9134",
+              "target_name": "UGT1A9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9134",
+              "source_name": "UGT1A9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84244",
+              "target_name": "undifferentiated carcinoma of the corpus uteri",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        }
+      ]
     }
   ]
 }

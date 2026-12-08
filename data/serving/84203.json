@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "84203",
+  "disease_name": "oppositional defiant disorder (disease)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14017",
+      "drug_name": "Fluorometholone",
+      "rank": 1,
+      "score": 3.759443759918213,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15003",
+      "drug_name": "Cortisone acetate",
+      "rank": 2,
+      "score": 3.5098133087158203,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 3,
+      "score": 3.32513689994812,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14958",
+      "drug_name": "Cisapride",
+      "rank": 4,
+      "score": 3.2742245197296143,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14016",
+      "drug_name": "Medrysone",
+      "rank": 5,
+      "score": 3.2572224140167236,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14989",
+      "drug_name": "Quinacrine",
+      "rank": 6,
+      "score": 3.112138271331787,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14381",
+      "drug_name": "Levocetirizine",
+      "rank": 7,
+      "score": 3.089282274246216,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14942",
+      "drug_name": "Terfenadine",
+      "rank": 8,
+      "score": 3.0121102333068848,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 9,
+      "score": 2.9733481407165527,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17229",
+      "drug_name": "Cetirizine",
+      "rank": 10,
+      "score": 2.9154052734375,
+      "explanation_paths": []
+    }
+  ]
+}

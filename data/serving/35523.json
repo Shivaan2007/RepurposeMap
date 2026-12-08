@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "35523",
+  "disease_name": "gastrointestinal anthrax",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 1,
+      "score": 6.089112281799316,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14298",
+      "drug_name": "Rosuvastatin",
+      "rank": 2,
+      "score": 5.362180709838867,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 3,
+      "score": 5.32134485244751,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15326",
+      "drug_name": "Ofloxacin",
+      "rank": 4,
+      "score": 5.317834854125977,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14286",
+      "drug_name": "Rifampicin",
+      "rank": 5,
+      "score": 5.255112648010254,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15322",
+      "drug_name": "Norfloxacin",
+      "rank": 6,
+      "score": 5.105499267578125,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20206",
+      "drug_name": "Cyclacillin",
+      "rank": 7,
+      "score": 4.977526664733887,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14279",
+      "drug_name": "Sulfamethoxazole",
+      "rank": 8,
+      "score": 4.8219194412231445,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14211",
+      "drug_name": "Estrone",
+      "rank": 9,
+      "score": 4.77169132232666,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15914",
+      "drug_name": "Minocycline",
+      "rank": 10,
+      "score": 4.763585567474365,
+      "explanation_paths": []
+    }
+  ]
+}

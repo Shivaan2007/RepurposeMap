@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "disease_id": "33334",
+  "disease_name": "nocardiosis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14561",
+      "drug_name": "Cholecalciferol",
+      "rank": 1,
+      "score": 4.068292617797852,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14561",
+              "source_name": "Cholecalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9563",
+              "target_name": "CYP11A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9563",
+              "source_name": "CYP11A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33334",
+              "target_name": "nocardiosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.08333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14561",
+              "source_name": "Cholecalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9826",
+              "target_name": "CYP27A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9826",
+              "source_name": "CYP27A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33334",
+              "target_name": "nocardiosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.08333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "15326",
+      "drug_name": "Ofloxacin",
+      "rank": 2,
+      "score": 4.000545501708984,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15326",
+              "source_name": "Ofloxacin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3181",
+              "target_name": "ABCC2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3181",
+              "source_name": "ABCC2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33334",
+              "target_name": "nocardiosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.08333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 3,
+      "score": 3.7588918209075928,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23157",
+              "target_name": "Vomiting",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23157",
+              "source_name": "Vomiting",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33334",
+              "target_name": "nocardiosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 4,
+      "score": 3.4960150718688965,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23157",
+              "target_name": "Vomiting",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23157",
+              "source_name": "Vomiting",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33334",
+              "target_name": "nocardiosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "15322",
+      "drug_name": "Norfloxacin",
+      "rank": 5,
+      "score": 3.22220778465271,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14662",
+      "drug_name": "Ribavirin",
+      "rank": 6,
+      "score": 3.094573974609375,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14880",
+      "drug_name": "Nicotine",
+      "rank": 7,
+      "score": 2.958106279373169,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14880",
+              "source_name": "Nicotine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "13566",
+              "target_name": "CHRNA7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13566",
+              "source_name": "CHRNA7",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33334",
+              "target_name": "nocardiosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14880",
+              "source_name": "Nicotine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3344",
+              "target_name": "CHRNA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3344",
+              "source_name": "CHRNA5",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33334",
+              "target_name": "nocardiosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14880",
+              "source_name": "Nicotine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4814",
+              "target_name": "CHRNA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4814",
+              "source_name": "CHRNA3",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33334",
+              "target_name": "nocardiosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        }
+      ]
+    },
+    {
+      "drug_id": "14279",
+      "drug_name": "Sulfamethoxazole",
+      "rank": 8,
+      "score": 2.9572417736053467,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 9,
+      "score": 2.9203262329101562,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23157",
+              "target_name": "Vomiting",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23157",
+              "source_name": "Vomiting",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33334",
+              "target_name": "nocardiosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "15003",
+      "drug_name": "Cortisone acetate",
+      "rank": 10,
+      "score": 2.9174458980560303,
+      "explanation_paths": []
+    }
+  ]
+}

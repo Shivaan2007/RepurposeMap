@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "33602",
+  "disease_name": "venous insufficiency (disease)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "16347",
+      "drug_name": "Ferrous fumarate",
+      "rank": 1,
+      "score": 2.5778112411499023,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14311",
+      "drug_name": "Cloxacillin",
+      "rank": 2,
+      "score": 2.2875449657440186,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16344",
+      "drug_name": "Ferrous gluconate",
+      "rank": 3,
+      "score": 2.0580615997314453,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20406",
+      "drug_name": "Meticillin",
+      "rank": 4,
+      "score": 1.9389517307281494,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 5,
+      "score": 1.9023911952972412,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20438",
+      "drug_name": "Ferric oxide",
+      "rank": 6,
+      "score": 1.8070721626281738,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14578",
+      "drug_name": "Cholic Acid",
+      "rank": 7,
+      "score": 1.7223628759384155,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20617",
+      "drug_name": "Carmofur",
+      "rank": 8,
+      "score": 1.6930372714996338,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20622",
+      "drug_name": "Talaporfin",
+      "rank": 9,
+      "score": 1.6802544593811035,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14707",
+      "drug_name": "Ferrous sulfate anhydrous",
+      "rank": 10,
+      "score": 1.6714797019958496,
+      "explanation_paths": []
+    }
+  ]
+}

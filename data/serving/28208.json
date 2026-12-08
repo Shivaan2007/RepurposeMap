@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "disease_id": "28208",
+  "disease_name": "type 2 diabetes mellitus",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "16232",
+      "drug_name": "Ocrelizumab",
+      "rank": 1,
+      "score": 4.177923202514648,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16232",
+              "source_name": "Ocrelizumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4336",
+              "target_name": "MS4A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4336",
+              "source_name": "MS4A1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1151",
+              "target_name": "NFKB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1151",
+              "source_name": "NFKB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14560",
+      "drug_name": "Ergocalciferol",
+      "rank": 2,
+      "score": 4.026459693908691,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14560",
+              "source_name": "Ergocalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9826",
+              "target_name": "CYP27A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9826",
+              "source_name": "CYP27A1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "279",
+              "target_name": "HNF4A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "279",
+              "source_name": "HNF4A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14560",
+              "source_name": "Ergocalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14560",
+              "source_name": "Ergocalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6453",
+              "target_name": "SIRT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6453",
+              "source_name": "SIRT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14547",
+      "drug_name": "Penbutolol",
+      "rank": 3,
+      "score": 3.997724771499634,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14547",
+              "source_name": "Penbutolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7188",
+              "target_name": "ADRB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7188",
+              "source_name": "ADRB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "119",
+              "target_name": "ETS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "119",
+              "source_name": "ETS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14547",
+              "source_name": "Penbutolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4435",
+              "target_name": "CCND2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4435",
+              "source_name": "CCND2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14547",
+              "source_name": "Penbutolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4536",
+              "target_name": "INSR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4536",
+              "source_name": "INSR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14439",
+      "drug_name": "Butamben",
+      "rank": 4,
+      "score": 3.7307381629943848,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14439",
+              "source_name": "Butamben",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7568",
+              "target_name": "KCNJ11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7568",
+              "source_name": "KCNJ11",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14439",
+              "source_name": "Butamben",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10798",
+              "target_name": "KCNJ8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10798",
+              "source_name": "KCNJ8",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7568",
+              "target_name": "KCNJ11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7568",
+              "source_name": "KCNJ11",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14439",
+              "source_name": "Butamben",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7568",
+              "target_name": "KCNJ11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7568",
+              "source_name": "KCNJ11",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "13257",
+              "target_name": "ABCC8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13257",
+              "source_name": "ABCC8",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15159",
+      "drug_name": "Lisdexamfetamine",
+      "rank": 5,
+      "score": 3.6785340309143066,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14841",
+      "drug_name": "Triflupromazine",
+      "rank": 6,
+      "score": 3.599121570587158,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14841",
+              "source_name": "Triflupromazine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10106",
+              "target_name": "CHRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10106",
+              "source_name": "CHRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4968",
+              "target_name": "ICAM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4968",
+              "source_name": "ICAM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14841",
+              "source_name": "Triflupromazine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6715",
+              "target_name": "WFS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6715",
+              "source_name": "WFS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14807",
+      "drug_name": "Epinephrine",
+      "rank": 7,
+      "score": 3.502504587173462,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14807",
+              "source_name": "Epinephrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14807",
+              "source_name": "Epinephrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2148",
+              "target_name": "TNFRSF1B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2148",
+              "source_name": "TNFRSF1B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14807",
+              "source_name": "Epinephrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "34757",
+              "target_name": "MIR203A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "34757",
+              "source_name": "MIR203A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "18798",
+      "drug_name": "Reslizumab",
+      "rank": 8,
+      "score": 3.499744415283203,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "18798",
+              "source_name": "Reslizumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4738",
+              "target_name": "IL5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4738",
+              "source_name": "IL5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "119",
+              "target_name": "ETS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "119",
+              "source_name": "ETS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15081",
+      "drug_name": "Midodrine",
+      "rank": 9,
+      "score": 3.4883532524108887,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14162",
+      "drug_name": "Atenolol",
+      "rank": 10,
+      "score": 3.454958915710449,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7188",
+              "target_name": "ADRB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7188",
+              "source_name": "ADRB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "119",
+              "target_name": "ETS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "119",
+              "source_name": "ETS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8682",
+              "target_name": "HPX",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8682",
+              "source_name": "HPX",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "8458",
+              "target_name": "ABCB11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8458",
+              "source_name": "ABCB11",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "279",
+              "target_name": "HNF4A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "279",
+              "source_name": "HNF4A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28208",
+              "target_name": "type 2 diabetes mellitus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    }
+  ]
+}

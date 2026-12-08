@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "35956",
+  "disease_name": "histoplasmosis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 1,
+      "score": 7.069685459136963,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 2,
+      "score": 6.805778980255127,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 3,
+      "score": 5.850104331970215,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14050",
+      "drug_name": "Prednisolone acetate",
+      "rank": 4,
+      "score": 5.819206237792969,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 5,
+      "score": 5.799078941345215,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14019",
+      "drug_name": "Betamethasone",
+      "rank": 6,
+      "score": 5.566912651062012,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 7,
+      "score": 5.402981758117676,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14032",
+      "drug_name": "Clobetasol propionate",
+      "rank": 8,
+      "score": 5.336380958557129,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14030",
+      "drug_name": "Prednisolone",
+      "rank": 9,
+      "score": 5.321718215942383,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14026",
+      "drug_name": "Flumethasone",
+      "rank": 10,
+      "score": 4.939581871032715,
+      "explanation_paths": []
+    }
+  ]
+}

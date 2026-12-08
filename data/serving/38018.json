@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "38018",
+  "disease_name": "keratinization disease",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14112",
+      "drug_name": "Etretinate",
+      "rank": 1,
+      "score": 3.415309429168701,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 2,
+      "score": 3.274564743041992,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14249",
+      "drug_name": "Pseudoephedrine",
+      "rank": 3,
+      "score": 3.106626272201538,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15322",
+      "drug_name": "Norfloxacin",
+      "rank": 4,
+      "score": 3.023102045059204,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14828",
+      "drug_name": "Cycloserine",
+      "rank": 5,
+      "score": 2.801701545715332,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14286",
+      "drug_name": "Rifampicin",
+      "rank": 6,
+      "score": 2.7885193824768066,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15914",
+      "drug_name": "Minocycline",
+      "rank": 7,
+      "score": 2.747485637664795,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15326",
+      "drug_name": "Ofloxacin",
+      "rank": 8,
+      "score": 2.6107163429260254,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14261",
+      "drug_name": "Metacycline",
+      "rank": 9,
+      "score": 2.420504093170166,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14188",
+      "drug_name": "Ciprofloxacin",
+      "rank": 10,
+      "score": 2.3700454235076904,
+      "explanation_paths": []
+    }
+  ]
+}

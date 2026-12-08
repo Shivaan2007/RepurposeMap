@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "disease_id": "29408",
+  "disease_name": "neonatal intrahepatic cholestasis due to citrin deficiency",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 1,
+      "score": 2.8519606590270996,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14288",
+              "source_name": "Benzylpenicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29408",
+              "target_name": "neonatal intrahepatic cholestasis due to citrin deficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14016",
+      "drug_name": "Medrysone",
+      "rank": 2,
+      "score": 2.4085044860839844,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20254",
+      "drug_name": "Polyethylene glycol",
+      "rank": 3,
+      "score": 2.3982255458831787,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14707",
+      "drug_name": "Ferrous sulfate anhydrous",
+      "rank": 4,
+      "score": 2.2718513011932373,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 5,
+      "score": 2.2435805797576904,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 6,
+      "score": 2.2311079502105713,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "17376",
+              "source_name": "Cefotaxime",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29408",
+              "target_name": "neonatal intrahepatic cholestasis due to citrin deficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14311",
+      "drug_name": "Cloxacillin",
+      "rank": 7,
+      "score": 2.217623472213745,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14311",
+              "source_name": "Cloxacillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29408",
+              "target_name": "neonatal intrahepatic cholestasis due to citrin deficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "20265",
+      "drug_name": "Tazobactam",
+      "rank": 8,
+      "score": 2.150226354598999,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14833",
+      "drug_name": "Riboflavin",
+      "rank": 9,
+      "score": 2.0792789459228516,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14833",
+              "source_name": "Riboflavin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6175",
+              "target_name": "MTHFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6175",
+              "source_name": "MTHFR",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24475",
+              "target_name": "Elevated hepatic transaminase",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24475",
+              "source_name": "Elevated hepatic transaminase",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29408",
+              "target_name": "neonatal intrahepatic cholestasis due to citrin deficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "20411",
+      "drug_name": "Bacampicillin",
+      "rank": 10,
+      "score": 2.0737721920013428,
+      "explanation_paths": []
+    }
+  ]
+}

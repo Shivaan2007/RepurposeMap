@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "33518",
+  "disease_name": "pituitary gigantism",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 1,
+      "score": 0.835689902305603,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20254",
+      "drug_name": "Polyethylene glycol",
+      "rank": 2,
+      "score": 0.8355057239532471,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17739",
+      "drug_name": "Dihydrotachysterol",
+      "rank": 3,
+      "score": 0.20849823951721191,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14704",
+      "drug_name": "Calcifediol",
+      "rank": 4,
+      "score": 0.17036104202270508,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15126",
+      "drug_name": "Donepezil",
+      "rank": 5,
+      "score": 0.15606188774108887,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20296",
+      "drug_name": "Polyvinyl alcohol",
+      "rank": 6,
+      "score": 0.13773441314697266,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17174",
+      "drug_name": "Rivastigmine",
+      "rank": 7,
+      "score": -0.02266550064086914,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 8,
+      "score": -0.07413077354431152,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17494",
+      "drug_name": "Tesamorelin",
+      "rank": 9,
+      "score": -0.08726215362548828,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 10,
+      "score": -0.12827563285827637,
+      "explanation_paths": []
+    }
+  ]
+}

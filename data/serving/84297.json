@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "84297",
+  "disease_name": "eumycotic mycetoma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "20437",
+      "drug_name": "Ammonium lactate",
+      "rank": 1,
+      "score": 0.4137709140777588,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14783",
+      "drug_name": "Caffeine",
+      "rank": 2,
+      "score": 0.2991372346878052,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15330",
+      "drug_name": "Oxtriphylline",
+      "rank": 3,
+      "score": 0.28954851627349854,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 4,
+      "score": 0.28617072105407715,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 5,
+      "score": 0.2572239637374878,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14764",
+      "drug_name": "Mercaptopurine",
+      "rank": 6,
+      "score": 0.18982160091400146,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 7,
+      "score": 0.16026484966278076,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17524",
+      "drug_name": "Carmustine",
+      "rank": 8,
+      "score": 0.08599233627319336,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 9,
+      "score": 0.06615471839904785,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20423",
+      "drug_name": "Aminobenzoic acid",
+      "rank": 10,
+      "score": 0.06367969512939453,
+      "explanation_paths": []
+    }
+  ]
+}

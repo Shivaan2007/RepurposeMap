@@ -1,0 +1,736 @@
+{
+  "schema_version": 1,
+  "disease_id": "39773",
+  "disease_name": "allergic asthma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 1,
+      "score": 4.556462287902832,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "13122",
+              "target_name": "HSD11B2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13122",
+              "source_name": "HSD11B2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1510",
+              "target_name": "MYB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1510",
+              "source_name": "MYB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4738",
+              "target_name": "IL5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4738",
+              "source_name": "IL5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14704",
+      "drug_name": "Calcifediol",
+      "rank": 2,
+      "score": 4.392253875732422,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14704",
+              "source_name": "Calcifediol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4086",
+              "target_name": "CD14",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4086",
+              "source_name": "CD14",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14851",
+      "drug_name": "Cyclopentolate",
+      "rank": 3,
+      "score": 4.391084671020508,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14851",
+              "source_name": "Cyclopentolate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10106",
+              "target_name": "CHRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10106",
+              "source_name": "CHRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4968",
+              "target_name": "ICAM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4968",
+              "source_name": "ICAM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 4,
+      "score": 4.220673561096191,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1510",
+              "target_name": "MYB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1510",
+              "source_name": "MYB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4738",
+              "target_name": "IL5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4738",
+              "source_name": "IL5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7859",
+              "target_name": "MMP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7859",
+              "source_name": "MMP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14162",
+      "drug_name": "Atenolol",
+      "rank": 5,
+      "score": 4.107491970062256,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9234",
+              "target_name": "IL6R",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9234",
+              "source_name": "IL6R",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 6,
+      "score": 4.064557075500488,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 7,
+      "score": 3.9861397743225098,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13122",
+              "target_name": "HSD11B2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13122",
+              "source_name": "HSD11B2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1510",
+              "target_name": "MYB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1510",
+              "source_name": "MYB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4738",
+              "target_name": "IL5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4738",
+              "source_name": "IL5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14881",
+      "drug_name": "Phenylephrine",
+      "rank": 8,
+      "score": 3.962648391723633,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14336",
+      "drug_name": "Ephedrine",
+      "rank": 9,
+      "score": 3.951197385787964,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14336",
+              "source_name": "Ephedrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14336",
+              "source_name": "Ephedrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9234",
+              "target_name": "IL6R",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9234",
+              "source_name": "IL6R",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14336",
+              "source_name": "Ephedrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 10,
+      "score": 3.9416275024414062,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13122",
+              "target_name": "HSD11B2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13122",
+              "source_name": "HSD11B2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "373",
+              "target_name": "NOS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "373",
+              "source_name": "NOS2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1510",
+              "target_name": "MYB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1510",
+              "source_name": "MYB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39773",
+              "target_name": "allergic asthma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    }
+  ]
+}

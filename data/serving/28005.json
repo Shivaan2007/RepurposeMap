@@ -1,0 +1,1098 @@
+{
+  "schema_version": 1,
+  "disease_id": "28005",
+  "disease_name": "developmental and epileptic encephalopathy",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14220",
+      "drug_name": "Apomorphine",
+      "rank": 1,
+      "score": 5.940433025360107,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10319",
+              "target_name": "DRD5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10319",
+              "source_name": "DRD5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "526",
+              "target_name": "GABRG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "526",
+              "source_name": "GABRG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4620",
+              "target_name": "HTR1B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4620",
+              "source_name": "HTR1B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6737",
+              "target_name": "GNAO1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6737",
+              "source_name": "GNAO1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "864",
+              "target_name": "HTR2C",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "864",
+              "source_name": "HTR2C",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "11194",
+              "target_name": "ITPA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11194",
+              "source_name": "ITPA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15193",
+      "drug_name": "Rotigotine",
+      "rank": 2,
+      "score": 5.251975059509277,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15193",
+              "source_name": "Rotigotine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10319",
+              "target_name": "DRD5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10319",
+              "source_name": "DRD5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "526",
+              "target_name": "GABRG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "526",
+              "source_name": "GABRG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15193",
+              "source_name": "Rotigotine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6140",
+              "target_name": "GABBR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6140",
+              "source_name": "GABBR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15193",
+              "source_name": "Rotigotine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6140",
+              "target_name": "GABBR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6140",
+              "source_name": "GABBR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15834",
+      "drug_name": "Thiopental",
+      "rank": 3,
+      "score": 5.25063419342041,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15834",
+              "source_name": "Thiopental",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6808",
+              "target_name": "GABRA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6808",
+              "source_name": "GABRA1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15834",
+              "source_name": "Thiopental",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6808",
+              "target_name": "GABRA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6808",
+              "source_name": "GABRA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4213",
+              "target_name": "GABRB3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4213",
+              "source_name": "GABRB3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15834",
+              "source_name": "Thiopental",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6808",
+              "target_name": "GABRA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6808",
+              "source_name": "GABRA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "526",
+              "target_name": "GABRG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "526",
+              "source_name": "GABRG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14302",
+      "drug_name": "Amiodarone",
+      "rank": 4,
+      "score": 5.24179744720459,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1049",
+              "target_name": "CACNB4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1049",
+              "source_name": "CACNB4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1049",
+              "target_name": "CACNB4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1049",
+              "source_name": "CACNB4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6315",
+              "target_name": "CACNA1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6315",
+              "source_name": "CACNA1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2948",
+              "target_name": "CACNB3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2948",
+              "source_name": "CACNB3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1049",
+              "target_name": "CACNB4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1049",
+              "source_name": "CACNB4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "16842",
+      "drug_name": "Pramipexole",
+      "rank": 5,
+      "score": 5.037472724914551,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16842",
+              "source_name": "Pramipexole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6140",
+              "target_name": "GABBR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6140",
+              "source_name": "GABBR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16842",
+              "source_name": "Pramipexole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6140",
+              "target_name": "GABBR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6140",
+              "source_name": "GABBR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16842",
+              "source_name": "Pramipexole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9807",
+              "target_name": "WDR45",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9807",
+              "source_name": "WDR45",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14150",
+      "drug_name": "Morphine",
+      "rank": 6,
+      "score": 5.021821975708008,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14150",
+              "source_name": "Morphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9180",
+              "target_name": "OPRD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9180",
+              "source_name": "OPRD1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6737",
+              "target_name": "GNAO1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6737",
+              "source_name": "GNAO1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14150",
+              "source_name": "Morphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "532",
+              "target_name": "OPRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "532",
+              "source_name": "OPRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2103",
+              "target_name": "PMP22",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2103",
+              "source_name": "PMP22",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14150",
+              "source_name": "Morphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "532",
+              "target_name": "OPRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "532",
+              "source_name": "OPRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3567",
+              "target_name": "CPLX1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3567",
+              "source_name": "CPLX1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14321",
+      "drug_name": "Levodopa",
+      "rank": 7,
+      "score": 4.998438358306885,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10319",
+              "target_name": "DRD5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10319",
+              "source_name": "DRD5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "526",
+              "target_name": "GABRG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "526",
+              "source_name": "GABRG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6140",
+              "target_name": "GABBR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6140",
+              "source_name": "GABBR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9807",
+              "target_name": "WDR45",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9807",
+              "source_name": "WDR45",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14540",
+      "drug_name": "Amoxapine",
+      "rank": 8,
+      "score": 4.958863735198975,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4213",
+              "target_name": "GABRB3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4213",
+              "source_name": "GABRB3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "526",
+              "target_name": "GABRG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "526",
+              "source_name": "GABRG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6808",
+              "target_name": "GABRA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6808",
+              "source_name": "GABRA1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14189",
+      "drug_name": "Nortriptyline",
+      "rank": 9,
+      "score": 4.950667381286621,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14189",
+              "source_name": "Nortriptyline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1659",
+              "target_name": "ADRA1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1659",
+              "source_name": "ADRA1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8068",
+              "target_name": "SCN1B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8068",
+              "source_name": "SCN1B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14189",
+              "source_name": "Nortriptyline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1922",
+              "target_name": "CHRM4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1922",
+              "source_name": "CHRM4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2084",
+              "target_name": "EEF1A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2084",
+              "source_name": "EEF1A2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14189",
+              "source_name": "Nortriptyline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2591",
+              "target_name": "SLC6A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2591",
+              "source_name": "SLC6A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "11661",
+              "target_name": "RAPGEF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11661",
+              "source_name": "RAPGEF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15110",
+      "drug_name": "Fluphenazine",
+      "rank": 10,
+      "score": 4.76417350769043,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15110",
+              "source_name": "Fluphenazine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "864",
+              "target_name": "HTR2C",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "864",
+              "source_name": "HTR2C",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "11194",
+              "target_name": "ITPA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11194",
+              "source_name": "ITPA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15110",
+              "source_name": "Fluphenazine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6140",
+              "target_name": "GABBR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6140",
+              "source_name": "GABBR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15110",
+              "source_name": "Fluphenazine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9807",
+              "target_name": "WDR45",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9807",
+              "source_name": "WDR45",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28005",
+              "target_name": "developmental and epileptic encephalopathy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    }
+  ]
+}

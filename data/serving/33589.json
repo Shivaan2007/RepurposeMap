@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "disease_id": "33589",
+  "disease_name": "hypochromic anemia",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 1,
+      "score": 6.921655654907227,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "17376",
+              "source_name": "Cefotaxime",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17376",
+              "source_name": "Cefotaxime",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "20404",
+      "drug_name": "Sulbactam",
+      "rank": 2,
+      "score": 6.225564956665039,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 3,
+      "score": 6.027714252471924,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14167",
+              "source_name": "Ampicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14167",
+              "source_name": "Ampicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "18313",
+      "drug_name": "Oxacillin",
+      "rank": 4,
+      "score": 5.347962856292725,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 5,
+      "score": 5.339323997497559,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14288",
+              "source_name": "Benzylpenicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14288",
+              "source_name": "Benzylpenicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14662",
+      "drug_name": "Ribavirin",
+      "rank": 6,
+      "score": 5.059420585632324,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14662",
+              "source_name": "Ribavirin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "222",
+              "target_name": "IMPDH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "222",
+              "source_name": "IMPDH2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14291",
+      "drug_name": "Amoxicillin",
+      "rank": 7,
+      "score": 5.040539264678955,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14291",
+              "source_name": "Amoxicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14291",
+              "source_name": "Amoxicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14318",
+      "drug_name": "Ceftriaxone",
+      "rank": 8,
+      "score": 4.9487762451171875,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14318",
+              "source_name": "Ceftriaxone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14318",
+              "source_name": "Ceftriaxone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14311",
+      "drug_name": "Cloxacillin",
+      "rank": 9,
+      "score": 4.76547384262085,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14311",
+              "source_name": "Cloxacillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14311",
+              "source_name": "Cloxacillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33589",
+              "target_name": "hypochromic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "20206",
+      "drug_name": "Cyclacillin",
+      "rank": 10,
+      "score": 4.053274154663086,
+      "explanation_paths": []
+    }
+  ]
+}

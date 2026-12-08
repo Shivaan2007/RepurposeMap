@@ -1,0 +1,972 @@
+{
+  "schema_version": 1,
+  "disease_id": "37738",
+  "disease_name": "basal cell carcinoma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14142",
+      "drug_name": "Metoprolol",
+      "rank": 1,
+      "score": 2.840949535369873,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10861",
+              "target_name": "CLPTM1L",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10861",
+              "source_name": "CLPTM1L",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5823",
+              "target_name": "KRT5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5823",
+              "source_name": "KRT5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3430",
+              "target_name": "KRT17",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3430",
+              "source_name": "KRT17",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14186",
+      "drug_name": "Cisplatin",
+      "rank": 2,
+      "score": 2.419003486633301,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3841",
+              "target_name": "NQO1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3841",
+              "source_name": "NQO1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8",
+              "target_name": "MT1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8",
+              "source_name": "MT1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1048",
+              "target_name": "A2M",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1048",
+              "source_name": "A2M",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1567",
+              "target_name": "IL6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1567",
+              "source_name": "IL6",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 3,
+      "score": 2.418487310409546,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15149",
+      "drug_name": "Idarubicin",
+      "rank": 4,
+      "score": 2.307877540588379,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15149",
+              "source_name": "Idarubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5513",
+              "target_name": "GLI2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5513",
+              "source_name": "GLI2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15149",
+              "source_name": "Idarubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15149",
+              "source_name": "Idarubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "577",
+              "target_name": "RB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "577",
+              "source_name": "RB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "16495",
+      "drug_name": "Quizartinib",
+      "rank": 5,
+      "score": 2.303607940673828,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16495",
+              "source_name": "Quizartinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1441",
+              "target_name": "FLT3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1441",
+              "source_name": "FLT3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2024",
+              "target_name": "RASA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2024",
+              "source_name": "RASA1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16495",
+              "source_name": "Quizartinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1441",
+              "target_name": "FLT3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1441",
+              "source_name": "FLT3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3430",
+              "target_name": "KRT17",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3430",
+              "source_name": "KRT17",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16495",
+              "source_name": "Quizartinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1441",
+              "target_name": "FLT3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1441",
+              "source_name": "FLT3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "822",
+              "target_name": "ERBB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "822",
+              "source_name": "ERBB2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15020",
+      "drug_name": "Axitinib",
+      "rank": 6,
+      "score": 2.1129517555236816,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15020",
+              "source_name": "Axitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2160",
+              "target_name": "FLT4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2160",
+              "source_name": "FLT4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15020",
+              "source_name": "Axitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2160",
+              "target_name": "FLT4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2160",
+              "source_name": "FLT4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "822",
+              "target_name": "ERBB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "822",
+              "source_name": "ERBB2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15020",
+              "source_name": "Axitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2850",
+              "target_name": "FLT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2850",
+              "source_name": "FLT1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3430",
+              "target_name": "KRT17",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3430",
+              "source_name": "KRT17",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15126",
+      "drug_name": "Donepezil",
+      "rank": 7,
+      "score": 2.0803632736206055,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15126",
+              "source_name": "Donepezil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10093",
+              "target_name": "GRIN2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10093",
+              "source_name": "GRIN2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2542",
+              "target_name": "MYCN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2542",
+              "source_name": "MYCN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15126",
+              "source_name": "Donepezil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3972",
+              "target_name": "NFKB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3972",
+              "source_name": "NFKB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15126",
+              "source_name": "Donepezil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3972",
+              "target_name": "NFKB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3972",
+              "source_name": "NFKB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6017",
+              "target_name": "FBXW7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6017",
+              "source_name": "FBXW7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15481",
+      "drug_name": "Topotecan",
+      "rank": 8,
+      "score": 2.077936887741089,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15597",
+      "drug_name": "Ruxolitinib",
+      "rank": 9,
+      "score": 2.0668654441833496,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1410",
+              "target_name": "JAK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1410",
+              "source_name": "JAK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1002",
+              "target_name": "STAT5B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1002",
+              "source_name": "STAT5B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1410",
+              "target_name": "JAK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1410",
+              "source_name": "JAK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "822",
+              "target_name": "ERBB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "822",
+              "source_name": "ERBB2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1618",
+              "target_name": "JAK2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1618",
+              "source_name": "JAK2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1002",
+              "target_name": "STAT5B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1002",
+              "source_name": "STAT5B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14275",
+      "drug_name": "Doxorubicin",
+      "rank": 10,
+      "score": 2.005793571472168,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5513",
+              "target_name": "GLI2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5513",
+              "source_name": "GLI2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3841",
+              "target_name": "NQO1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3841",
+              "source_name": "NQO1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37738",
+              "target_name": "basal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    }
+  ]
+}

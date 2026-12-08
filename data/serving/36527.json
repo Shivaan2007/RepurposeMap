@@ -1,0 +1,868 @@
+{
+  "schema_version": 1,
+  "disease_id": "36527",
+  "disease_name": "yolk sac tumor",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14186",
+      "drug_name": "Cisplatin",
+      "rank": 1,
+      "score": 8.365139961242676,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8223",
+              "target_name": "ATOX1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8223",
+              "source_name": "ATOX1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8946",
+              "target_name": "ATP7B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8946",
+              "source_name": "ATP7B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "8946",
+              "target_name": "ATP7B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8946",
+              "source_name": "ATP7B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1048",
+              "target_name": "A2M",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1048",
+              "source_name": "A2M",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10374",
+              "target_name": "ATF7IP",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10374",
+              "source_name": "ATF7IP",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 2,
+      "score": 8.330453872680664,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1871",
+              "target_name": "PPP1CC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1871",
+              "source_name": "PPP1CC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14612",
+      "drug_name": "Trabectedin",
+      "rank": 3,
+      "score": 7.049526214599609,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "489",
+              "target_name": "CAV1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "489",
+              "source_name": "CAV1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15012",
+      "drug_name": "Temsirolimus",
+      "rank": 4,
+      "score": 6.968218803405762,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15012",
+              "source_name": "Temsirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15012",
+              "source_name": "Temsirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1057",
+              "target_name": "AKT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1057",
+              "source_name": "AKT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15012",
+              "source_name": "Temsirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1340",
+              "target_name": "PRKN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1340",
+              "source_name": "PRKN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14155",
+      "drug_name": "Gefitinib",
+      "rank": 5,
+      "score": 6.898962020874023,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14155",
+              "source_name": "Gefitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14155",
+              "source_name": "Gefitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10285",
+              "target_name": "AREG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10285",
+              "source_name": "AREG",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14155",
+              "source_name": "Gefitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4195",
+              "target_name": "DOK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4195",
+              "source_name": "DOK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15149",
+      "drug_name": "Idarubicin",
+      "rank": 6,
+      "score": 6.789590835571289,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15149",
+              "source_name": "Idarubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3419",
+              "target_name": "ABCC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3419",
+              "source_name": "ABCC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "489",
+              "target_name": "CAV1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "489",
+              "source_name": "CAV1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15149",
+              "source_name": "Idarubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15149",
+              "source_name": "Idarubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14758",
+      "drug_name": "Capecitabine",
+      "rank": 7,
+      "score": 6.593189239501953,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14758",
+              "source_name": "Capecitabine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3509",
+              "target_name": "TYMS",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3509",
+              "source_name": "TYMS",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        }
+      ]
+    },
+    {
+      "drug_id": "14275",
+      "drug_name": "Doxorubicin",
+      "rank": 8,
+      "score": 6.520043849945068,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7785",
+              "target_name": "NOLC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7785",
+              "source_name": "NOLC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4136",
+              "target_name": "HOXB9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4136",
+              "source_name": "HOXB9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "12769",
+              "target_name": "CYP1B1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12769",
+              "source_name": "CYP1B1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "5663",
+              "target_name": "CBR3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5663",
+              "source_name": "CBR3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1782",
+              "target_name": "MKI67",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1782",
+              "source_name": "MKI67",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14231",
+      "drug_name": "Irinotecan",
+      "rank": 9,
+      "score": 6.457795143127441,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5265",
+              "target_name": "RBL2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5265",
+              "source_name": "RBL2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14737",
+      "drug_name": "Carboplatin",
+      "rank": 10,
+      "score": 6.428093910217285,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14737",
+              "source_name": "Carboplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "8946",
+              "target_name": "ATP7B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8946",
+              "source_name": "ATP7B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14737",
+              "source_name": "Carboplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14737",
+              "source_name": "Carboplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "2225",
+              "target_name": "MT2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2225",
+              "source_name": "MT2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "492",
+              "target_name": "SMARCA4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "492",
+              "source_name": "SMARCA4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36527",
+              "target_name": "yolk sac tumor",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    }
+  ]
+}

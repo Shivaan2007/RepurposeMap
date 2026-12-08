@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "83929",
+  "disease_name": "tinea unguium",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 1,
+      "score": 3.1015913486480713,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 2,
+      "score": 3.0310730934143066,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 3,
+      "score": 2.873903512954712,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "18312",
+      "drug_name": "Phenoxymethylpenicillin",
+      "rank": 4,
+      "score": 2.823751926422119,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14017",
+      "drug_name": "Fluorometholone",
+      "rank": 5,
+      "score": 2.8117241859436035,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14242",
+      "drug_name": "Meloxicam",
+      "rank": 6,
+      "score": 2.7760825157165527,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14291",
+      "drug_name": "Amoxicillin",
+      "rank": 7,
+      "score": 2.7729134559631348,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 8,
+      "score": 2.7460713386535645,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20212",
+      "drug_name": "Melphalan",
+      "rank": 9,
+      "score": 2.689910650253296,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 10,
+      "score": 2.66264271736145,
+      "explanation_paths": []
+    }
+  ]
+}

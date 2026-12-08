@@ -1,0 +1,1032 @@
+{
+  "schema_version": 1,
+  "disease_id": "30827",
+  "disease_name": "endometrial cancer",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14275",
+      "drug_name": "Doxorubicin",
+      "rank": 1,
+      "score": 7.98170804977417,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7785",
+              "target_name": "NOLC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7785",
+              "source_name": "NOLC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "746",
+              "target_name": "CHD4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "746",
+              "source_name": "CHD4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "12653",
+              "target_name": "AKR1C3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12653",
+              "source_name": "AKR1C3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "12653",
+              "target_name": "AKR1C3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12653",
+              "source_name": "AKR1C3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9076",
+              "target_name": "AKR1C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9076",
+              "source_name": "AKR1C1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15481",
+      "drug_name": "Topotecan",
+      "rank": 2,
+      "score": 7.891515731811523,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "59380",
+              "target_name": "SLC47A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "59380",
+              "source_name": "SLC47A2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14975",
+      "drug_name": "Sirolimus",
+      "rank": 3,
+      "score": 7.846185207366943,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6705",
+              "target_name": "FKBP1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6705",
+              "source_name": "FKBP1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "799",
+              "target_name": "FGF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "799",
+              "source_name": "FGF2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5831",
+              "target_name": "DCN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5831",
+              "source_name": "DCN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "799",
+              "target_name": "FGF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "799",
+              "source_name": "FGF2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8132",
+              "target_name": "HOXA10",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8132",
+              "source_name": "HOXA10",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15012",
+      "drug_name": "Temsirolimus",
+      "rank": 4,
+      "score": 7.832145690917969,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15012",
+              "source_name": "Temsirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1757",
+              "target_name": "SUZ12",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1757",
+              "source_name": "SUZ12",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15012",
+              "source_name": "Temsirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15012",
+              "source_name": "Temsirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15107",
+      "drug_name": "Vinblastine",
+      "rank": 5,
+      "score": 7.64015007019043,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15107",
+              "source_name": "Vinblastine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11085",
+              "target_name": "TUBD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11085",
+              "source_name": "TUBD1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15107",
+              "source_name": "Vinblastine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1305",
+              "target_name": "TUBG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1305",
+              "source_name": "TUBG1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2601",
+              "target_name": "SRSF10",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2601",
+              "source_name": "SRSF10",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15107",
+              "source_name": "Vinblastine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "326",
+              "target_name": "JUN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "326",
+              "source_name": "JUN",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6019",
+              "target_name": "ARID1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6019",
+              "source_name": "ARID1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14793",
+      "drug_name": "Docetaxel",
+      "rank": 6,
+      "score": 7.514687538146973,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14793",
+              "source_name": "Docetaxel",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3209",
+              "target_name": "NR1I2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3209",
+              "source_name": "NR1I2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14793",
+              "source_name": "Docetaxel",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4719",
+              "target_name": "TUBB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4719",
+              "source_name": "TUBB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14793",
+              "source_name": "Docetaxel",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3181",
+              "target_name": "ABCC2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3181",
+              "source_name": "ABCC2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "178",
+              "target_name": "EP300",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "178",
+              "source_name": "EP300",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14604",
+      "drug_name": "Etoposide",
+      "rank": 7,
+      "score": 7.3892927169799805,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6627",
+              "target_name": "GSTT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6627",
+              "source_name": "GSTT1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "746",
+              "target_name": "CHD4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "746",
+              "source_name": "CHD4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2921",
+              "target_name": "TOP2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2921",
+              "source_name": "TOP2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2921",
+              "target_name": "TOP2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2921",
+              "source_name": "TOP2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "426",
+              "target_name": "MSH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "426",
+              "source_name": "MSH2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14789",
+      "drug_name": "Daunorubicin",
+      "rank": 8,
+      "score": 7.338077545166016,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14789",
+              "source_name": "Daunorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2921",
+              "target_name": "TOP2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2921",
+              "source_name": "TOP2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14789",
+              "source_name": "Daunorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2921",
+              "target_name": "TOP2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2921",
+              "source_name": "TOP2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "426",
+              "target_name": "MSH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "426",
+              "source_name": "MSH2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14789",
+              "source_name": "Daunorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "11369",
+              "target_name": "POR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11369",
+              "source_name": "POR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "178",
+              "target_name": "EP300",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "178",
+              "source_name": "EP300",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 9,
+      "score": 7.308738708496094,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14231",
+      "drug_name": "Irinotecan",
+      "rank": 10,
+      "score": 7.291337966918945,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3181",
+              "target_name": "ABCC2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3181",
+              "source_name": "ABCC2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "178",
+              "target_name": "EP300",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "178",
+              "source_name": "EP300",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30827",
+              "target_name": "endometrial cancer",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "schema_version": 1,
+  "disease_id": "39815",
+  "disease_name": "visual epilepsy",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14294",
+      "drug_name": "Clonazepam",
+      "rank": 1,
+      "score": 5.573633193969727,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4213",
+              "target_name": "GABRB3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4213",
+              "source_name": "GABRB3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "928",
+              "target_name": "GABRA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "928",
+              "source_name": "GABRA3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14234",
+      "drug_name": "Oxcarbazepine",
+      "rank": 2,
+      "score": 4.683160781860352,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14234",
+              "source_name": "Oxcarbazepine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "412",
+              "target_name": "SCN2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "412",
+              "source_name": "SCN2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1626",
+              "target_name": "TBCD",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1626",
+              "source_name": "TBCD",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14234",
+              "source_name": "Oxcarbazepine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2392",
+              "target_name": "SCN3B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2392",
+              "source_name": "SCN3B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1098",
+              "target_name": "REST",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1098",
+              "source_name": "REST",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14234",
+              "source_name": "Oxcarbazepine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3800",
+              "target_name": "AKR1C2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3800",
+              "source_name": "AKR1C2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "22",
+              "target_name": "FOS",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "22",
+              "source_name": "FOS",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14952",
+      "drug_name": "Haloperidol",
+      "rank": 3,
+      "score": 4.593055725097656,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3199",
+              "target_name": "DRD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3199",
+              "source_name": "DRD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7546",
+              "target_name": "SIGMAR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7546",
+              "source_name": "SIGMAR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8832",
+              "target_name": "DRD3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8832",
+              "source_name": "DRD3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14192",
+      "drug_name": "Lamotrigine",
+      "rank": 4,
+      "score": 4.450406551361084,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14192",
+              "source_name": "Lamotrigine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10047",
+              "target_name": "OPRK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10047",
+              "source_name": "OPRK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14192",
+              "source_name": "Lamotrigine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3199",
+              "target_name": "DRD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3199",
+              "source_name": "DRD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14192",
+              "source_name": "Lamotrigine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4969",
+              "target_name": "ADORA2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4969",
+              "source_name": "ADORA2A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14325",
+      "drug_name": "Clomipramine",
+      "rank": 5,
+      "score": 4.331081867218018,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14325",
+              "source_name": "Clomipramine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12489",
+              "target_name": "SLC6A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12489",
+              "source_name": "SLC6A2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14325",
+              "source_name": "Clomipramine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1044",
+              "target_name": "HTR2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1044",
+              "source_name": "HTR2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8702",
+              "target_name": "MPDZ",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8702",
+              "source_name": "MPDZ",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14325",
+              "source_name": "Clomipramine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8702",
+              "target_name": "MPDZ",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8702",
+              "source_name": "MPDZ",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15416",
+      "drug_name": "Lorazepam",
+      "rank": 6,
+      "score": 4.3014726638793945,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15416",
+              "source_name": "Lorazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15416",
+              "source_name": "Lorazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4213",
+              "target_name": "GABRB3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4213",
+              "source_name": "GABRB3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15416",
+              "source_name": "Lorazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "928",
+              "target_name": "GABRA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "928",
+              "source_name": "GABRA3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14544",
+      "drug_name": "Bupropion",
+      "rank": 7,
+      "score": 4.269760608673096,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14544",
+              "source_name": "Bupropion",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12489",
+              "target_name": "SLC6A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12489",
+              "source_name": "SLC6A2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14544",
+              "source_name": "Bupropion",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4814",
+              "target_name": "CHRNA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4814",
+              "source_name": "CHRNA3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14544",
+              "source_name": "Bupropion",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3466",
+              "target_name": "HTR3A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3466",
+              "source_name": "HTR3A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4814",
+              "target_name": "CHRNA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4814",
+              "source_name": "CHRNA3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15211",
+      "drug_name": "Desvenlafaxine",
+      "rank": 8,
+      "score": 4.229432582855225,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15211",
+              "source_name": "Desvenlafaxine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12489",
+              "target_name": "SLC6A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12489",
+              "source_name": "SLC6A2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15211",
+              "source_name": "Desvenlafaxine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1311",
+              "target_name": "SLC6A3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1311",
+              "source_name": "SLC6A3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14378",
+      "drug_name": "Rufinamide",
+      "rank": 9,
+      "score": 4.129982948303223,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14378",
+              "source_name": "Rufinamide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6529",
+              "target_name": "GRM5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6529",
+              "source_name": "GRM5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1362",
+              "target_name": "PRKCD",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1362",
+              "source_name": "PRKCD",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14378",
+              "source_name": "Rufinamide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14378",
+              "source_name": "Rufinamide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8212",
+              "target_name": "CYP2E1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8212",
+              "source_name": "CYP2E1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1127",
+              "target_name": "CLU",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1127",
+              "source_name": "CLU",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14223",
+      "drug_name": "Risperidone",
+      "rank": 10,
+      "score": 4.110313415527344,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14223",
+              "source_name": "Risperidone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3199",
+              "target_name": "DRD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3199",
+              "source_name": "DRD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14223",
+              "source_name": "Risperidone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6309",
+              "target_name": "ADRA1B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6309",
+              "source_name": "ADRA1B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14223",
+              "source_name": "Risperidone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "39815",
+              "target_name": "visual epilepsy",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    }
+  ]
+}

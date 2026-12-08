@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "83978",
+  "disease_name": "exanthema subitum",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 1,
+      "score": 1.2852989435195923,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14456",
+      "drug_name": "Neratinib",
+      "rank": 2,
+      "score": 0.9794580936431885,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 3,
+      "score": 0.9492700099945068,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "18988",
+      "drug_name": "Camostat",
+      "rank": 4,
+      "score": 0.9335328340530396,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14707",
+      "drug_name": "Ferrous sulfate anhydrous",
+      "rank": 5,
+      "score": 0.8890893459320068,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16443",
+      "drug_name": "Stanozolol",
+      "rank": 6,
+      "score": 0.7572722434997559,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16100",
+      "drug_name": "2-[3-chloro-6-[2,2-difluoro-2-(1-oxidopyridin-1-ium-2-yl)ethyl]imino-1-hydroxypyridin-2-yl]-N-[(1R)-1-(3-chlorophenyl)ethyl]acetamide",
+      "rank": 7,
+      "score": 0.7540225982666016,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 8,
+      "score": 0.6633948087692261,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17128",
+      "drug_name": "Eflornithine",
+      "rank": 9,
+      "score": 0.5379370450973511,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "18314",
+      "drug_name": "Benzoic acid",
+      "rank": 10,
+      "score": 0.5034325122833252,
+      "explanation_paths": []
+    }
+  ]
+}

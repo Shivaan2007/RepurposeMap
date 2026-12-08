@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "disease_id": "29275",
+  "disease_name": "lymphangioleiomyomatosis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 1,
+      "score": 2.9878554344177246,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6513",
+              "target_name": "HES1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6513",
+              "source_name": "HES1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "29275",
+              "target_name": "lymphangioleiomyomatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "20254",
+      "drug_name": "Polyethylene glycol",
+      "rank": 2,
+      "score": 2.9186651706695557,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14578",
+      "drug_name": "Cholic Acid",
+      "rank": 3,
+      "score": 2.804368019104004,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14578",
+              "source_name": "Cholic Acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3181",
+              "target_name": "ABCC2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3181",
+              "source_name": "ABCC2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29275",
+              "target_name": "lymphangioleiomyomatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.08333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14194",
+      "drug_name": "Methotrexate",
+      "rank": 4,
+      "score": 2.802936315536499,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14194",
+              "source_name": "Methotrexate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "10129",
+              "target_name": "FOLR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10129",
+              "source_name": "FOLR1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29275",
+              "target_name": "lymphangioleiomyomatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.08333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14194",
+              "source_name": "Methotrexate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3181",
+              "target_name": "ABCC2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3181",
+              "source_name": "ABCC2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29275",
+              "target_name": "lymphangioleiomyomatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.08333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14194",
+              "source_name": "Methotrexate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6175",
+              "target_name": "MTHFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6175",
+              "source_name": "MTHFR",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29275",
+              "target_name": "lymphangioleiomyomatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": -0.16666666666666674
+        }
+      ]
+    },
+    {
+      "drug_id": "15420",
+      "drug_name": "Pantoprazole",
+      "rank": 5,
+      "score": 2.792081117630005,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 6,
+      "score": 2.668912410736084,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6513",
+              "target_name": "HES1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6513",
+              "source_name": "HES1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "29275",
+              "target_name": "lymphangioleiomyomatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14108",
+      "drug_name": "Ubidecarenone",
+      "rank": 7,
+      "score": 2.668306350708008,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14589",
+      "drug_name": "Polyethylene glycol 400",
+      "rank": 8,
+      "score": 2.662681818008423,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14591",
+      "drug_name": "Glycine",
+      "rank": 9,
+      "score": 2.584270477294922,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14591",
+              "source_name": "Glycine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "11270",
+              "target_name": "GLDC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11270",
+              "source_name": "GLDC",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29275",
+              "target_name": "lymphangioleiomyomatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.08333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 10,
+      "score": 2.4551925659179688,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6513",
+              "target_name": "HES1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6513",
+              "source_name": "HES1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "29275",
+              "target_name": "lymphangioleiomyomatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    }
+  ]
+}

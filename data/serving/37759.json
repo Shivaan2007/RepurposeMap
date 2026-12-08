@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "disease_id": "37759",
+  "disease_name": "lymphedema",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "16063",
+      "drug_name": "Scopolamine",
+      "rank": 1,
+      "score": 2.3745646476745605,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16063",
+              "source_name": "Scopolamine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4468",
+              "target_name": "CHRM2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4468",
+              "source_name": "CHRM2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "35211",
+              "target_name": "GJC2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "35211",
+              "source_name": "GJC2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16063",
+              "source_name": "Scopolamine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "455",
+              "target_name": "CHRM3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "455",
+              "source_name": "CHRM3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2160",
+              "target_name": "FLT4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2160",
+              "source_name": "FLT4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16063",
+              "source_name": "Scopolamine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4468",
+              "target_name": "CHRM2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4468",
+              "source_name": "CHRM2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "454",
+              "target_name": "GATA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "454",
+              "source_name": "GATA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "17739",
+      "drug_name": "Dihydrotachysterol",
+      "rank": 2,
+      "score": 1.6656144857406616,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15296",
+      "drug_name": "Griseofulvin",
+      "rank": 3,
+      "score": 1.6578984260559082,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15507",
+      "drug_name": "Mestranol",
+      "rank": 4,
+      "score": 1.5295644998550415,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15507",
+              "source_name": "Mestranol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "454",
+              "target_name": "GATA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "454",
+              "source_name": "GATA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "16376",
+      "drug_name": "Quinestrol",
+      "rank": 5,
+      "score": 1.4537591934204102,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16376",
+              "source_name": "Quinestrol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "454",
+              "target_name": "GATA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "454",
+              "source_name": "GATA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14561",
+      "drug_name": "Cholecalciferol",
+      "rank": 6,
+      "score": 1.3977880477905273,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19605",
+      "drug_name": "Cemiplimab",
+      "rank": 7,
+      "score": 1.312821865081787,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14942",
+      "drug_name": "Terfenadine",
+      "rank": 8,
+      "score": 1.3097647428512573,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14942",
+              "source_name": "Terfenadine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4468",
+              "target_name": "CHRM2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4468",
+              "source_name": "CHRM2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "35211",
+              "target_name": "GJC2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "35211",
+              "source_name": "GJC2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14942",
+              "source_name": "Terfenadine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "455",
+              "target_name": "CHRM3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "455",
+              "source_name": "CHRM3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2160",
+              "target_name": "FLT4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2160",
+              "source_name": "FLT4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14942",
+              "source_name": "Terfenadine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4447",
+              "target_name": "KCNH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4447",
+              "source_name": "KCNH2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "454",
+              "target_name": "GATA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "454",
+              "source_name": "GATA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15003",
+      "drug_name": "Cortisone acetate",
+      "rank": 9,
+      "score": 1.2828646898269653,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15003",
+              "source_name": "Cortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "454",
+              "target_name": "GATA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "454",
+              "source_name": "GATA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14881",
+      "drug_name": "Phenylephrine",
+      "rank": 10,
+      "score": 1.2292605638504028,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14881",
+              "source_name": "Phenylephrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1659",
+              "target_name": "ADRA1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1659",
+              "source_name": "ADRA1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "454",
+              "target_name": "GATA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "454",
+              "source_name": "GATA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37759",
+              "target_name": "lymphedema",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    }
+  ]
+}

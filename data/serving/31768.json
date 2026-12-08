@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "disease_id": "31768",
+  "disease_name": "mevalonic aciduria",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14052",
+      "drug_name": "Vitamin A",
+      "rank": 1,
+      "score": 2.6050708293914795,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14052",
+              "source_name": "Vitamin A",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 2,
+      "score": 2.50525164604187,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23157",
+              "target_name": "Vomiting",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23157",
+              "source_name": "Vomiting",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14302",
+      "drug_name": "Amiodarone",
+      "rank": 3,
+      "score": 2.1868441104888916,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3955",
+              "target_name": "CYP1A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3955",
+              "source_name": "CYP1A2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24143",
+              "target_name": "Splenomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24143",
+              "source_name": "Splenomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3955",
+              "target_name": "CYP1A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3955",
+              "source_name": "CYP1A2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24475",
+              "target_name": "Elevated hepatic transaminase",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24475",
+              "source_name": "Elevated hepatic transaminase",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14589",
+      "drug_name": "Polyethylene glycol 400",
+      "rank": 4,
+      "score": 1.9915814399719238,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14589",
+              "source_name": "Polyethylene glycol 400",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23157",
+              "target_name": "Vomiting",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23157",
+              "source_name": "Vomiting",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14026",
+      "drug_name": "Flumethasone",
+      "rank": 5,
+      "score": 1.7949211597442627,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 6,
+      "score": 1.7011644840240479,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23157",
+              "target_name": "Vomiting",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23157",
+              "source_name": "Vomiting",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14030",
+      "drug_name": "Prednisolone",
+      "rank": 7,
+      "score": 1.6974399089813232,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14030",
+              "source_name": "Prednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14030",
+              "source_name": "Prednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23157",
+              "target_name": "Vomiting",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23157",
+              "source_name": "Vomiting",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14029",
+      "drug_name": "Flurandrenolide",
+      "rank": 8,
+      "score": 1.636420726776123,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 9,
+      "score": 1.600379228591919,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23157",
+              "target_name": "Vomiting",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23157",
+              "source_name": "Vomiting",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31768",
+              "target_name": "mevalonic aciduria",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 10,
+      "score": 1.5304521322250366,
+      "explanation_paths": []
+    }
+  ]
+}

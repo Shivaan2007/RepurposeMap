@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "disease_id": "33591",
+  "disease_name": "amyloidosis (disease)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14286",
+      "drug_name": "Rifampicin",
+      "rank": 1,
+      "score": 3.9501378536224365,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "697",
+              "target_name": "CYP2C8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "697",
+              "source_name": "CYP2C8",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "697",
+              "target_name": "CYP2C8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "697",
+              "source_name": "CYP2C8",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "743",
+              "target_name": "PSEN1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "743",
+              "source_name": "PSEN1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15326",
+      "drug_name": "Ofloxacin",
+      "rank": 2,
+      "score": 3.8009278774261475,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14208",
+      "drug_name": "Testosterone",
+      "rank": 3,
+      "score": 3.5319008827209473,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14208",
+              "source_name": "Testosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "303",
+              "target_name": "GSN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "303",
+              "source_name": "GSN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14208",
+              "source_name": "Testosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "303",
+              "target_name": "GSN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "303",
+              "source_name": "GSN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14208",
+              "source_name": "Testosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "743",
+              "target_name": "PSEN1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "743",
+              "source_name": "PSEN1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14387",
+      "drug_name": "Methyltestosterone",
+      "rank": 4,
+      "score": 3.502096652984619,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14387",
+              "source_name": "Methyltestosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "303",
+              "target_name": "GSN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "303",
+              "source_name": "GSN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14387",
+              "source_name": "Methyltestosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "303",
+              "target_name": "GSN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "303",
+              "source_name": "GSN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14387",
+              "source_name": "Methyltestosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "743",
+              "target_name": "PSEN1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "743",
+              "source_name": "PSEN1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 5,
+      "score": 3.416685104370117,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14288",
+              "source_name": "Benzylpenicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 6,
+      "score": 3.412287712097168,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "697",
+              "target_name": "CYP2C8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "697",
+              "source_name": "CYP2C8",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "697",
+              "target_name": "CYP2C8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "697",
+              "source_name": "CYP2C8",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "743",
+              "target_name": "PSEN1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "743",
+              "source_name": "PSEN1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14230",
+      "drug_name": "Tetracycline",
+      "rank": 7,
+      "score": 3.4110169410705566,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14230",
+              "source_name": "Tetracycline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8877",
+              "target_name": "PADI4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8877",
+              "source_name": "PADI4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "611",
+              "target_name": "APP",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "611",
+              "source_name": "APP",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14230",
+              "source_name": "Tetracycline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14016",
+      "drug_name": "Medrysone",
+      "rank": 8,
+      "score": 3.3534317016601562,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14559",
+      "drug_name": "Calcitriol",
+      "rank": 9,
+      "score": 3.2834277153015137,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14342",
+      "drug_name": "Testosterone propionate",
+      "rank": 10,
+      "score": 3.207965850830078,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14342",
+              "source_name": "Testosterone propionate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "303",
+              "target_name": "GSN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "303",
+              "source_name": "GSN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14342",
+              "source_name": "Testosterone propionate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "743",
+              "target_name": "PSEN1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "743",
+              "source_name": "PSEN1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14342",
+              "source_name": "Testosterone propionate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33591",
+              "target_name": "amyloidosis (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    }
+  ]
+}

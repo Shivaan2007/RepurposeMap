@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "disease_id": "35909",
+  "disease_name": "cerebrovascular disorder",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14220",
+      "drug_name": "Apomorphine",
+      "rank": 1,
+      "score": 4.740545272827148,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14142",
+      "drug_name": "Metoprolol",
+      "rank": 2,
+      "score": 4.570522308349609,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14242",
+      "drug_name": "Meloxicam",
+      "rank": 3,
+      "score": 4.48944091796875,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14189",
+      "drug_name": "Nortriptyline",
+      "rank": 4,
+      "score": 4.3884382247924805,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15834",
+      "drug_name": "Thiopental",
+      "rank": 5,
+      "score": 4.320240020751953,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15493",
+      "drug_name": "Bromocriptine",
+      "rank": 6,
+      "score": 4.2100043296813965,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14807",
+      "drug_name": "Epinephrine",
+      "rank": 7,
+      "score": 4.193619728088379,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14249",
+      "drug_name": "Pseudoephedrine",
+      "rank": 8,
+      "score": 4.167306423187256,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14249",
+              "source_name": "Pseudoephedrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "22",
+              "target_name": "FOS",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "22",
+              "source_name": "FOS",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35909",
+              "target_name": "cerebrovascular disorder",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14249",
+              "source_name": "Pseudoephedrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3202",
+              "target_name": "ATF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3202",
+              "source_name": "ATF2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4497",
+              "target_name": "NOS3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4497",
+              "source_name": "NOS3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35909",
+              "target_name": "cerebrovascular disorder",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14249",
+              "source_name": "Pseudoephedrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "326",
+              "target_name": "JUN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "326",
+              "source_name": "JUN",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35909",
+              "target_name": "cerebrovascular disorder",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14369",
+      "drug_name": "Nebivolol",
+      "rank": 9,
+      "score": 4.1516876220703125,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14140",
+      "drug_name": "Ziprasidone",
+      "rank": 10,
+      "score": 4.1165771484375,
+      "explanation_paths": []
+    }
+  ]
+}

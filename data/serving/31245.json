@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "disease_id": "31245",
+  "disease_name": "Huntington disease",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15834",
+      "drug_name": "Thiopental",
+      "rank": 1,
+      "score": 5.445409297943115,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15834",
+              "source_name": "Thiopental",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10997",
+              "target_name": "FAAH",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10997",
+              "source_name": "FAAH",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15834",
+              "source_name": "Thiopental",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "13566",
+              "target_name": "CHRNA7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13566",
+              "source_name": "CHRNA7",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24284",
+              "target_name": "Memory impairment",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24284",
+              "source_name": "Memory impairment",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15834",
+              "source_name": "Thiopental",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24284",
+              "target_name": "Memory impairment",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24284",
+              "source_name": "Memory impairment",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    },
+    {
+      "drug_id": "14294",
+      "drug_name": "Clonazepam",
+      "rank": 2,
+      "score": 4.831490516662598,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24284",
+              "target_name": "Memory impairment",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24284",
+              "source_name": "Memory impairment",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        }
+      ]
+    },
+    {
+      "drug_id": "14220",
+      "drug_name": "Apomorphine",
+      "rank": 3,
+      "score": 4.731991767883301,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9196",
+              "target_name": "CNR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9196",
+              "source_name": "CNR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "864",
+              "target_name": "HTR2C",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "864",
+              "source_name": "HTR2C",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6964",
+              "target_name": "SLC29A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6964",
+              "source_name": "SLC29A1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24284",
+              "target_name": "Memory impairment",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24284",
+              "source_name": "Memory impairment",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    },
+    {
+      "drug_id": "15119",
+      "drug_name": "Tranylcypromine",
+      "rank": 4,
+      "score": 4.537736892700195,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15119",
+              "source_name": "Tranylcypromine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1650",
+              "target_name": "MAOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1650",
+              "source_name": "MAOA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15119",
+              "source_name": "Tranylcypromine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8192",
+              "target_name": "MAOB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8192",
+              "source_name": "MAOB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15119",
+              "source_name": "Tranylcypromine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1650",
+              "target_name": "MAOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1650",
+              "source_name": "MAOA",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8192",
+              "target_name": "MAOB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8192",
+              "source_name": "MAOB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15291",
+      "drug_name": "Ropinirole",
+      "rank": 5,
+      "score": 4.517639636993408,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15291",
+              "source_name": "Ropinirole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24284",
+              "target_name": "Memory impairment",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24284",
+              "source_name": "Memory impairment",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.75
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15291",
+              "source_name": "Ropinirole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6309",
+              "target_name": "ADRA1B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6309",
+              "source_name": "ADRA1B",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15291",
+              "source_name": "Ropinirole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8832",
+              "target_name": "DRD3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8832",
+              "source_name": "DRD3",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        }
+      ]
+    },
+    {
+      "drug_id": "14321",
+      "drug_name": "Levodopa",
+      "rank": 6,
+      "score": 4.471903324127197,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24284",
+              "target_name": "Memory impairment",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24284",
+              "source_name": "Memory impairment",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.75
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3199",
+              "target_name": "DRD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3199",
+              "source_name": "DRD1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8832",
+              "target_name": "DRD3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8832",
+              "source_name": "DRD3",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        }
+      ]
+    },
+    {
+      "drug_id": "14246",
+      "drug_name": "Oxazepam",
+      "rank": 7,
+      "score": 4.470877647399902,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14246",
+              "source_name": "Oxazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24284",
+              "target_name": "Memory impairment",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24284",
+              "source_name": "Memory impairment",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14246",
+              "source_name": "Oxazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        }
+      ]
+    },
+    {
+      "drug_id": "15138",
+      "drug_name": "Selegiline",
+      "rank": 8,
+      "score": 4.302981376647949,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15138",
+              "source_name": "Selegiline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1650",
+              "target_name": "MAOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1650",
+              "source_name": "MAOA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15138",
+              "source_name": "Selegiline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8192",
+              "target_name": "MAOB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8192",
+              "source_name": "MAOB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15138",
+              "source_name": "Selegiline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1650",
+              "target_name": "MAOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1650",
+              "source_name": "MAOA",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8192",
+              "target_name": "MAOB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8192",
+              "source_name": "MAOB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14540",
+      "drug_name": "Amoxapine",
+      "rank": 9,
+      "score": 4.25758695602417,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1922",
+              "target_name": "CHRM4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1922",
+              "source_name": "CHRM4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6964",
+              "target_name": "SLC29A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6964",
+              "source_name": "SLC29A1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9196",
+              "target_name": "CNR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9196",
+              "source_name": "CNR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3466",
+              "target_name": "HTR3A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3466",
+              "source_name": "HTR3A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6964",
+              "target_name": "SLC29A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6964",
+              "source_name": "SLC29A1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 10,
+      "score": 4.2331671714782715,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14709",
+              "source_name": "Gabapentin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2787",
+              "target_name": "CACNA1B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2787",
+              "source_name": "CACNA1B",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "31245",
+              "target_name": "Huntington disease",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        }
+      ]
+    }
+  ]
+}

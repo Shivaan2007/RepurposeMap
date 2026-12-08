@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "35823",
+  "disease_name": "eye disease",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "20254",
+      "drug_name": "Polyethylene glycol",
+      "rank": 1,
+      "score": 1.397379994392395,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15159",
+      "drug_name": "Lisdexamfetamine",
+      "rank": 2,
+      "score": 1.3316951990127563,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16593",
+      "drug_name": "Tranexamic acid",
+      "rank": 3,
+      "score": 1.1787385940551758,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14192",
+      "drug_name": "Lamotrigine",
+      "rank": 4,
+      "score": 1.1359484195709229,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14141",
+      "drug_name": "Phenytoin",
+      "rank": 5,
+      "score": 0.9519466161727905,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20406",
+      "drug_name": "Meticillin",
+      "rank": 6,
+      "score": 0.9185208678245544,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14111",
+      "drug_name": "Alitretinoin",
+      "rank": 7,
+      "score": 0.7977726459503174,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16350",
+      "drug_name": "Citric acid",
+      "rank": 8,
+      "score": 0.7967247366905212,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15466",
+      "drug_name": "Acetazolamide",
+      "rank": 9,
+      "score": 0.7965210676193237,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 10,
+      "score": 0.7404235601425171,
+      "explanation_paths": []
+    }
+  ]
+}

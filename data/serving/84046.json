@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "disease_id": "84046",
+  "disease_name": "intracranial vasospasm",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15420",
+      "drug_name": "Pantoprazole",
+      "rank": 1,
+      "score": 3.1850061416625977,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15126",
+      "drug_name": "Donepezil",
+      "rank": 2,
+      "score": 2.598498821258545,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15836",
+      "drug_name": "Telmisartan",
+      "rank": 3,
+      "score": 2.5893938541412354,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15668",
+      "drug_name": "Apalutamide",
+      "rank": 4,
+      "score": 2.5822274684906006,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15250",
+      "drug_name": "Fedratinib",
+      "rank": 5,
+      "score": 2.5046167373657227,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15413",
+      "drug_name": "Gemcitabine",
+      "rank": 6,
+      "score": 2.434983968734741,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14186",
+      "drug_name": "Cisplatin",
+      "rank": 7,
+      "score": 2.4000115394592285,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15057",
+      "drug_name": "Rucaparib",
+      "rank": 8,
+      "score": 2.3586292266845703,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15596",
+      "drug_name": "Cabozantinib",
+      "rank": 9,
+      "score": 2.345613479614258,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15674",
+      "drug_name": "Fostamatinib",
+      "rank": 10,
+      "score": 2.3313980102539062,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15674",
+              "source_name": "Fostamatinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2193",
+              "target_name": "RPS6KA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2193",
+              "source_name": "RPS6KA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7214",
+              "target_name": "S100B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7214",
+              "source_name": "S100B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84046",
+              "target_name": "intracranial vasospasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15674",
+              "source_name": "Fostamatinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9594",
+              "target_name": "STK38",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9594",
+              "source_name": "STK38",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7214",
+              "target_name": "S100B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7214",
+              "source_name": "S100B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84046",
+              "target_name": "intracranial vasospasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15674",
+              "source_name": "Fostamatinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5363",
+              "target_name": "S100A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5363",
+              "source_name": "S100A4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84046",
+              "target_name": "intracranial vasospasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    }
+  ]
+}

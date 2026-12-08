@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "disease_id": "30371",
+  "disease_name": "beta-thalassemia HBB/LCRB",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14302",
+      "drug_name": "Amiodarone",
+      "rank": 1,
+      "score": 3.441225528717041,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14461",
+      "drug_name": "Glasdegib",
+      "rank": 2,
+      "score": 3.159125566482544,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14461",
+              "source_name": "Glasdegib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14373",
+      "drug_name": "Vandetanib",
+      "rank": 3,
+      "score": 3.0069706439971924,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14373",
+              "source_name": "Vandetanib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "749",
+              "target_name": "VEGFA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "749",
+              "source_name": "VEGFA",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1037",
+              "target_name": "LCN2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1037",
+              "source_name": "LCN2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14373",
+              "source_name": "Vandetanib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14373",
+              "source_name": "Vandetanib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15613",
+      "drug_name": "Ceritinib",
+      "rank": 4,
+      "score": 2.8991079330444336,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15082",
+      "drug_name": "Citalopram",
+      "rank": 5,
+      "score": 2.85980224609375,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14270",
+      "drug_name": "Ethinylestradiol",
+      "rank": 6,
+      "score": 2.728236675262451,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14270",
+              "source_name": "Ethinylestradiol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2015",
+              "target_name": "CAD",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2015",
+              "source_name": "CAD",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14270",
+              "source_name": "Ethinylestradiol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "1432",
+              "target_name": "SLC10A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1432",
+              "source_name": "SLC10A1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14270",
+              "source_name": "Ethinylestradiol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "16347",
+      "drug_name": "Ferrous fumarate",
+      "rank": 7,
+      "score": 2.726184844970703,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16347",
+              "source_name": "Ferrous fumarate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4107",
+              "target_name": "HBA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4107",
+              "source_name": "HBA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16347",
+              "source_name": "Ferrous fumarate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12178",
+              "target_name": "NEIL2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12178",
+              "source_name": "NEIL2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1037",
+              "target_name": "LCN2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1037",
+              "source_name": "LCN2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16347",
+              "source_name": "Ferrous fumarate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4107",
+              "target_name": "HBA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4107",
+              "source_name": "HBA2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1093",
+              "target_name": "HBB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1093",
+              "source_name": "HBB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 8,
+      "score": 2.6518075466156006,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14427",
+      "drug_name": "Lumacaftor",
+      "rank": 9,
+      "score": 2.540883779525757,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14427",
+              "source_name": "Lumacaftor",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30371",
+              "target_name": "beta-thalassemia HBB/LCRB",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14952",
+      "drug_name": "Haloperidol",
+      "rank": 10,
+      "score": 2.4201512336730957,
+      "explanation_paths": []
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "disease_id": "37753",
+  "disease_name": "opiate dependence",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14294",
+      "drug_name": "Clonazepam",
+      "rank": 1,
+      "score": 6.3590545654296875,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11253",
+              "target_name": "GABRA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11253",
+              "source_name": "GABRA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "15457",
+      "drug_name": "Flurazepam",
+      "rank": 2,
+      "score": 4.958399772644043,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15457",
+              "source_name": "Flurazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11253",
+              "target_name": "GABRA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11253",
+              "source_name": "GABRA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14246",
+      "drug_name": "Oxazepam",
+      "rank": 3,
+      "score": 4.954906463623047,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14246",
+              "source_name": "Oxazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11253",
+              "target_name": "GABRA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11253",
+              "source_name": "GABRA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 4,
+      "score": 4.945091247558594,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15834",
+      "drug_name": "Thiopental",
+      "rank": 5,
+      "score": 4.613150596618652,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15834",
+              "source_name": "Thiopental",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11253",
+              "target_name": "GABRA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11253",
+              "source_name": "GABRA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15834",
+              "source_name": "Thiopental",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1246",
+              "target_name": "GRIA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1246",
+              "source_name": "GRIA2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1927",
+              "target_name": "GRIA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1927",
+              "source_name": "GRIA1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15834",
+              "source_name": "Thiopental",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8936",
+              "target_name": "GRIK2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8936",
+              "source_name": "GRIK2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1927",
+              "target_name": "GRIA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1927",
+              "source_name": "GRIA1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15519",
+      "drug_name": "Nitrazepam",
+      "rank": 6,
+      "score": 4.590083122253418,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15519",
+              "source_name": "Nitrazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11253",
+              "target_name": "GABRA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11253",
+              "source_name": "GABRA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "15517",
+      "drug_name": "Prazepam",
+      "rank": 7,
+      "score": 4.540901184082031,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15517",
+              "source_name": "Prazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11253",
+              "target_name": "GABRA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11253",
+              "source_name": "GABRA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14164",
+      "drug_name": "Alprazolam",
+      "rank": 8,
+      "score": 4.077370643615723,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14164",
+              "source_name": "Alprazolam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11253",
+              "target_name": "GABRA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11253",
+              "source_name": "GABRA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14976",
+      "drug_name": "Triazolam",
+      "rank": 9,
+      "score": 4.073477268218994,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14976",
+              "source_name": "Triazolam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11253",
+              "target_name": "GABRA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11253",
+              "source_name": "GABRA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14137",
+      "drug_name": "Butabarbital",
+      "rank": 10,
+      "score": 3.916445255279541,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14137",
+              "source_name": "Butabarbital",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11253",
+              "target_name": "GABRA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11253",
+              "source_name": "GABRA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14137",
+              "source_name": "Butabarbital",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1927",
+              "target_name": "GRIA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1927",
+              "source_name": "GRIA1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14137",
+              "source_name": "Butabarbital",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1246",
+              "target_name": "GRIA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1246",
+              "source_name": "GRIA2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1927",
+              "target_name": "GRIA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1927",
+              "source_name": "GRIA1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "37753",
+              "target_name": "opiate dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1078 @@
+{
+  "schema_version": 1,
+  "disease_id": "35745",
+  "disease_name": "severe combined immunodeficiency (disease)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15507",
+      "drug_name": "Mestranol",
+      "rank": 1,
+      "score": 2.78139066696167,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15507",
+              "source_name": "Mestranol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3512",
+              "target_name": "STAT5A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3512",
+              "source_name": "STAT5A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15507",
+              "source_name": "Mestranol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3512",
+              "target_name": "STAT5A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3512",
+              "source_name": "STAT5A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15507",
+              "source_name": "Mestranol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1016",
+              "target_name": "PRKDC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1016",
+              "source_name": "PRKDC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14302",
+      "drug_name": "Amiodarone",
+      "rank": 2,
+      "score": 2.598191261291504,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4447",
+              "target_name": "KCNH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4447",
+              "source_name": "KCNH2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4017",
+              "target_name": "RHOH",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4017",
+              "source_name": "RHOH",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "989",
+              "target_name": "PPARG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "989",
+              "source_name": "PPARG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10032",
+              "target_name": "CHD7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10032",
+              "source_name": "CHD7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "989",
+              "target_name": "PPARG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "989",
+              "source_name": "PPARG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1639",
+              "target_name": "RFX5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1639",
+              "source_name": "RFX5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14704",
+      "drug_name": "Calcifediol",
+      "rank": 3,
+      "score": 2.2221169471740723,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14704",
+              "source_name": "Calcifediol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "750",
+              "target_name": "LCK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "750",
+              "source_name": "LCK",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14704",
+              "source_name": "Calcifediol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "795",
+              "target_name": "STAT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "795",
+              "source_name": "STAT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14561",
+      "drug_name": "Cholecalciferol",
+      "rank": 4,
+      "score": 2.032655954360962,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14561",
+              "source_name": "Cholecalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "750",
+              "target_name": "LCK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "750",
+              "source_name": "LCK",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14561",
+              "source_name": "Cholecalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "795",
+              "target_name": "STAT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "795",
+              "source_name": "STAT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14975",
+      "drug_name": "Sirolimus",
+      "rank": 5,
+      "score": 1.9408957958221436,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1016",
+              "target_name": "PRKDC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1016",
+              "source_name": "PRKDC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "795",
+              "target_name": "STAT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "795",
+              "source_name": "STAT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "973",
+              "target_name": "IKBKB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "973",
+              "source_name": "IKBKB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "16376",
+      "drug_name": "Quinestrol",
+      "rank": 6,
+      "score": 1.8397520780563354,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16376",
+              "source_name": "Quinestrol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3512",
+              "target_name": "STAT5A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3512",
+              "source_name": "STAT5A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16376",
+              "source_name": "Quinestrol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1016",
+              "target_name": "PRKDC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1016",
+              "source_name": "PRKDC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16376",
+              "source_name": "Quinestrol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "43",
+              "target_name": "PIK3R1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "43",
+              "source_name": "PIK3R1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15638",
+      "drug_name": "Norethynodrel",
+      "rank": 7,
+      "score": 1.8084622621536255,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15638",
+              "source_name": "Norethynodrel",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2387",
+              "target_name": "SHBG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2387",
+              "source_name": "SHBG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2587",
+              "target_name": "AK2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2587",
+              "source_name": "AK2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15638",
+              "source_name": "Norethynodrel",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1226",
+              "target_name": "MALT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1226",
+              "source_name": "MALT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15638",
+              "source_name": "Norethynodrel",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "34610",
+              "target_name": "CARD11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "34610",
+              "source_name": "CARD11",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14221",
+      "drug_name": "Norethisterone",
+      "rank": 8,
+      "score": 1.7543270587921143,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14221",
+              "source_name": "Norethisterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7105",
+              "target_name": "PGR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7105",
+              "source_name": "PGR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3512",
+              "target_name": "STAT5A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3512",
+              "source_name": "STAT5A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14221",
+              "source_name": "Norethisterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "2387",
+              "target_name": "SHBG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2387",
+              "source_name": "SHBG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2587",
+              "target_name": "AK2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2587",
+              "source_name": "AK2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14221",
+              "source_name": "Norethisterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1226",
+              "target_name": "MALT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1226",
+              "source_name": "MALT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14658",
+      "drug_name": "Omega-3 fatty acids",
+      "rank": 9,
+      "score": 1.6827806234359741,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14658",
+              "source_name": "Omega-3 fatty acids",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "989",
+              "target_name": "PPARG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "989",
+              "source_name": "PPARG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10032",
+              "target_name": "CHD7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10032",
+              "source_name": "CHD7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14658",
+              "source_name": "Omega-3 fatty acids",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "989",
+              "target_name": "PPARG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "989",
+              "source_name": "PPARG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1639",
+              "target_name": "RFX5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1639",
+              "source_name": "RFX5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14658",
+              "source_name": "Omega-3 fatty acids",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "989",
+              "target_name": "PPARG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "989",
+              "source_name": "PPARG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3512",
+              "target_name": "STAT5A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3512",
+              "source_name": "STAT5A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15572",
+      "drug_name": "Bosutinib",
+      "rank": 10,
+      "score": 1.6506353616714478,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15572",
+              "source_name": "Bosutinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1805",
+              "target_name": "CAMK2G",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1805",
+              "source_name": "CAMK2G",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1226",
+              "target_name": "MALT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1226",
+              "source_name": "MALT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15572",
+              "source_name": "Bosutinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5809",
+              "target_name": "MAP2K2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5809",
+              "source_name": "MAP2K2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2832",
+              "target_name": "CD70",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2832",
+              "source_name": "CD70",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15572",
+              "source_name": "Bosutinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1117",
+              "target_name": "HCK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1117",
+              "source_name": "HCK",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3512",
+              "target_name": "STAT5A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3512",
+              "source_name": "STAT5A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35745",
+              "target_name": "severe combined immunodeficiency (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    }
+  ]
+}

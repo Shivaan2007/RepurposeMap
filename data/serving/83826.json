@@ -1,0 +1,1058 @@
+{
+  "schema_version": 1,
+  "disease_id": "83826",
+  "disease_name": "anaplastic astrocytoma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 1,
+      "score": 7.081414222717285,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13807",
+              "target_name": "CYP2D6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13807",
+              "source_name": "CYP2D6",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14275",
+      "drug_name": "Doxorubicin",
+      "rank": 2,
+      "score": 5.419790744781494,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7785",
+              "target_name": "NOLC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7785",
+              "source_name": "NOLC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1373",
+              "target_name": "ESR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1373",
+              "source_name": "ESR2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7785",
+              "target_name": "NOLC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7785",
+              "source_name": "NOLC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5794",
+              "target_name": "NF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5794",
+              "source_name": "NF1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "11369",
+              "target_name": "POR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11369",
+              "source_name": "POR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14975",
+      "drug_name": "Sirolimus",
+      "rank": 3,
+      "score": 5.302288055419922,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6705",
+              "target_name": "FKBP1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6705",
+              "source_name": "FKBP1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1995",
+              "target_name": "ACVR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1995",
+              "source_name": "ACVR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6705",
+              "target_name": "FKBP1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6705",
+              "source_name": "FKBP1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14975",
+              "source_name": "Sirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6705",
+              "target_name": "FKBP1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6705",
+              "source_name": "FKBP1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 4,
+      "score": 5.184714317321777,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1395",
+              "target_name": "TGM2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1395",
+              "source_name": "TGM2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15012",
+      "drug_name": "Temsirolimus",
+      "rank": 5,
+      "score": 5.166193008422852,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15012",
+              "source_name": "Temsirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2621",
+              "target_name": "KRAS",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2621",
+              "source_name": "KRAS",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15012",
+              "source_name": "Temsirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2927",
+              "target_name": "HRAS",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2927",
+              "source_name": "HRAS",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15012",
+              "source_name": "Temsirolimus",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1558",
+              "target_name": "MTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1558",
+              "source_name": "MTOR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15107",
+      "drug_name": "Vinblastine",
+      "rank": 6,
+      "score": 5.08827018737793,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15107",
+              "source_name": "Vinblastine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12607",
+              "target_name": "TUBB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12607",
+              "source_name": "TUBB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "11200",
+              "target_name": "EML4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11200",
+              "source_name": "EML4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15107",
+              "source_name": "Vinblastine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "326",
+              "target_name": "JUN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "326",
+              "source_name": "JUN",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "11200",
+              "target_name": "EML4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11200",
+              "source_name": "EML4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15107",
+              "source_name": "Vinblastine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "326",
+              "target_name": "JUN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "326",
+              "source_name": "JUN",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2617",
+              "target_name": "IL2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2617",
+              "source_name": "IL2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15003",
+      "drug_name": "Cortisone acetate",
+      "rank": 7,
+      "score": 5.017881870269775,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15003",
+              "source_name": "Cortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15003",
+              "source_name": "Cortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1286",
+              "target_name": "DAPK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1286",
+              "source_name": "DAPK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15003",
+              "source_name": "Cortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15205",
+      "drug_name": "Pazopanib",
+      "rank": 8,
+      "score": 4.998254776000977,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15205",
+              "source_name": "Pazopanib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2036",
+              "target_name": "FGF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2036",
+              "source_name": "FGF1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1687",
+              "target_name": "FGFR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1687",
+              "source_name": "FGFR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15205",
+              "source_name": "Pazopanib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2036",
+              "target_name": "FGF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2036",
+              "source_name": "FGF1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15205",
+              "source_name": "Pazopanib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2036",
+              "target_name": "FGF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2036",
+              "source_name": "FGF1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14604",
+      "drug_name": "Etoposide",
+      "rank": 9,
+      "score": 4.910693645477295,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2921",
+              "target_name": "TOP2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2921",
+              "source_name": "TOP2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3419",
+              "target_name": "ABCC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3419",
+              "source_name": "ABCC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1781",
+              "target_name": "NOTCH1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1781",
+              "source_name": "NOTCH1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15149",
+      "drug_name": "Idarubicin",
+      "rank": 10,
+      "score": 4.714422225952148,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15149",
+              "source_name": "Idarubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15149",
+              "source_name": "Idarubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3419",
+              "target_name": "ABCC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3419",
+              "source_name": "ABCC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1781",
+              "target_name": "NOTCH1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1781",
+              "source_name": "NOTCH1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15149",
+              "source_name": "Idarubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83826",
+              "target_name": "anaplastic astrocytoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    }
+  ]
+}

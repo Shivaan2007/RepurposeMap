@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "36348",
+  "disease_name": "gonococcal infection of joint",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 1,
+      "score": 1.5257318019866943,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 2,
+      "score": 1.1077572107315063,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16867",
+      "drug_name": "Demeclocycline",
+      "rank": 3,
+      "score": 1.096244215965271,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14230",
+      "drug_name": "Tetracycline",
+      "rank": 4,
+      "score": 1.053950309753418,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15425",
+      "drug_name": "Doxycycline",
+      "rank": 5,
+      "score": 0.863701343536377,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14286",
+      "drug_name": "Rifampicin",
+      "rank": 6,
+      "score": 0.7166560888290405,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14311",
+      "drug_name": "Cloxacillin",
+      "rank": 7,
+      "score": 0.6822116374969482,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15466",
+      "drug_name": "Acetazolamide",
+      "rank": 8,
+      "score": 0.673630952835083,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 9,
+      "score": 0.6016450524330139,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14016",
+      "drug_name": "Medrysone",
+      "rank": 10,
+      "score": 0.5976196527481079,
+      "explanation_paths": []
+    }
+  ]
+}

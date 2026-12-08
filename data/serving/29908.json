@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "disease_id": "29908",
+  "disease_name": "familial male-limited precocious puberty",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15771",
+      "drug_name": "Sulfisoxazole",
+      "rank": 1,
+      "score": 3.971158742904663,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14286",
+      "drug_name": "Rifampicin",
+      "rank": 2,
+      "score": 3.4279844760894775,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14229",
+      "drug_name": "Tretinoin",
+      "rank": 3,
+      "score": 3.1322455406188965,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14229",
+              "source_name": "Tretinoin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "201",
+              "target_name": "CYP1A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "201",
+              "source_name": "CYP1A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "84353",
+              "target_name": "Male infertility",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "84353",
+              "source_name": "Male infertility",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29908",
+              "target_name": "familial male-limited precocious puberty",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14279",
+      "drug_name": "Sulfamethoxazole",
+      "rank": 4,
+      "score": 3.077038526535034,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14951",
+      "drug_name": "Quinine",
+      "rank": 5,
+      "score": 3.063410758972168,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14951",
+              "source_name": "Quinine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "201",
+              "target_name": "CYP1A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "201",
+              "source_name": "CYP1A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "84353",
+              "target_name": "Male infertility",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "84353",
+              "source_name": "Male infertility",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29908",
+              "target_name": "familial male-limited precocious puberty",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14780",
+      "drug_name": "Cytarabine",
+      "rank": 6,
+      "score": 3.050459146499634,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14561",
+      "drug_name": "Cholecalciferol",
+      "rank": 7,
+      "score": 2.9424924850463867,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14561",
+              "source_name": "Cholecalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "201",
+              "target_name": "CYP1A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "201",
+              "source_name": "CYP1A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "84353",
+              "target_name": "Male infertility",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "84353",
+              "source_name": "Male infertility",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "29908",
+              "target_name": "familial male-limited precocious puberty",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 8,
+      "score": 2.891698122024536,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 9,
+      "score": 2.884004592895508,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15435",
+      "drug_name": "Megestrol acetate",
+      "rank": 10,
+      "score": 2.873260021209717,
+      "explanation_paths": []
+    }
+  ]
+}

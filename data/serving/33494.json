@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "disease_id": "33494",
+  "disease_name": "pyoderma gangrenosum",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 1,
+      "score": 4.643593788146973,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3209",
+              "target_name": "NR1I2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3209",
+              "source_name": "NR1I2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 2,
+      "score": 4.54780387878418,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 3,
+      "score": 4.434219837188721,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "2387",
+              "target_name": "SHBG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2387",
+              "source_name": "SHBG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1587",
+              "target_name": "PSTPIP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1587",
+              "source_name": "PSTPIP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14559",
+      "drug_name": "Calcitriol",
+      "rank": 4,
+      "score": 4.419861793518066,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14559",
+              "source_name": "Calcitriol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6229",
+              "target_name": "NOD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6229",
+              "source_name": "NOD2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14559",
+              "source_name": "Calcitriol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 5,
+      "score": 4.3905839920043945,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14033",
+              "source_name": "Fluocinonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14017",
+      "drug_name": "Fluorometholone",
+      "rank": 6,
+      "score": 4.314462184906006,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14017",
+              "source_name": "Fluorometholone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 7,
+      "score": 4.211274147033691,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "2387",
+              "target_name": "SHBG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2387",
+              "source_name": "SHBG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1587",
+              "target_name": "PSTPIP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1587",
+              "source_name": "PSTPIP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12305",
+              "target_name": "NLRP3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12305",
+              "source_name": "NLRP3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14560",
+      "drug_name": "Ergocalciferol",
+      "rank": 8,
+      "score": 4.187139511108398,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14560",
+              "source_name": "Ergocalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6229",
+              "target_name": "NOD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6229",
+              "source_name": "NOD2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14704",
+      "drug_name": "Calcifediol",
+      "rank": 9,
+      "score": 4.111902236938477,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14704",
+              "source_name": "Calcifediol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6229",
+              "target_name": "NOD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6229",
+              "source_name": "NOD2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33494",
+              "target_name": "pyoderma gangrenosum",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 10,
+      "score": 4.067708969116211,
+      "explanation_paths": []
+    }
+  ]
+}

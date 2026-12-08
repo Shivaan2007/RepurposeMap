@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "disease_id": "33249",
+  "disease_name": "interstitial cystitis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14194",
+      "drug_name": "Methotrexate",
+      "rank": 1,
+      "score": 3.4541478157043457,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14194",
+              "source_name": "Methotrexate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22982",
+              "target_name": "Pain",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22982",
+              "source_name": "Pain",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33249",
+              "target_name": "interstitial cystitis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14231",
+      "drug_name": "Irinotecan",
+      "rank": 2,
+      "score": 3.4200243949890137,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22982",
+              "target_name": "Pain",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22982",
+              "source_name": "Pain",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33249",
+              "target_name": "interstitial cystitis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "15481",
+      "drug_name": "Topotecan",
+      "rank": 3,
+      "score": 3.3794593811035156,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20214",
+      "drug_name": "Potassium bicarbonate",
+      "rank": 4,
+      "score": 2.696200370788574,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15420",
+      "drug_name": "Pantoprazole",
+      "rank": 5,
+      "score": 2.674344062805176,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14604",
+      "drug_name": "Etoposide",
+      "rank": 6,
+      "score": 2.618650197982788,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15798",
+      "drug_name": "Lifitegrast",
+      "rank": 7,
+      "score": 2.3758606910705566,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15668",
+      "drug_name": "Apalutamide",
+      "rank": 8,
+      "score": 2.3568313121795654,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15107",
+      "drug_name": "Vinblastine",
+      "rank": 9,
+      "score": 2.2928872108459473,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14764",
+      "drug_name": "Mercaptopurine",
+      "rank": 10,
+      "score": 2.286926746368408,
+      "explanation_paths": []
+    }
+  ]
+}

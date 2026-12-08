@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "29606",
+  "disease_name": "islet cell adenomatosis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 1,
+      "score": 4.452413082122803,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14281",
+      "drug_name": "Ketoconazole",
+      "rank": 2,
+      "score": 4.2718186378479,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14936",
+      "drug_name": "Erythromycin",
+      "rank": 3,
+      "score": 3.971712827682495,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14300",
+      "drug_name": "Miconazole",
+      "rank": 4,
+      "score": 3.9095919132232666,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14935",
+      "drug_name": "Fluconazole",
+      "rank": 5,
+      "score": 3.72648549079895,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14995",
+      "drug_name": "Clarithromycin",
+      "rank": 6,
+      "score": 3.6264822483062744,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14318",
+      "drug_name": "Ceftriaxone",
+      "rank": 7,
+      "score": 3.496577739715576,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 8,
+      "score": 3.442000150680542,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16837",
+      "drug_name": "Urea",
+      "rank": 9,
+      "score": 3.4379889965057373,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14559",
+      "drug_name": "Calcitriol",
+      "rank": 10,
+      "score": 3.355604887008667,
+      "explanation_paths": []
+    }
+  ]
+}

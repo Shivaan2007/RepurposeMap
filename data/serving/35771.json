@@ -6,9 +6,9 @@
   "provenance": {
     "ranking_method": "rgcn",
     "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
-    "source_commit": "4e148af51e1d3fb1c8d02eb62a55cd478d3e62f6"
+    "source_commit": null
   },
-  "generated_at": "2026-11-27T03:38:15.045691+00:00",
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
   "candidate_universe": {
     "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
     "size": 7957
@@ -19,70 +19,1000 @@
       "drug_name": "Hydroxyurea",
       "rank": 1,
       "score": 9.104947090148926,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1164",
+              "target_name": "EEF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1164",
+              "source_name": "EEF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1552",
+              "target_name": "MDM2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1552",
+              "source_name": "MDM2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5445",
+              "target_name": "RIF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5445",
+              "source_name": "RIF1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
     },
     {
       "drug_id": "14242",
       "drug_name": "Meloxicam",
       "rank": 2,
       "score": 8.19133186340332,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4425",
+              "target_name": "PTGS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4425",
+              "source_name": "PTGS2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3901",
+              "target_name": "ABCC4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3901",
+              "source_name": "ABCC4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2969",
+              "target_name": "PDZK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2969",
+              "source_name": "PDZK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        }
+      ]
     },
     {
       "drug_id": "14612",
       "drug_name": "Trabectedin",
       "rank": 3,
       "score": 7.220370292663574,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13807",
+              "target_name": "CYP2D6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13807",
+              "source_name": "CYP2D6",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
     },
     {
       "drug_id": "14155",
       "drug_name": "Gefitinib",
       "rank": 4,
       "score": 7.132204055786133,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14155",
+              "source_name": "Gefitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14155",
+              "source_name": "Gefitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4735",
+              "target_name": "ORM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4735",
+              "source_name": "ORM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "34119",
+              "target_name": "GSDMB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "34119",
+              "source_name": "GSDMB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14155",
+              "source_name": "Gefitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10035",
+              "target_name": "RAPH1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10035",
+              "source_name": "RAPH1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
     },
     {
       "drug_id": "14951",
       "drug_name": "Quinine",
       "rank": 5,
       "score": 6.998862266540527,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14951",
+              "source_name": "Quinine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "10647",
+              "target_name": "SLCO1B1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10647",
+              "source_name": "SLCO1B1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14951",
+              "source_name": "Quinine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "10133",
+              "target_name": "SLCO1A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10133",
+              "source_name": "SLCO1A2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2969",
+              "target_name": "PDZK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2969",
+              "source_name": "PDZK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14951",
+              "source_name": "Quinine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3484",
+              "target_name": "SLC22A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3484",
+              "source_name": "SLC22A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2969",
+              "target_name": "PDZK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2969",
+              "source_name": "PDZK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        }
+      ]
     },
     {
       "drug_id": "15481",
       "drug_name": "Topotecan",
       "rank": 6,
       "score": 6.954436302185059,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9101",
+              "target_name": "UTP20",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9101",
+              "source_name": "UTP20",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "999",
+              "target_name": "PRICKLE3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "999",
+              "source_name": "PRICKLE3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
     },
     {
       "drug_id": "17584",
       "drug_name": "Adalimumab",
       "rank": 7,
       "score": 6.909633636474609,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "17584",
+              "source_name": "Adalimumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17584",
+              "source_name": "Adalimumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10238",
+              "target_name": "LRRFIP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10238",
+              "source_name": "LRRFIP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17584",
+              "source_name": "Adalimumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2596",
+              "target_name": "POU2F1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2596",
+              "source_name": "POU2F1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
     },
     {
       "drug_id": "14793",
       "drug_name": "Docetaxel",
       "rank": 8,
       "score": 6.859479904174805,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14793",
+              "source_name": "Docetaxel",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3209",
+              "target_name": "NR1I2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3209",
+              "source_name": "NR1I2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9527",
+              "target_name": "NCOA6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9527",
+              "source_name": "NCOA6",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14793",
+              "source_name": "Docetaxel",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4719",
+              "target_name": "TUBB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4719",
+              "source_name": "TUBB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1311",
+              "target_name": "SLC6A3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1311",
+              "source_name": "SLC6A3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14793",
+              "source_name": "Docetaxel",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4719",
+              "target_name": "TUBB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4719",
+              "source_name": "TUBB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2810",
+              "target_name": "HADHB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2810",
+              "source_name": "HADHB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
     },
     {
       "drug_id": "14231",
       "drug_name": "Irinotecan",
       "rank": 9,
       "score": 6.787604331970215,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9101",
+              "target_name": "UTP20",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9101",
+              "source_name": "UTP20",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "999",
+              "target_name": "PRICKLE3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "999",
+              "source_name": "PRICKLE3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
     },
     {
       "drug_id": "14061",
       "drug_name": "Diclofenac",
       "rank": 10,
       "score": 6.78134298324585,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14061",
+              "source_name": "Diclofenac",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14061",
+              "source_name": "Diclofenac",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9134",
+              "target_name": "UGT1A9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9134",
+              "source_name": "UGT1A9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14061",
+              "source_name": "Diclofenac",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4425",
+              "target_name": "PTGS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4425",
+              "source_name": "PTGS2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35771",
+              "target_name": "breast neoplasm",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        }
+      ]
     }
   ]
 }

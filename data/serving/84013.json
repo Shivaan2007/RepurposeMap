@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "84013",
+  "disease_name": "Klebsiella pneumonia",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14304",
+      "drug_name": "Tolbutamide",
+      "rank": 1,
+      "score": 3.704908609390259,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 2,
+      "score": 3.5825366973876953,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14017",
+      "drug_name": "Fluorometholone",
+      "rank": 3,
+      "score": 3.5526793003082275,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14050",
+      "drug_name": "Prednisolone acetate",
+      "rank": 4,
+      "score": 3.4785349369049072,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 5,
+      "score": 3.2828211784362793,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14205",
+      "drug_name": "Nafcillin",
+      "rank": 6,
+      "score": 3.2154603004455566,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 7,
+      "score": 3.1409919261932373,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 8,
+      "score": 3.070225238800049,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14216",
+      "drug_name": "Warfarin",
+      "rank": 9,
+      "score": 2.9878177642822266,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14261",
+      "drug_name": "Metacycline",
+      "rank": 10,
+      "score": 2.9839775562286377,
+      "explanation_paths": []
+    }
+  ]
+}
