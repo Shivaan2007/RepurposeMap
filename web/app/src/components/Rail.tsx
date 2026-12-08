@@ -33,6 +33,8 @@ interface RailProps {
   onTheme: () => void;
 }
 
+const RAIL_CHIP_LIMIT = 6;
+
 export function Rail({ systemInfo, systemInfoError, supported, disease, busy, onDisease, view, onView, counts, theme, onTheme }: RailProps) {
   const [draft, setDraft] = useState(disease);
 
@@ -49,6 +51,15 @@ export function Rail({ systemInfo, systemInfoError, supported, disease, busy, on
   const apiState = systemInfoError ? "bad" : systemInfo ? "ok" : "wait";
   const apiText = systemInfoError ?? (systemInfo ? "Connected" : "Checking");
   const supportedCount = supported?.length ?? 0;
+  const [showAllChips, setShowAllChips] = useState(false);
+  const visibleSupported = (() => {
+    const all = supported ?? [];
+    if (showAllChips || all.length <= RAIL_CHIP_LIMIT) return all;
+    const head = all.slice(0, RAIL_CHIP_LIMIT);
+    // Always keep the disease being viewed on screen, even when it is not in the first few.
+    const current = all.find((item) => item.disease_name.toLowerCase() === disease.toLowerCase());
+    return current && !head.includes(current) ? [...head, current] : head;
+  })();
   const live = systemInfo?.model.available ?? false;
 
   return (
@@ -87,7 +98,7 @@ export function Rail({ systemInfo, systemInfoError, supported, disease, busy, on
           ) : supportedCount === 0 ? (
             <span className="rail-note">No precomputed rankings are deployed. Any query reports ranked candidates as not available.</span>
           ) : (
-            supported.map((item) => (
+            visibleSupported.map((item) => (
               <button
                 key={item.disease_id}
                 type="button"
@@ -101,6 +112,11 @@ export function Rail({ systemInfo, systemInfoError, supported, disease, busy, on
             ))
           )}
         </div>
+        {supportedCount > RAIL_CHIP_LIMIT ? (
+          <button type="button" className="chip-more" aria-expanded={showAllChips} onClick={() => setShowAllChips((open) => !open)}>
+            {showAllChips ? "Show fewer" : `Show all ${supportedCount}`}
+          </button>
+        ) : null}
         {supportedCount > 0 ? <p className="rail-note">Rankings exist for these {supportedCount} only. Anything else honestly returns "not available".</p> : null}
       </section>
 

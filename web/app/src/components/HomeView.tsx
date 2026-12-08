@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { SearchBox } from "./SearchBox.js";
 import type { View } from "../hooks/useHashView.js";
+
+const HOME_CHIP_LIMIT = 8;
 
 export function HomeView({
   rankedNames,
@@ -14,6 +17,7 @@ export function HomeView({
   onSearch: (name: string) => void;
   onView: (view: View) => void;
 }) {
+  const [showAllRanked, setShowAllRanked] = useState(false);
   return (
     <div className="view home">
       <section className="hero">
@@ -38,12 +42,17 @@ export function HomeView({
           <div className="try">
             <span className="try-label">Diseases with a drug ranking:</span>
             <div className="chip-set">
-              {rankedNames.map((name) => (
+              {(showAllRanked ? rankedNames : rankedNames.slice(0, HOME_CHIP_LIMIT)).map((name) => (
                 <button key={name} type="button" className="disease-chip" onClick={() => onSearch(name)}>
                   {name}
                 </button>
               ))}
             </div>
+            {rankedNames.length > HOME_CHIP_LIMIT ? (
+              <button type="button" className="chip-more" aria-expanded={showAllRanked} onClick={() => setShowAllRanked((open) => !open)}>
+                {showAllRanked ? "Show fewer" : `Show all ${rankedNames.length}`}
+              </button>
+            ) : null}
           </div>
         )}
       </section>
