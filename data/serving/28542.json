@@ -1,0 +1,762 @@
+{
+  "schema_version": 1,
+  "disease_id": "28542",
+  "disease_name": "mastocytosis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14242",
+      "drug_name": "Meloxicam",
+      "rank": 1,
+      "score": 4.689272880554199,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22581",
+              "target_name": "Erythema",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22581",
+              "source_name": "Erythema",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.75
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4425",
+              "target_name": "PTGS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4425",
+              "source_name": "PTGS2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22262",
+              "target_name": "Edema",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22262",
+              "source_name": "Edema",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4425",
+              "target_name": "PTGS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4425",
+              "source_name": "PTGS2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22831",
+              "target_name": "Arrhythmia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22831",
+              "source_name": "Arrhythmia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 2,
+      "score": 4.584992408752441,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 3,
+      "score": 4.441152572631836,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "12769",
+              "target_name": "CYP1B1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12769",
+              "source_name": "CYP1B1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 4,
+      "score": 4.288053512573242,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "12769",
+              "target_name": "CYP1B1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12769",
+              "source_name": "CYP1B1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14052",
+      "drug_name": "Vitamin A",
+      "rank": 5,
+      "score": 4.1418843269348145,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14052",
+              "source_name": "Vitamin A",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 6,
+      "score": 4.140206336975098,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14288",
+              "source_name": "Benzylpenicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3484",
+              "target_name": "SLC22A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3484",
+              "source_name": "SLC22A5",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22831",
+              "target_name": "Arrhythmia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22831",
+              "source_name": "Arrhythmia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14288",
+              "source_name": "Benzylpenicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14402",
+      "drug_name": "Pitavastatin",
+      "rank": 7,
+      "score": 4.008321762084961,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14402",
+              "source_name": "Pitavastatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "8458",
+              "target_name": "ABCB11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8458",
+              "source_name": "ABCB11",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "25945",
+              "target_name": "Pruritus",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "25945",
+              "source_name": "Pruritus",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14402",
+              "source_name": "Pitavastatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14061",
+      "drug_name": "Diclofenac",
+      "rank": 8,
+      "score": 3.9929556846618652,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14061",
+              "source_name": "Diclofenac",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22581",
+              "target_name": "Erythema",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22581",
+              "source_name": "Erythema",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.75
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14061",
+              "source_name": "Diclofenac",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "8458",
+              "target_name": "ABCB11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8458",
+              "source_name": "ABCB11",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "25945",
+              "target_name": "Pruritus",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "25945",
+              "source_name": "Pruritus",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14061",
+              "source_name": "Diclofenac",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4425",
+              "target_name": "PTGS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4425",
+              "source_name": "PTGS2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22262",
+              "target_name": "Edema",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22262",
+              "source_name": "Edema",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 9,
+      "score": 3.977414131164551,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3209",
+              "target_name": "NR1I2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3209",
+              "source_name": "NR1I2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.75
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "8458",
+              "target_name": "ABCB11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8458",
+              "source_name": "ABCB11",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "25945",
+              "target_name": "Pruritus",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "25945",
+              "source_name": "Pruritus",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "373",
+              "target_name": "NOS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "373",
+              "source_name": "NOS2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 10,
+      "score": 3.9194421768188477,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "12769",
+              "target_name": "CYP1B1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12769",
+              "source_name": "CYP1B1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28542",
+              "target_name": "mastocytosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    }
+  ]
+}

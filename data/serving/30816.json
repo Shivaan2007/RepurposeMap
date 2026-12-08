@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "disease_id": "30816",
+  "disease_name": "Laron syndrome",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 1,
+      "score": 2.760362386703491,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14230",
+      "drug_name": "Tetracycline",
+      "rank": 2,
+      "score": 2.5372252464294434,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20404",
+      "drug_name": "Sulbactam",
+      "rank": 3,
+      "score": 2.112957000732422,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 4,
+      "score": 2.0527377128601074,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 5,
+      "score": 1.976876139640808,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9181",
+              "target_name": "HSD11B1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9181",
+              "source_name": "HSD11B1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24612",
+              "target_name": "Truncal obesity",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24612",
+              "source_name": "Truncal obesity",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "30816",
+              "target_name": "Laron syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14112",
+      "drug_name": "Etretinate",
+      "rank": 6,
+      "score": 1.9292349815368652,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14016",
+      "drug_name": "Medrysone",
+      "rank": 7,
+      "score": 1.8315191268920898,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16837",
+      "drug_name": "Urea",
+      "rank": 8,
+      "score": 1.8099181652069092,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16837",
+              "source_name": "Urea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "769",
+              "target_name": "CTNNB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "769",
+              "source_name": "CTNNB1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2993",
+              "target_name": "GHR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2993",
+              "source_name": "GHR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30816",
+              "target_name": "Laron syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "20411",
+      "drug_name": "Bacampicillin",
+      "rank": 9,
+      "score": 1.7970561981201172,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 10,
+      "score": 1.7792870998382568,
+      "explanation_paths": []
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "84263",
+  "disease_name": "metastatic malignant neoplasm in the colon",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "20509",
+      "drug_name": "Belotecan",
+      "rank": 1,
+      "score": 1.2650871276855469,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15020",
+      "drug_name": "Axitinib",
+      "rank": 2,
+      "score": 1.0795749425888062,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15596",
+      "drug_name": "Cabozantinib",
+      "rank": 3,
+      "score": 1.0338236093521118,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15018",
+      "drug_name": "Midostaurin",
+      "rank": 4,
+      "score": 0.9199146032333374,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14373",
+      "drug_name": "Vandetanib",
+      "rank": 5,
+      "score": 0.8602869510650635,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14155",
+      "drug_name": "Gefitinib",
+      "rank": 6,
+      "score": 0.7881465554237366,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17345",
+      "drug_name": "Resorcinol",
+      "rank": 7,
+      "score": 0.7059965133666992,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20597",
+      "drug_name": "Tivozanib",
+      "rank": 8,
+      "score": 0.6606621742248535,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15612",
+      "drug_name": "Siltuximab",
+      "rank": 9,
+      "score": 0.6211152076721191,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17042",
+      "drug_name": "Ramucirumab",
+      "rank": 10,
+      "score": 0.5988496541976929,
+      "explanation_paths": []
+    }
+  ]
+}

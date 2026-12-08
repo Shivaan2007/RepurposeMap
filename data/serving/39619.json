@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "39619",
+  "disease_name": "nutritional biotin deficiency",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15551",
+      "drug_name": "Brivaracetam",
+      "rank": 1,
+      "score": 0.9259244203567505,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14294",
+      "drug_name": "Clonazepam",
+      "rank": 2,
+      "score": 0.9057952165603638,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14144",
+      "drug_name": "Topiramate",
+      "rank": 3,
+      "score": 0.3949540853500366,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15295",
+      "drug_name": "Triamterene",
+      "rank": 4,
+      "score": 0.17300987243652344,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15292",
+      "drug_name": "Ropivacaine",
+      "rank": 5,
+      "score": 0.0601193904876709,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19456",
+      "drug_name": "(5R,6S,8S)-8-[3-(AMINOMETHYL)PHENYL]-6-HYDROXY-5-ISOPROPYL-3-OXO-1-PHENYL-2,7-DIOXA-4-AZA-6-PHOSPHANONAN-9-OIC ACID 6-OXIDE",
+      "rank": 6,
+      "score": 0.05525332689285278,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14141",
+      "drug_name": "Phenytoin",
+      "rank": 7,
+      "score": 0.027324557304382324,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15466",
+      "drug_name": "Acetazolamide",
+      "rank": 8,
+      "score": -0.2218930721282959,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15029",
+      "drug_name": "Perampanel",
+      "rank": 9,
+      "score": -0.23977172374725342,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14410",
+      "drug_name": "Macitentan",
+      "rank": 10,
+      "score": -0.2924215793609619,
+      "explanation_paths": []
+    }
+  ]
+}

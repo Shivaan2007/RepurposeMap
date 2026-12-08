@@ -6,9 +6,9 @@
   "provenance": {
     "ranking_method": "rgcn",
     "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
-    "source_commit": "4e148af51e1d3fb1c8d02eb62a55cd478d3e62f6"
+    "source_commit": null
   },
-  "generated_at": "2026-11-27T03:38:15.045691+00:00",
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
   "candidate_universe": {
     "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
     "size": 7957
@@ -19,70 +19,980 @@
       "drug_name": "Meloxicam",
       "rank": 1,
       "score": 6.191323757171631,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4425",
+              "target_name": "PTGS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4425",
+              "source_name": "PTGS2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14242",
+              "source_name": "Meloxicam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3901",
+              "target_name": "ABCC4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3901",
+              "source_name": "ABCC4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2969",
+              "target_name": "PDZK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2969",
+              "source_name": "PDZK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        }
+      ]
     },
     {
       "drug_id": "15134",
       "drug_name": "Hydroxyurea",
       "rank": 2,
       "score": 6.143442153930664,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1164",
+              "target_name": "EEF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1164",
+              "source_name": "EEF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1552",
+              "target_name": "MDM2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1552",
+              "source_name": "MDM2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5445",
+              "target_name": "RIF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5445",
+              "source_name": "RIF1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
     },
     {
       "drug_id": "17654",
       "drug_name": "Valrubicin",
       "rank": 3,
       "score": 5.2227630615234375,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "17654",
+              "source_name": "Valrubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17654",
+              "source_name": "Valrubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17654",
+              "source_name": "Valrubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1947",
+              "target_name": "THBS3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1947",
+              "source_name": "THBS3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
     },
     {
       "drug_id": "17584",
       "drug_name": "Adalimumab",
       "rank": 4,
       "score": 5.160539627075195,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "17584",
+              "source_name": "Adalimumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17584",
+              "source_name": "Adalimumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10238",
+              "target_name": "LRRFIP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10238",
+              "source_name": "LRRFIP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17584",
+              "source_name": "Adalimumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2596",
+              "target_name": "POU2F1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2596",
+              "source_name": "POU2F1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
     },
     {
       "drug_id": "15982",
       "drug_name": "Sulfasalazine",
       "rank": 5,
       "score": 5.026086330413818,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15982",
+              "source_name": "Sulfasalazine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "34060",
+              "target_name": "TBXAS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "34060",
+              "source_name": "TBXAS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15982",
+              "source_name": "Sulfasalazine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15982",
+              "source_name": "Sulfasalazine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1706",
+              "target_name": "ACAT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1706",
+              "source_name": "ACAT1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "11461",
+              "target_name": "ACO2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11461",
+              "source_name": "ACO2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
     },
     {
       "drug_id": "15987",
       "drug_name": "Choline magnesium trisalicylate",
       "rank": 6,
       "score": 4.906215667724609,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15987",
+              "source_name": "Choline magnesium trisalicylate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15987",
+              "source_name": "Choline magnesium trisalicylate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4425",
+              "target_name": "PTGS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4425",
+              "source_name": "PTGS2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15987",
+              "source_name": "Choline magnesium trisalicylate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4425",
+              "target_name": "PTGS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4425",
+              "source_name": "PTGS2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3400",
+              "target_name": "BAG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3400",
+              "source_name": "BAG1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
     },
     {
       "drug_id": "18179",
       "drug_name": "Sucralfate",
       "rank": 7,
       "score": 4.883638381958008,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "18179",
+              "source_name": "Sucralfate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1014",
+              "target_name": "EGF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1014",
+              "source_name": "EGF",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "18179",
+              "source_name": "Sucralfate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1014",
+              "target_name": "EGF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1014",
+              "source_name": "EGF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6937",
+              "target_name": "APC2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6937",
+              "source_name": "APC2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "18179",
+              "source_name": "Sucralfate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1874",
+              "target_name": "FGA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1874",
+              "source_name": "FGA",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1101",
+              "target_name": "CDH5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1101",
+              "source_name": "CDH5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
     },
     {
       "drug_id": "14868",
       "drug_name": "Thiotepa",
       "rank": 8,
       "score": 4.838508605957031,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14868",
+              "source_name": "Thiotepa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "341",
+              "target_name": "BCHE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "341",
+              "source_name": "BCHE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14868",
+              "source_name": "Thiotepa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14868",
+              "source_name": "Thiotepa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "341",
+              "target_name": "BCHE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "341",
+              "source_name": "BCHE",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4309",
+              "target_name": "SLAMF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4309",
+              "source_name": "SLAMF1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
     },
     {
       "drug_id": "14612",
       "drug_name": "Trabectedin",
       "rank": 9,
       "score": 4.778593063354492,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9031",
+              "target_name": "PTGS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9031",
+              "source_name": "PTGS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13807",
+              "target_name": "CYP2D6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13807",
+              "source_name": "CYP2D6",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14612",
+              "source_name": "Trabectedin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
     },
     {
       "drug_id": "14875",
       "drug_name": "Tretamine",
       "rank": 10,
       "score": 4.68589973449707,
-      "explanation_paths": []
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14875",
+              "source_name": "Tretamine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "341",
+              "target_name": "BCHE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "341",
+              "source_name": "BCHE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14875",
+              "source_name": "Tretamine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "341",
+              "target_name": "BCHE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "341",
+              "source_name": "BCHE",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4309",
+              "target_name": "SLAMF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4309",
+              "source_name": "SLAMF1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14875",
+              "source_name": "Tretamine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "341",
+              "target_name": "BCHE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "341",
+              "source_name": "BCHE",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7572",
+              "target_name": "MIA2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7572",
+              "source_name": "MIA2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28347",
+              "target_name": "hereditary breast carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
     }
   ]
 }

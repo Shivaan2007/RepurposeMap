@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "disease_id": "28640",
+  "disease_name": "nonpapillary renal cell carcinoma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14186",
+      "drug_name": "Cisplatin",
+      "rank": 1,
+      "score": 5.36552619934082,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "5176",
+              "target_name": "GSTM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5176",
+              "source_name": "GSTM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6627",
+              "target_name": "GSTT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6627",
+              "source_name": "GSTT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4003",
+              "target_name": "TF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4003",
+              "source_name": "TF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5550",
+              "target_name": "GJB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5550",
+              "source_name": "GJB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "20509",
+      "drug_name": "Belotecan",
+      "rank": 2,
+      "score": 4.8996806144714355,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14737",
+      "drug_name": "Carboplatin",
+      "rank": 3,
+      "score": 4.826363563537598,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14737",
+              "source_name": "Carboplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "5176",
+              "target_name": "GSTM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5176",
+              "source_name": "GSTM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14737",
+              "source_name": "Carboplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6627",
+              "target_name": "GSTT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6627",
+              "source_name": "GSTT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14737",
+              "source_name": "Carboplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "1497",
+              "target_name": "GSTP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1497",
+              "source_name": "GSTP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    },
+    {
+      "drug_id": "15597",
+      "drug_name": "Ruxolitinib",
+      "rank": 4,
+      "score": 4.518252372741699,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1410",
+              "target_name": "JAK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1410",
+              "source_name": "JAK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2645",
+              "target_name": "IL4R",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2645",
+              "source_name": "IL4R",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1410",
+              "target_name": "JAK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1410",
+              "source_name": "JAK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9234",
+              "target_name": "IL6R",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9234",
+              "source_name": "IL6R",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1618",
+              "target_name": "JAK2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1618",
+              "source_name": "JAK2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2645",
+              "target_name": "IL4R",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2645",
+              "source_name": "IL4R",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "17524",
+      "drug_name": "Carmustine",
+      "rank": 5,
+      "score": 4.4561004638671875,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16495",
+      "drug_name": "Quizartinib",
+      "rank": 6,
+      "score": 4.229976654052734,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16495",
+              "source_name": "Quizartinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1441",
+              "target_name": "FLT3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1441",
+              "source_name": "FLT3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "822",
+              "target_name": "ERBB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "822",
+              "source_name": "ERBB2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14914",
+      "drug_name": "Procarbazine",
+      "rank": 7,
+      "score": 4.207386016845703,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 8,
+      "score": 4.106076240539551,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1164",
+              "target_name": "EEF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1164",
+              "source_name": "EEF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15413",
+      "drug_name": "Gemcitabine",
+      "rank": 9,
+      "score": 4.043506622314453,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15413",
+              "source_name": "Gemcitabine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1164",
+              "target_name": "EEF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1164",
+              "source_name": "EEF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15413",
+              "source_name": "Gemcitabine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "4101",
+              "target_name": "DCK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4101",
+              "source_name": "DCK",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3666",
+              "target_name": "ATM",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3666",
+              "source_name": "ATM",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14275",
+      "drug_name": "Doxorubicin",
+      "rank": 10,
+      "score": 4.038598537445068,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "977",
+              "target_name": "ELOC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "977",
+              "source_name": "ELOC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7785",
+              "target_name": "NOLC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7785",
+              "source_name": "NOLC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3666",
+              "target_name": "ATM",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3666",
+              "source_name": "ATM",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "35063",
+              "target_name": "NDUFS7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "35063",
+              "source_name": "NDUFS7",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1455",
+              "target_name": "HSPD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1455",
+              "source_name": "HSPD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28640",
+              "target_name": "nonpapillary renal cell carcinoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    }
+  ]
+}

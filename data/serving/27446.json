@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "disease_id": "27446",
+  "disease_name": "tyrosinemia",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14477",
+      "drug_name": "Testosterone enanthate",
+      "rank": 1,
+      "score": 1.8726496696472168,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14477",
+              "source_name": "Testosterone enanthate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14477",
+              "source_name": "Testosterone enanthate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "201",
+              "target_name": "CYP1A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "201",
+              "source_name": "CYP1A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14477",
+              "source_name": "Testosterone enanthate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9563",
+              "target_name": "CYP11A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9563",
+              "source_name": "CYP11A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.08333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14208",
+      "drug_name": "Testosterone",
+      "rank": 2,
+      "score": 1.6094013452529907,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14208",
+              "source_name": "Testosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "12769",
+              "target_name": "CYP1B1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12769",
+              "source_name": "CYP1B1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14208",
+              "source_name": "Testosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14208",
+              "source_name": "Testosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "201",
+              "target_name": "CYP1A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "201",
+              "source_name": "CYP1A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 3,
+      "score": 1.5882177352905273,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14342",
+      "drug_name": "Testosterone propionate",
+      "rank": 4,
+      "score": 1.5628986358642578,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14342",
+              "source_name": "Testosterone propionate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14052",
+      "drug_name": "Vitamin A",
+      "rank": 5,
+      "score": 1.3644906282424927,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14052",
+              "source_name": "Vitamin A",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 6,
+      "score": 1.3130316734313965,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14678",
+      "drug_name": "Folic acid",
+      "rank": 7,
+      "score": 1.085357427597046,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "13259",
+              "target_name": "ABCC3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13259",
+              "source_name": "ABCC3",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6175",
+              "target_name": "MTHFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6175",
+              "source_name": "MTHFR",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24475",
+              "target_name": "Elevated hepatic transaminase",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24475",
+              "source_name": "Elevated hepatic transaminase",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10129",
+              "target_name": "FOLR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10129",
+              "source_name": "FOLR1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        }
+      ]
+    },
+    {
+      "drug_id": "14302",
+      "drug_name": "Amiodarone",
+      "rank": 8,
+      "score": 1.0306899547576904,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1122",
+              "target_name": "PPARA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1122",
+              "source_name": "PPARA",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23101",
+              "target_name": "Tremor",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23101",
+              "source_name": "Tremor",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14050",
+      "drug_name": "Prednisolone acetate",
+      "rank": 9,
+      "score": 0.9650806188583374,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14050",
+              "source_name": "Prednisolone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14387",
+      "drug_name": "Methyltestosterone",
+      "rank": 10,
+      "score": 0.9533953666687012,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14387",
+              "source_name": "Methyltestosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "27446",
+              "target_name": "tyrosinemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    }
+  ]
+}

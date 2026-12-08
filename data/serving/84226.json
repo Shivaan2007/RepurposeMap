@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "disease_id": "84226",
+  "disease_name": "postpartum depression",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 1,
+      "score": 6.56757116317749,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14161",
+      "drug_name": "Olanzapine",
+      "rank": 2,
+      "score": 5.336239814758301,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14161",
+              "source_name": "Olanzapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14161",
+              "source_name": "Olanzapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "33913",
+              "target_name": "HTR1D",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "33913",
+              "source_name": "HTR1D",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14161",
+              "source_name": "Olanzapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14540",
+      "drug_name": "Amoxapine",
+      "rank": 3,
+      "score": 5.201536178588867,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2591",
+              "target_name": "SLC6A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2591",
+              "source_name": "SLC6A4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14234",
+      "drug_name": "Oxcarbazepine",
+      "rank": 4,
+      "score": 5.0774078369140625,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15119",
+      "drug_name": "Tranylcypromine",
+      "rank": 5,
+      "score": 5.027815818786621,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15291",
+      "drug_name": "Ropinirole",
+      "rank": 6,
+      "score": 4.941147804260254,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14952",
+      "drug_name": "Haloperidol",
+      "rank": 7,
+      "score": 4.900995254516602,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14988",
+      "drug_name": "Pimozide",
+      "rank": 8,
+      "score": 4.8784074783325195,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14962",
+      "drug_name": "Trazodone",
+      "rank": 9,
+      "score": 4.856956481933594,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14962",
+              "source_name": "Trazodone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2591",
+              "target_name": "SLC6A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2591",
+              "source_name": "SLC6A4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14962",
+              "source_name": "Trazodone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14962",
+              "source_name": "Trazodone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84226",
+              "target_name": "postpartum depression",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15834",
+      "drug_name": "Thiopental",
+      "rank": 10,
+      "score": 4.829501152038574,
+      "explanation_paths": []
+    }
+  ]
+}

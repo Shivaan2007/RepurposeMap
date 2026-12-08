@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "disease_id": "35849",
+  "disease_name": "disseminated intravascular coagulation",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "16667",
+      "drug_name": "Edoxaban",
+      "rank": 1,
+      "score": 2.2974586486816406,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16667",
+              "source_name": "Edoxaban",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2158",
+              "target_name": "F10",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2158",
+              "source_name": "F10",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1897",
+              "target_name": "SERPINC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1897",
+              "source_name": "SERPINC1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16667",
+              "source_name": "Edoxaban",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2158",
+              "target_name": "F10",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2158",
+              "source_name": "F10",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4640",
+              "target_name": "F7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4640",
+              "source_name": "F7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14900",
+      "drug_name": "Almotriptan",
+      "rank": 2,
+      "score": 1.7207170724868774,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16589",
+      "drug_name": "Alteplase",
+      "rank": 3,
+      "score": 1.6374905109405518,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16589",
+              "source_name": "Alteplase",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1722",
+              "target_name": "PLG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1722",
+              "source_name": "PLG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7558",
+              "target_name": "F3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7558",
+              "source_name": "F3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16589",
+              "source_name": "Alteplase",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1874",
+              "target_name": "FGA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1874",
+              "source_name": "FGA",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "29",
+              "target_name": "F2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "29",
+              "source_name": "F2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16589",
+              "source_name": "Alteplase",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8441",
+              "target_name": "SERPINE1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8441",
+              "source_name": "SERPINE1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "29",
+              "target_name": "F2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "29",
+              "source_name": "F2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "17215",
+      "drug_name": "Salmon calcitonin",
+      "rank": 4,
+      "score": 1.5906423330307007,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16825",
+      "drug_name": "Ardeparin",
+      "rank": 5,
+      "score": 1.4364285469055176,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16825",
+              "source_name": "Ardeparin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1897",
+              "target_name": "SERPINC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1897",
+              "source_name": "SERPINC1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16825",
+              "source_name": "Ardeparin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1897",
+              "target_name": "SERPINC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1897",
+              "source_name": "SERPINC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "29",
+              "target_name": "F2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "29",
+              "source_name": "F2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16825",
+              "source_name": "Ardeparin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5905",
+              "target_name": "SERPIND1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5905",
+              "source_name": "SERPIND1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "29",
+              "target_name": "F2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "29",
+              "source_name": "F2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14774",
+      "drug_name": "Enoxaparin",
+      "rank": 6,
+      "score": 1.4236160516738892,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14774",
+              "source_name": "Enoxaparin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1897",
+              "target_name": "SERPINC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1897",
+              "source_name": "SERPINC1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14774",
+              "source_name": "Enoxaparin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1897",
+              "target_name": "SERPINC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1897",
+              "source_name": "SERPINC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "29",
+              "target_name": "F2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "29",
+              "source_name": "F2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14774",
+              "source_name": "Enoxaparin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2158",
+              "target_name": "F10",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2158",
+              "source_name": "F10",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1897",
+              "target_name": "SERPINC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1897",
+              "source_name": "SERPINC1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "16147",
+      "drug_name": "1-ETHOXYCARBONYL-D-PHE-PRO-2(4-AMINOBUTYL)HYDRAZINE",
+      "rank": 7,
+      "score": 1.3100420236587524,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16147",
+              "source_name": "1-ETHOXYCARBONYL-D-PHE-PRO-2(4-AMINOBUTYL)HYDRAZINE",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "29",
+              "target_name": "F2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "29",
+              "source_name": "F2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16147",
+              "source_name": "1-ETHOXYCARBONYL-D-PHE-PRO-2(4-AMINOBUTYL)HYDRAZINE",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "29",
+              "target_name": "F2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "29",
+              "source_name": "F2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1897",
+              "target_name": "SERPINC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1897",
+              "source_name": "SERPINC1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16147",
+              "source_name": "1-ETHOXYCARBONYL-D-PHE-PRO-2(4-AMINOBUTYL)HYDRAZINE",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "29",
+              "target_name": "F2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "29",
+              "source_name": "F2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3057",
+              "target_name": "PROC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3057",
+              "source_name": "PROC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "35849",
+              "target_name": "disseminated intravascular coagulation",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15295",
+      "drug_name": "Triamterene",
+      "rank": 8,
+      "score": 1.306408166885376,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14294",
+      "drug_name": "Clonazepam",
+      "rank": 9,
+      "score": 1.2955784797668457,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16219",
+      "drug_name": "Alprostadil",
+      "rank": 10,
+      "score": 1.2733867168426514,
+      "explanation_paths": []
+    }
+  ]
+}

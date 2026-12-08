@@ -1,0 +1,1093 @@
+{
+  "schema_version": 1,
+  "disease_id": "28059",
+  "disease_name": "glioma susceptibility",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "18160",
+      "drug_name": "Emapalumab",
+      "rank": 1,
+      "score": 2.358400821685791,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "18160",
+              "source_name": "Emapalumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3495",
+              "target_name": "IFNG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3495",
+              "source_name": "IFNG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3330",
+              "target_name": "CTNND2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3330",
+              "source_name": "CTNND2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "18160",
+              "source_name": "Emapalumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3495",
+              "target_name": "IFNG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3495",
+              "source_name": "IFNG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3438",
+              "target_name": "RUNX1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3438",
+              "source_name": "RUNX1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "18160",
+              "source_name": "Emapalumab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3495",
+              "target_name": "IFNG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3495",
+              "source_name": "IFNG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "772",
+              "target_name": "RELA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "772",
+              "source_name": "RELA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15887",
+      "drug_name": "Certolizumab pegol",
+      "rank": 2,
+      "score": 2.116182565689087,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15887",
+              "source_name": "Certolizumab pegol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9008",
+              "target_name": "BRD4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9008",
+              "source_name": "BRD4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15887",
+              "source_name": "Certolizumab pegol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "11808",
+              "target_name": "AKR1A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11808",
+              "source_name": "AKR1A1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15887",
+              "source_name": "Certolizumab pegol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1757",
+              "target_name": "SUZ12",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1757",
+              "source_name": "SUZ12",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14142",
+      "drug_name": "Metoprolol",
+      "rank": 3,
+      "score": 1.9926197528839111,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2077",
+              "target_name": "RAB3A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2077",
+              "source_name": "RAB3A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5015",
+              "target_name": "CD9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5015",
+              "source_name": "CD9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9965",
+              "target_name": "IDH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9965",
+              "source_name": "IDH2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 4,
+      "score": 1.98915696144104,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10949",
+              "target_name": "TRIM33",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10949",
+              "source_name": "TRIM33",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "579",
+              "target_name": "BMI1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "579",
+              "source_name": "BMI1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15126",
+      "drug_name": "Donepezil",
+      "rank": 5,
+      "score": 1.765348196029663,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15126",
+              "source_name": "Donepezil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2452",
+              "target_name": "GRIN2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2452",
+              "source_name": "GRIN2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2297",
+              "target_name": "EPHB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2297",
+              "source_name": "EPHB2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15126",
+              "source_name": "Donepezil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7172",
+              "target_name": "RPS6KA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7172",
+              "source_name": "RPS6KA3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15126",
+              "source_name": "Donepezil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1004",
+              "target_name": "IL1B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1004",
+              "source_name": "IL1B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        }
+      ]
+    },
+    {
+      "drug_id": "15597",
+      "drug_name": "Ruxolitinib",
+      "rank": 6,
+      "score": 1.7216017246246338,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1410",
+              "target_name": "JAK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1410",
+              "source_name": "JAK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1410",
+              "target_name": "JAK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1410",
+              "source_name": "JAK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2584",
+              "target_name": "PML",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2584",
+              "source_name": "PML",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15597",
+              "source_name": "Ruxolitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1410",
+              "target_name": "JAK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1410",
+              "source_name": "JAK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "291",
+              "target_name": "PTPN11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "291",
+              "source_name": "PTPN11",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14807",
+      "drug_name": "Epinephrine",
+      "rank": 7,
+      "score": 1.6529438495635986,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14807",
+              "source_name": "Epinephrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2077",
+              "target_name": "RAB3A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2077",
+              "source_name": "RAB3A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14807",
+              "source_name": "Epinephrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5015",
+              "target_name": "CD9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5015",
+              "source_name": "CD9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14807",
+              "source_name": "Epinephrine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9965",
+              "target_name": "IDH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9965",
+              "source_name": "IDH2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15079",
+      "drug_name": "Betaxolol",
+      "rank": 8,
+      "score": 1.6526284217834473,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15079",
+              "source_name": "Betaxolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2077",
+              "target_name": "RAB3A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2077",
+              "source_name": "RAB3A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15079",
+              "source_name": "Betaxolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5015",
+              "target_name": "CD9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5015",
+              "source_name": "CD9",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15079",
+              "source_name": "Betaxolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9965",
+              "target_name": "IDH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9965",
+              "source_name": "IDH2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15507",
+      "drug_name": "Mestranol",
+      "rank": 9,
+      "score": 1.5696184635162354,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15507",
+              "source_name": "Mestranol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15507",
+              "source_name": "Mestranol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4001",
+              "target_name": "CDK3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4001",
+              "source_name": "CDK3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15507",
+              "source_name": "Mestranol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4230",
+              "target_name": "H3-3A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4230",
+              "source_name": "H3-3A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15612",
+      "drug_name": "Siltuximab",
+      "rank": 10,
+      "score": 1.5472164154052734,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15612",
+              "source_name": "Siltuximab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1567",
+              "target_name": "IL6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1567",
+              "source_name": "IL6",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9008",
+              "target_name": "BRD4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9008",
+              "source_name": "BRD4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15612",
+              "source_name": "Siltuximab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1567",
+              "target_name": "IL6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1567",
+              "source_name": "IL6",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15612",
+              "source_name": "Siltuximab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1567",
+              "target_name": "IL6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1567",
+              "source_name": "IL6",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "772",
+              "target_name": "RELA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "772",
+              "source_name": "RELA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28059",
+              "target_name": "glioma susceptibility",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    }
+  ]
+}

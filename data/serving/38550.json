@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "disease_id": "38550",
+  "disease_name": "congenital combined immunodeficiency",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14294",
+      "drug_name": "Clonazepam",
+      "rank": 1,
+      "score": 2.6169934272766113,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "928",
+              "target_name": "GABRA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "928",
+              "source_name": "GABRA3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "43",
+              "target_name": "PIK3R1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "43",
+              "source_name": "PIK3R1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "16359",
+      "drug_name": "Serotonin",
+      "rank": 2,
+      "score": 2.299823522567749,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16359",
+              "source_name": "Serotonin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2591",
+              "target_name": "SLC6A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2591",
+              "source_name": "SLC6A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3103",
+              "target_name": "MSN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3103",
+              "source_name": "MSN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 3,
+      "score": 1.8880232572555542,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14709",
+              "source_name": "Gabapentin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11143",
+              "target_name": "ADORA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11143",
+              "source_name": "ADORA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2290",
+              "target_name": "ADA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2290",
+              "source_name": "ADA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14678",
+      "drug_name": "Folic acid",
+      "rank": 4,
+      "score": 1.868187427520752,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6175",
+              "target_name": "MTHFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6175",
+              "source_name": "MTHFR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12980",
+              "target_name": "DCLRE1C",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12980",
+              "source_name": "DCLRE1C",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "974",
+              "target_name": "GGH",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "974",
+              "source_name": "GGH",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2361",
+              "target_name": "LIG4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2361",
+              "source_name": "LIG4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "57878",
+              "target_name": "ABCC11",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "57878",
+              "source_name": "ABCC11",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "795",
+              "target_name": "STAT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "795",
+              "source_name": "STAT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14952",
+      "drug_name": "Haloperidol",
+      "rank": 5,
+      "score": 1.7996864318847656,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2472",
+              "target_name": "ADRA2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2472",
+              "source_name": "ADRA2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3512",
+              "target_name": "STAT5A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3512",
+              "source_name": "STAT5A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "7880",
+              "target_name": "CYP2C9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7880",
+              "source_name": "CYP2C9",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3512",
+              "target_name": "STAT5A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3512",
+              "source_name": "STAT5A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2472",
+              "target_name": "ADRA2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2472",
+              "source_name": "ADRA2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "123",
+              "target_name": "STK4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "123",
+              "source_name": "STK4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14321",
+      "drug_name": "Levodopa",
+      "rank": 6,
+      "score": 1.7859923839569092,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15543",
+      "drug_name": "Flibanserin",
+      "rank": 7,
+      "score": 1.681103229522705,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15519",
+      "drug_name": "Nitrazepam",
+      "rank": 8,
+      "score": 1.6490577459335327,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15519",
+              "source_name": "Nitrazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "928",
+              "target_name": "GABRA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "928",
+              "source_name": "GABRA3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "43",
+              "target_name": "PIK3R1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "43",
+              "source_name": "PIK3R1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15189",
+      "drug_name": "Dapoxetine",
+      "rank": 9,
+      "score": 1.5898714065551758,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14139",
+      "drug_name": "Benzatropine",
+      "rank": 10,
+      "score": 1.4853037595748901,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14139",
+              "source_name": "Benzatropine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2591",
+              "target_name": "SLC6A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2591",
+              "source_name": "SLC6A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3103",
+              "target_name": "MSN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3103",
+              "source_name": "MSN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14139",
+              "source_name": "Benzatropine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "709",
+              "target_name": "TFRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "709",
+              "source_name": "TFRC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38550",
+              "target_name": "congenital combined immunodeficiency",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    }
+  ]
+}

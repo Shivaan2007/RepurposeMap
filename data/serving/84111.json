@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "disease_id": "84111",
+  "disease_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15887",
+      "drug_name": "Certolizumab pegol",
+      "rank": 1,
+      "score": 3.3425722122192383,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15887",
+              "source_name": "Certolizumab pegol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2329",
+              "target_name": "TNF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2329",
+              "source_name": "TNF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "610",
+              "target_name": "FYN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "610",
+              "source_name": "FYN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84111",
+              "target_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "19177",
+      "drug_name": "Benralizumab",
+      "rank": 2,
+      "score": 3.1490087509155273,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14662",
+      "drug_name": "Ribavirin",
+      "rank": 3,
+      "score": 2.591722011566162,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17893",
+      "drug_name": "Olaratumab",
+      "rank": 4,
+      "score": 2.562236785888672,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20404",
+      "drug_name": "Sulbactam",
+      "rank": 5,
+      "score": 2.4422242641448975,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "18195",
+      "drug_name": "Gimeracil",
+      "rank": 6,
+      "score": 2.3457841873168945,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20421",
+      "drug_name": "Fosfomycin",
+      "rank": 7,
+      "score": 2.2188825607299805,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14310",
+      "drug_name": "Doxepin",
+      "rank": 8,
+      "score": 2.101043224334717,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14310",
+              "source_name": "Doxepin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1922",
+              "target_name": "CHRM4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1922",
+              "source_name": "CHRM4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2347",
+              "target_name": "B2M",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2347",
+              "source_name": "B2M",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84111",
+              "target_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14310",
+              "source_name": "Doxepin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5909",
+              "target_name": "HTR6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5909",
+              "source_name": "HTR6",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "610",
+              "target_name": "FYN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "610",
+              "source_name": "FYN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84111",
+              "target_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14310",
+              "source_name": "Doxepin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2002",
+              "target_name": "RHOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2002",
+              "source_name": "RHOA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84111",
+              "target_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "17605",
+      "drug_name": "Cetuximab",
+      "rank": 9,
+      "score": 2.0561513900756836,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "17605",
+              "source_name": "Cetuximab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1990",
+              "target_name": "FCGR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1990",
+              "source_name": "FCGR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "610",
+              "target_name": "FYN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "610",
+              "source_name": "FYN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84111",
+              "target_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17605",
+              "source_name": "Cetuximab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "125",
+              "target_name": "EGFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "125",
+              "source_name": "EGFR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3666",
+              "target_name": "ATM",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3666",
+              "source_name": "ATM",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84111",
+              "target_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14952",
+      "drug_name": "Haloperidol",
+      "rank": 10,
+      "score": 1.9971222877502441,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2452",
+              "target_name": "GRIN2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2452",
+              "source_name": "GRIN2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "610",
+              "target_name": "FYN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "610",
+              "source_name": "FYN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84111",
+              "target_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5909",
+              "target_name": "HTR6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5909",
+              "source_name": "HTR6",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "610",
+              "target_name": "FYN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "610",
+              "source_name": "FYN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84111",
+              "target_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14952",
+              "source_name": "Haloperidol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9679",
+              "target_name": "HTR1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9679",
+              "source_name": "HTR1A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2002",
+              "target_name": "RHOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2002",
+              "source_name": "RHOA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84111",
+              "target_name": "primary cutaneous gamma/delta-positive T-cell lymphoma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    }
+  ]
+}

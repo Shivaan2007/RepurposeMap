@@ -1,0 +1,718 @@
+{
+  "schema_version": 1,
+  "disease_id": "30715",
+  "disease_name": "Wernicke-Korsakoff syndrome",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 1,
+      "score": 5.912057876586914,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14033",
+              "source_name": "Fluocinonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14017",
+      "drug_name": "Fluorometholone",
+      "rank": 2,
+      "score": 5.463830947875977,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14017",
+              "source_name": "Fluorometholone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 3,
+      "score": 4.980123996734619,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14030",
+      "drug_name": "Prednisolone",
+      "rank": 4,
+      "score": 4.897622108459473,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14030",
+              "source_name": "Prednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 5,
+      "score": 4.677853584289551,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14019",
+      "drug_name": "Betamethasone",
+      "rank": 6,
+      "score": 4.452968597412109,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14019",
+              "source_name": "Betamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "2756",
+              "target_name": "CYP19A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2756",
+              "source_name": "CYP19A1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14019",
+              "source_name": "Betamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14021",
+      "drug_name": "Fluocinolone acetonide",
+      "rank": 7,
+      "score": 4.299134254455566,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14021",
+              "source_name": "Fluocinolone acetonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5004",
+              "target_name": "ANXA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5004",
+              "source_name": "ANXA5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14021",
+              "source_name": "Fluocinolone acetonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14021",
+              "source_name": "Fluocinolone acetonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14023",
+      "drug_name": "Triamcinolone",
+      "rank": 8,
+      "score": 4.118385314941406,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14023",
+              "source_name": "Triamcinolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14032",
+      "drug_name": "Clobetasol propionate",
+      "rank": 9,
+      "score": 4.098343849182129,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14032",
+              "source_name": "Clobetasol propionate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5248",
+              "target_name": "NR3C2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5248",
+              "source_name": "NR3C2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14032",
+              "source_name": "Clobetasol propionate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14032",
+              "source_name": "Clobetasol propionate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14294",
+      "drug_name": "Clonazepam",
+      "rank": 10,
+      "score": 3.895207405090332,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3209",
+              "target_name": "NR1I2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3209",
+              "source_name": "NR1I2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7615",
+              "target_name": "GABRA5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7615",
+              "source_name": "GABRA5",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24284",
+              "target_name": "Memory impairment",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24284",
+              "source_name": "Memory impairment",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "30715",
+              "target_name": "Wernicke-Korsakoff syndrome",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    }
+  ]
+}

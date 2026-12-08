@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "disease_id": "36751",
+  "disease_name": "myositis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 1,
+      "score": 3.6640121936798096,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4548",
+              "target_name": "IGHG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4548",
+              "source_name": "IGHG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7342",
+              "target_name": "IGHG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7342",
+              "source_name": "IGHG1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14286",
+      "drug_name": "Rifampicin",
+      "rank": 2,
+      "score": 3.573655605316162,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4548",
+              "target_name": "IGHG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4548",
+              "source_name": "IGHG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7342",
+              "target_name": "IGHG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7342",
+              "source_name": "IGHG1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 3,
+      "score": 3.2694146633148193,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4548",
+              "target_name": "IGHG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4548",
+              "source_name": "IGHG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7342",
+              "target_name": "IGHG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7342",
+              "source_name": "IGHG1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 4,
+      "score": 3.1686599254608154,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4548",
+              "target_name": "IGHG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4548",
+              "source_name": "IGHG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7342",
+              "target_name": "IGHG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7342",
+              "source_name": "IGHG1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 5,
+      "score": 3.0837650299072266,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14016",
+      "drug_name": "Medrysone",
+      "rank": 6,
+      "score": 2.980666160583496,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14016",
+              "source_name": "Medrysone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4548",
+              "target_name": "IGHG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4548",
+              "source_name": "IGHG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14016",
+              "source_name": "Medrysone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7342",
+              "target_name": "IGHG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7342",
+              "source_name": "IGHG1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 7,
+      "score": 2.9213099479675293,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14033",
+              "source_name": "Fluocinonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4548",
+              "target_name": "IGHG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4548",
+              "source_name": "IGHG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14033",
+              "source_name": "Fluocinonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7342",
+              "target_name": "IGHG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7342",
+              "source_name": "IGHG1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14231",
+      "drug_name": "Irinotecan",
+      "rank": 8,
+      "score": 2.9048633575439453,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4548",
+              "target_name": "IGHG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4548",
+              "source_name": "IGHG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7342",
+              "target_name": "IGHG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7342",
+              "source_name": "IGHG1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15892",
+      "drug_name": "Ferric maltol",
+      "rank": 9,
+      "score": 2.8295345306396484,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 10,
+      "score": 2.7734618186950684,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4548",
+              "target_name": "IGHG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4548",
+              "source_name": "IGHG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "10901",
+              "target_name": "CYP3A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10901",
+              "source_name": "CYP3A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7342",
+              "target_name": "IGHG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7342",
+              "source_name": "IGHG1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36751",
+              "target_name": "myositis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    }
+  ]
+}

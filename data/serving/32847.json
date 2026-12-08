@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "disease_id": "32847",
+  "disease_name": "acromegaly",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14561",
+      "drug_name": "Cholecalciferol",
+      "rank": 1,
+      "score": 1.7700717449188232,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 2,
+      "score": 1.6735785007476807,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14142",
+      "drug_name": "Metoprolol",
+      "rank": 3,
+      "score": 1.6279370784759521,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3176",
+              "target_name": "GNAS",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3176",
+              "source_name": "GNAS",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32847",
+              "target_name": "acromegaly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "17739",
+      "drug_name": "Dihydrotachysterol",
+      "rank": 4,
+      "score": 1.371425986289978,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 5,
+      "score": 1.1446664333343506,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14162",
+      "drug_name": "Atenolol",
+      "rank": 6,
+      "score": 1.0615596771240234,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14162",
+              "source_name": "Atenolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3176",
+              "target_name": "GNAS",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3176",
+              "source_name": "GNAS",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32847",
+              "target_name": "acromegaly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 7,
+      "score": 1.0034962892532349,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14186",
+      "drug_name": "Cisplatin",
+      "rank": 8,
+      "score": 0.9523638486862183,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4003",
+              "target_name": "TF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4003",
+              "source_name": "TF",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5720",
+              "target_name": "IGF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5720",
+              "source_name": "IGF1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32847",
+              "target_name": "acromegaly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14704",
+      "drug_name": "Calcifediol",
+      "rank": 9,
+      "score": 0.8814880847930908,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17174",
+      "drug_name": "Rivastigmine",
+      "rank": 10,
+      "score": 0.8165822625160217,
+      "explanation_paths": []
+    }
+  ]
+}

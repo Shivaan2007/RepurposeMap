@@ -1,0 +1,1113 @@
+{
+  "schema_version": 1,
+  "disease_id": "33534",
+  "disease_name": "pediatric systemic lupus erythematosus",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14190",
+      "drug_name": "Fluorouracil",
+      "rank": 1,
+      "score": 6.973656177520752,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14190",
+              "source_name": "Fluorouracil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14190",
+              "source_name": "Fluorouracil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23368",
+              "target_name": "Proteinuria",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23368",
+              "source_name": "Proteinuria",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14190",
+              "source_name": "Fluorouracil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6175",
+              "target_name": "MTHFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6175",
+              "source_name": "MTHFR",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14483",
+      "drug_name": "Estradiol valerate",
+      "rank": 2,
+      "score": 6.59963846206665,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14483",
+              "source_name": "Estradiol valerate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1373",
+              "target_name": "ESR2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1373",
+              "source_name": "ESR2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3932",
+              "target_name": "PRL",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3932",
+              "source_name": "PRL",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14483",
+              "source_name": "Estradiol valerate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3932",
+              "target_name": "PRL",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3932",
+              "source_name": "PRL",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14483",
+              "source_name": "Estradiol valerate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4205",
+              "target_name": "C4B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4205",
+              "source_name": "C4B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 3,
+      "score": 6.50900411605835,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2874",
+              "target_name": "PRDM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2874",
+              "source_name": "PRDM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2983",
+              "target_name": "IL10",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2983",
+              "source_name": "IL10",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "567",
+              "target_name": "UBE2L3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "567",
+              "source_name": "UBE2L3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14286",
+      "drug_name": "Rifampicin",
+      "rank": 4,
+      "score": 6.344514846801758,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8212",
+              "target_name": "CYP2E1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8212",
+              "source_name": "CYP2E1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5604",
+              "target_name": "IL4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5604",
+              "source_name": "IL4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8212",
+              "target_name": "CYP2E1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8212",
+              "source_name": "CYP2E1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1127",
+              "target_name": "CLU",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1127",
+              "source_name": "CLU",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14678",
+      "drug_name": "Folic acid",
+      "rank": 5,
+      "score": 6.32306432723999,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6175",
+              "target_name": "MTHFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6175",
+              "source_name": "MTHFR",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10129",
+              "target_name": "FOLR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10129",
+              "source_name": "FOLR1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6175",
+              "target_name": "MTHFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6175",
+              "source_name": "MTHFR",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23000",
+              "target_name": "Seizure",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23000",
+              "source_name": "Seizure",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": -0.16666666666666674
+        }
+      ]
+    },
+    {
+      "drug_id": "14281",
+      "drug_name": "Ketoconazole",
+      "rank": 6,
+      "score": 6.137729644775391,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14281",
+              "source_name": "Ketoconazole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12881",
+              "target_name": "PTPN22",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12881",
+              "source_name": "PTPN22",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14281",
+              "source_name": "Ketoconazole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "388",
+              "target_name": "BLK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "388",
+              "source_name": "BLK",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14281",
+              "source_name": "Ketoconazole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4866",
+              "target_name": "IL21R",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4866",
+              "source_name": "IL21R",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14230",
+      "drug_name": "Tetracycline",
+      "rank": 7,
+      "score": 6.036629676818848,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14230",
+              "source_name": "Tetracycline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14230",
+              "source_name": "Tetracycline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "23368",
+              "target_name": "Proteinuria",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "23368",
+              "source_name": "Proteinuria",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14270",
+      "drug_name": "Ethinylestradiol",
+      "rank": 8,
+      "score": 5.890815734863281,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14270",
+              "source_name": "Ethinylestradiol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "1432",
+              "target_name": "SLC10A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1432",
+              "source_name": "SLC10A1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5136",
+              "target_name": "C2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5136",
+              "source_name": "C2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14270",
+              "source_name": "Ethinylestradiol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3932",
+              "target_name": "PRL",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3932",
+              "source_name": "PRL",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14270",
+              "source_name": "Ethinylestradiol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4205",
+              "target_name": "C4B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4205",
+              "source_name": "C4B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14387",
+      "drug_name": "Methyltestosterone",
+      "rank": 9,
+      "score": 5.80133056640625,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14387",
+              "source_name": "Methyltestosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12881",
+              "target_name": "PTPN22",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12881",
+              "source_name": "PTPN22",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14387",
+              "source_name": "Methyltestosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "388",
+              "target_name": "BLK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "388",
+              "source_name": "BLK",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14387",
+              "source_name": "Methyltestosterone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "363",
+              "target_name": "AR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "363",
+              "source_name": "AR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4866",
+              "target_name": "IL21R",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4866",
+              "source_name": "IL21R",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14402",
+      "drug_name": "Pitavastatin",
+      "rank": 10,
+      "score": 5.716678619384766,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14402",
+              "source_name": "Pitavastatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "1432",
+              "target_name": "SLC10A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1432",
+              "source_name": "SLC10A1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5136",
+              "target_name": "C2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5136",
+              "source_name": "C2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14402",
+              "source_name": "Pitavastatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7319",
+              "target_name": "ITGAL",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7319",
+              "source_name": "ITGAL",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "119",
+              "target_name": "ETS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "119",
+              "source_name": "ETS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14402",
+              "source_name": "Pitavastatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22934",
+              "target_name": "Thrombocytopenia",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22934",
+              "source_name": "Thrombocytopenia",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "33534",
+              "target_name": "pediatric systemic lupus erythematosus",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    }
+  ]
+}

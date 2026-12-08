@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "disease_id": "32635",
+  "disease_name": "monosomy X",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14561",
+      "drug_name": "Cholecalciferol",
+      "rank": 1,
+      "score": 4.136397361755371,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14918",
+      "drug_name": "Adenosine",
+      "rank": 2,
+      "score": 3.561964273452759,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14302",
+      "drug_name": "Amiodarone",
+      "rank": 3,
+      "score": 3.4371118545532227,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "989",
+              "target_name": "PPARG",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "989",
+              "source_name": "PPARG",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "373",
+              "target_name": "NOS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "373",
+              "source_name": "NOS2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10429",
+              "target_name": "CACNA1D",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10429",
+              "source_name": "CACNA1D",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22304",
+              "target_name": "Hearing impairment",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22304",
+              "source_name": "Hearing impairment",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.75
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14302",
+              "source_name": "Amiodarone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 4,
+      "score": 3.349924087524414,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14167",
+              "source_name": "Ampicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "19605",
+      "drug_name": "Cemiplimab",
+      "rank": 5,
+      "score": 3.3456664085388184,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16593",
+      "drug_name": "Tranexamic acid",
+      "rank": 6,
+      "score": 2.9271340370178223,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14237",
+      "drug_name": "Acyclovir",
+      "rank": 7,
+      "score": 2.9248390197753906,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14237",
+              "source_name": "Acyclovir",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "1646",
+              "target_name": "NME1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1646",
+              "source_name": "NME1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14237",
+              "source_name": "Acyclovir",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "4227",
+              "target_name": "CKB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4227",
+              "source_name": "CKB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14237",
+              "source_name": "Acyclovir",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "5281",
+              "target_name": "PGK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5281",
+              "source_name": "PGK1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "15126",
+      "drug_name": "Donepezil",
+      "rank": 8,
+      "score": 2.8917183876037598,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15126",
+              "source_name": "Donepezil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1151",
+              "target_name": "NFKB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1151",
+              "source_name": "NFKB1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24475",
+              "target_name": "Elevated hepatic transaminase",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24475",
+              "source_name": "Elevated hepatic transaminase",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5
+        }
+      ]
+    },
+    {
+      "drug_id": "15612",
+      "drug_name": "Siltuximab",
+      "rank": 9,
+      "score": 2.866086483001709,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14192",
+      "drug_name": "Lamotrigine",
+      "rank": 10,
+      "score": 2.8194961547851562,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14192",
+              "source_name": "Lamotrigine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "7134",
+              "target_name": "DHFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7134",
+              "source_name": "DHFR",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "84358",
+              "target_name": "Female infertility",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "84358",
+              "source_name": "Female infertility",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14192",
+              "source_name": "Lamotrigine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "32635",
+              "target_name": "monosomy X",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    }
+  ]
+}

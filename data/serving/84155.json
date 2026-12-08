@@ -1,0 +1,886 @@
+{
+  "schema_version": 1,
+  "disease_id": "84155",
+  "disease_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15481",
+      "drug_name": "Topotecan",
+      "rank": 1,
+      "score": 6.514385223388672,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "236",
+              "target_name": "CDKN2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "236",
+              "source_name": "CDKN2A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15481",
+              "source_name": "Topotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "40",
+              "target_name": "CDK2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "40",
+              "source_name": "CDK2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "17524",
+      "drug_name": "Carmustine",
+      "rank": 2,
+      "score": 6.063985347747803,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14737",
+      "drug_name": "Carboplatin",
+      "rank": 3,
+      "score": 5.760209083557129,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14737",
+              "source_name": "Carboplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3183",
+              "target_name": "ABCG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3183",
+              "source_name": "ABCG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14737",
+              "source_name": "Carboplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10006",
+              "target_name": "PRDX4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10006",
+              "source_name": "PRDX4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14737",
+              "source_name": "Carboplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3181",
+              "target_name": "ABCC2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3181",
+              "source_name": "ABCC2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "178",
+              "target_name": "EP300",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "178",
+              "source_name": "EP300",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14275",
+      "drug_name": "Doxorubicin",
+      "rank": 4,
+      "score": 5.753867149353027,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7785",
+              "target_name": "NOLC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7785",
+              "source_name": "NOLC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7785",
+              "target_name": "NOLC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7785",
+              "source_name": "NOLC1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "530",
+              "target_name": "CDK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "530",
+              "source_name": "CDK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14275",
+              "source_name": "Doxorubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3183",
+              "target_name": "ABCG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3183",
+              "source_name": "ABCG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    },
+    {
+      "drug_id": "14764",
+      "drug_name": "Mercaptopurine",
+      "rank": 5,
+      "score": 5.542078971862793,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14764",
+              "source_name": "Mercaptopurine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1725",
+              "target_name": "IMPDH1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1725",
+              "source_name": "IMPDH1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "86",
+              "target_name": "SKP2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "86",
+              "source_name": "SKP2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14764",
+              "source_name": "Mercaptopurine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "222",
+              "target_name": "IMPDH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "222",
+              "source_name": "IMPDH2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "40",
+              "target_name": "CDK2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "40",
+              "source_name": "CDK2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14764",
+              "source_name": "Mercaptopurine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "222",
+              "target_name": "IMPDH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "222",
+              "source_name": "IMPDH2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "86",
+              "target_name": "SKP2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "86",
+              "source_name": "SKP2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14194",
+      "drug_name": "Methotrexate",
+      "rank": 6,
+      "score": 5.529552459716797,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14194",
+              "source_name": "Methotrexate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1691",
+              "target_name": "ATIC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1691",
+              "source_name": "ATIC",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "390",
+              "target_name": "ALK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "390",
+              "source_name": "ALK",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14194",
+              "source_name": "Methotrexate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "1691",
+              "target_name": "ATIC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1691",
+              "source_name": "ATIC",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "390",
+              "target_name": "ALK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "390",
+              "source_name": "ALK",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14194",
+              "source_name": "Methotrexate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1691",
+              "target_name": "ATIC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1691",
+              "source_name": "ATIC",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14604",
+      "drug_name": "Etoposide",
+      "rank": 7,
+      "score": 5.402786731719971,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2921",
+              "target_name": "TOP2B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2921",
+              "source_name": "TOP2B",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "530",
+              "target_name": "CDK1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "530",
+              "source_name": "CDK1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3183",
+              "target_name": "ABCG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3183",
+              "source_name": "ABCG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14604",
+              "source_name": "Etoposide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "4152",
+              "target_name": "ABCB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4152",
+              "source_name": "ABCB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    },
+    {
+      "drug_id": "15435",
+      "drug_name": "Megestrol acetate",
+      "rank": 8,
+      "score": 5.26942253112793,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15435",
+              "source_name": "Megestrol acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "7105",
+              "target_name": "PGR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7105",
+              "source_name": "PGR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1804",
+              "target_name": "BCAS2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1804",
+              "source_name": "BCAS2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15435",
+              "source_name": "Megestrol acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1869",
+              "target_name": "PRDX3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1869",
+              "source_name": "PRDX3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15435",
+              "source_name": "Megestrol acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2075",
+              "target_name": "IRF8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2075",
+              "source_name": "IRF8",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14186",
+      "drug_name": "Cisplatin",
+      "rank": 9,
+      "score": 5.260709285736084,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "3183",
+              "target_name": "ABCG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3183",
+              "source_name": "ABCG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "361",
+              "target_name": "SOD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "361",
+              "source_name": "SOD1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "10006",
+              "target_name": "PRDX4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10006",
+              "source_name": "PRDX4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "11806",
+              "target_name": "ABCC5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11806",
+              "source_name": "ABCC5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "178",
+              "target_name": "EP300",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "178",
+              "source_name": "EP300",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84155",
+              "target_name": "Epstein-Barr virus-positive diffuse large B-cell lymphoma of the elderly",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "20212",
+      "drug_name": "Melphalan",
+      "rank": 10,
+      "score": 5.223783493041992,
+      "explanation_paths": []
+    }
+  ]
+}

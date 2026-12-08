@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "39774",
+  "disease_name": "anogenital human papillomavirus infection",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "17524",
+      "drug_name": "Carmustine",
+      "rank": 1,
+      "score": 3.3652470111846924,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 2,
+      "score": 2.705533981323242,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 3,
+      "score": 2.6386499404907227,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20406",
+      "drug_name": "Meticillin",
+      "rank": 4,
+      "score": 2.4380075931549072,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20344",
+      "drug_name": "Tigecycline",
+      "rank": 5,
+      "score": 2.138139247894287,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15420",
+      "drug_name": "Pantoprazole",
+      "rank": 6,
+      "score": 2.099355697631836,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 7,
+      "score": 2.0472447872161865,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14662",
+      "drug_name": "Ribavirin",
+      "rank": 8,
+      "score": 1.9774842262268066,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14230",
+      "drug_name": "Tetracycline",
+      "rank": 9,
+      "score": 1.955493688583374,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "18574",
+      "drug_name": "Cefdinir",
+      "rank": 10,
+      "score": 1.8498196601867676,
+      "explanation_paths": []
+    }
+  ]
+}

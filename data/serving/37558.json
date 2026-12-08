@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "37558",
+  "disease_name": "herpes simplex infectious disease",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 1,
+      "score": 3.56906795501709,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 2,
+      "score": 3.408690929412842,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 3,
+      "score": 3.3670871257781982,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "18574",
+      "drug_name": "Cefdinir",
+      "rank": 4,
+      "score": 3.24701189994812,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14030",
+      "drug_name": "Prednisolone",
+      "rank": 5,
+      "score": 3.234830856323242,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14016",
+      "drug_name": "Medrysone",
+      "rank": 6,
+      "score": 3.2080914974212646,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14318",
+      "drug_name": "Ceftriaxone",
+      "rank": 7,
+      "score": 3.207895278930664,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14017",
+      "drug_name": "Fluorometholone",
+      "rank": 8,
+      "score": 3.181882858276367,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 9,
+      "score": 3.144482374191284,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14302",
+      "drug_name": "Amiodarone",
+      "rank": 10,
+      "score": 3.1234230995178223,
+      "explanation_paths": []
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "disease_id": "84229",
+  "disease_name": "nicotine dependence",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "16059",
+      "drug_name": "Tridihexethyl",
+      "rank": 1,
+      "score": 2.0133159160614014,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15159",
+      "drug_name": "Lisdexamfetamine",
+      "rank": 2,
+      "score": 1.989039421081543,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14540",
+      "drug_name": "Amoxapine",
+      "rank": 3,
+      "score": 1.8438265323638916,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3466",
+              "target_name": "HTR3A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3466",
+              "source_name": "HTR3A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4814",
+              "target_name": "CHRNA3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4814",
+              "source_name": "CHRNA3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84229",
+              "target_name": "nicotine dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84229",
+              "target_name": "nicotine dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14540",
+              "source_name": "Amoxapine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1311",
+              "target_name": "SLC6A3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1311",
+              "source_name": "SLC6A3",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84229",
+              "target_name": "nicotine dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14807",
+      "drug_name": "Epinephrine",
+      "rank": 4,
+      "score": 1.7991613149642944,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19605",
+      "drug_name": "Cemiplimab",
+      "rank": 5,
+      "score": 1.6765525341033936,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "19605",
+              "source_name": "Cemiplimab",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2461",
+              "target_name": "PDCD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2461",
+              "source_name": "PDCD1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3441",
+              "target_name": "RPTOR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3441",
+              "source_name": "RPTOR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84229",
+              "target_name": "nicotine dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14914",
+      "drug_name": "Procarbazine",
+      "rank": 6,
+      "score": 1.6320087909698486,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15193",
+      "drug_name": "Rotigotine",
+      "rank": 7,
+      "score": 1.6176354885101318,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15193",
+              "source_name": "Rotigotine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84229",
+              "target_name": "nicotine dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15193",
+              "source_name": "Rotigotine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8999",
+              "target_name": "DRD4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8999",
+              "source_name": "DRD4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84229",
+              "target_name": "nicotine dependence",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "16851",
+      "drug_name": "Xylometazoline",
+      "rank": 8,
+      "score": 1.604466199874878,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14583",
+      "drug_name": "Solifenacin",
+      "rank": 9,
+      "score": 1.5911176204681396,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16074",
+      "drug_name": "Mepenzolate",
+      "rank": 10,
+      "score": 1.5777192115783691,
+      "explanation_paths": []
+    }
+  ]
+}

@@ -1,0 +1,1113 @@
+{
+  "schema_version": 1,
+  "disease_id": "30494",
+  "disease_name": "plasma cell myeloma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14033",
+      "drug_name": "Fluocinonide",
+      "rank": 1,
+      "score": 6.110638618469238,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14033",
+              "source_name": "Fluocinonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3231",
+              "target_name": "CSF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3231",
+              "source_name": "CSF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14033",
+              "source_name": "Fluocinonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8733",
+              "target_name": "CSF3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8733",
+              "source_name": "CSF3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14033",
+              "source_name": "Fluocinonide",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4323",
+              "target_name": "BCL2L1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4323",
+              "source_name": "BCL2L1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14042",
+      "drug_name": "Hydrocortisone acetate",
+      "rank": 2,
+      "score": 5.709859371185303,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3231",
+              "target_name": "CSF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3231",
+              "source_name": "CSF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8733",
+              "target_name": "CSF3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8733",
+              "source_name": "CSF3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14042",
+              "source_name": "Hydrocortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1606",
+              "target_name": "HSPB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1606",
+              "source_name": "HSPB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14320",
+      "drug_name": "Dexamethasone",
+      "rank": 3,
+      "score": 5.703650951385498,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3231",
+              "target_name": "CSF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3231",
+              "source_name": "CSF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8733",
+              "target_name": "CSF3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8733",
+              "source_name": "CSF3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14320",
+              "source_name": "Dexamethasone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1606",
+              "target_name": "HSPB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1606",
+              "source_name": "HSPB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14028",
+      "drug_name": "Hydrocortisone",
+      "rank": 4,
+      "score": 5.568284034729004,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3231",
+              "target_name": "CSF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3231",
+              "source_name": "CSF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8733",
+              "target_name": "CSF3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8733",
+              "source_name": "CSF3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14028",
+              "source_name": "Hydrocortisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1606",
+              "target_name": "HSPB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1606",
+              "source_name": "HSPB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 5,
+      "score": 5.56218957901001,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3231",
+              "target_name": "CSF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3231",
+              "source_name": "CSF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8733",
+              "target_name": "CSF3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8733",
+              "source_name": "CSF3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1606",
+              "target_name": "HSPB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1606",
+              "source_name": "HSPB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14016",
+      "drug_name": "Medrysone",
+      "rank": 6,
+      "score": 5.309772491455078,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14016",
+              "source_name": "Medrysone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3231",
+              "target_name": "CSF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3231",
+              "source_name": "CSF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14016",
+              "source_name": "Medrysone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8733",
+              "target_name": "CSF3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8733",
+              "source_name": "CSF3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14016",
+              "source_name": "Medrysone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4323",
+              "target_name": "BCL2L1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4323",
+              "source_name": "BCL2L1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15003",
+      "drug_name": "Cortisone acetate",
+      "rank": 7,
+      "score": 5.022310256958008,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15003",
+              "source_name": "Cortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3231",
+              "target_name": "CSF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3231",
+              "source_name": "CSF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15003",
+              "source_name": "Cortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8733",
+              "target_name": "CSF3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8733",
+              "source_name": "CSF3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15003",
+              "source_name": "Cortisone acetate",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4323",
+              "target_name": "BCL2L1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4323",
+              "source_name": "BCL2L1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14023",
+      "drug_name": "Triamcinolone",
+      "rank": 8,
+      "score": 4.99077844619751,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14023",
+              "source_name": "Triamcinolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3231",
+              "target_name": "CSF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3231",
+              "source_name": "CSF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14023",
+              "source_name": "Triamcinolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8733",
+              "target_name": "CSF3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8733",
+              "source_name": "CSF3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14023",
+              "source_name": "Triamcinolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4323",
+              "target_name": "BCL2L1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4323",
+              "source_name": "BCL2L1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 9,
+      "score": 4.8493428230285645,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3231",
+              "target_name": "CSF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3231",
+              "source_name": "CSF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8733",
+              "target_name": "CSF3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8733",
+              "source_name": "CSF3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4323",
+              "target_name": "BCL2L1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4323",
+              "source_name": "BCL2L1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14190",
+      "drug_name": "Fluorouracil",
+      "rank": 10,
+      "score": 4.711984634399414,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14190",
+              "source_name": "Fluorouracil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6841",
+              "target_name": "PPAT",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6841",
+              "source_name": "PPAT",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "25",
+              "target_name": "MYC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "25",
+              "source_name": "MYC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14190",
+              "source_name": "Fluorouracil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3955",
+              "target_name": "CYP1A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3955",
+              "source_name": "CYP1A2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24143",
+              "target_name": "Splenomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24143",
+              "source_name": "Splenomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "30494",
+              "target_name": "plasma cell myeloma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    }
+  ]
+}

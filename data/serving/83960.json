@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "disease_id": "83960",
+  "disease_name": "Alzheimer disease without neurofibrillary tangles",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "16842",
+      "drug_name": "Pramipexole",
+      "rank": 1,
+      "score": 5.380697250366211,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16842",
+              "source_name": "Pramipexole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2472",
+              "target_name": "ADRA2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2472",
+              "source_name": "ADRA2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2760",
+              "target_name": "INPP5D",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2760",
+              "source_name": "INPP5D",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16842",
+              "source_name": "Pramipexole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2472",
+              "target_name": "ADRA2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2472",
+              "source_name": "ADRA2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7569",
+              "target_name": "PLCG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7569",
+              "source_name": "PLCG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "16842",
+              "source_name": "Pramipexole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4003",
+              "target_name": "TF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4003",
+              "source_name": "TF",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14325",
+      "drug_name": "Clomipramine",
+      "rank": 2,
+      "score": 5.1334686279296875,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14325",
+              "source_name": "Clomipramine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "864",
+              "target_name": "HTR2C",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "864",
+              "source_name": "HTR2C",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7621",
+              "target_name": "TPI1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7621",
+              "source_name": "TPI1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14325",
+              "source_name": "Clomipramine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1497",
+              "target_name": "GSTP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1497",
+              "source_name": "GSTP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "228",
+              "target_name": "EPHA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "228",
+              "source_name": "EPHA1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14325",
+              "source_name": "Clomipramine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13807",
+              "target_name": "CYP2D6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13807",
+              "source_name": "CYP2D6",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    },
+    {
+      "drug_id": "14142",
+      "drug_name": "Metoprolol",
+      "rank": 3,
+      "score": 5.103984832763672,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12825",
+              "target_name": "ABCA7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12825",
+              "source_name": "ABCA7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "397",
+              "target_name": "AMFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "397",
+              "source_name": "AMFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6043",
+              "target_name": "BACE1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6043",
+              "source_name": "BACE1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14321",
+      "drug_name": "Levodopa",
+      "rank": 4,
+      "score": 5.0972208976745605,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "7636",
+              "target_name": "SLC7A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7636",
+              "source_name": "SLC7A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "216",
+              "target_name": "NCSTN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "216",
+              "source_name": "NCSTN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "7636",
+              "target_name": "SLC7A5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7636",
+              "source_name": "SLC7A5",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2401",
+              "target_name": "DRD2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2401",
+              "source_name": "DRD2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "4003",
+              "target_name": "TF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4003",
+              "source_name": "TF",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14220",
+      "drug_name": "Apomorphine",
+      "rank": 5,
+      "score": 4.993366718292236,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "864",
+              "target_name": "HTR2C",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "864",
+              "source_name": "HTR2C",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7621",
+              "target_name": "TPI1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7621",
+              "source_name": "TPI1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2472",
+              "target_name": "ADRA2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2472",
+              "source_name": "ADRA2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2760",
+              "target_name": "INPP5D",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2760",
+              "source_name": "INPP5D",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2472",
+              "target_name": "ADRA2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2472",
+              "source_name": "ADRA2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7569",
+              "target_name": "PLCG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7569",
+              "source_name": "PLCG2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14202",
+      "drug_name": "Labetalol",
+      "rank": 6,
+      "score": 4.8653717041015625,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14202",
+              "source_name": "Labetalol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "12825",
+              "target_name": "ABCA7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12825",
+              "source_name": "ABCA7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14202",
+              "source_name": "Labetalol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "397",
+              "target_name": "AMFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "397",
+              "source_name": "AMFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14202",
+              "source_name": "Labetalol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6043",
+              "target_name": "BACE1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6043",
+              "source_name": "BACE1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15211",
+      "drug_name": "Desvenlafaxine",
+      "rank": 7,
+      "score": 4.625192642211914,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15211",
+              "source_name": "Desvenlafaxine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13807",
+              "target_name": "CYP2D6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13807",
+              "source_name": "CYP2D6",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15211",
+              "source_name": "Desvenlafaxine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "397",
+              "target_name": "AMFR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "397",
+              "source_name": "AMFR",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15211",
+              "source_name": "Desvenlafaxine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8974",
+              "target_name": "CYP3A4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8974",
+              "source_name": "CYP3A4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7474",
+              "target_name": "PGRMC1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7474",
+              "source_name": "PGRMC1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.9166666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "19207",
+      "drug_name": "Carbidopa",
+      "rank": 8,
+      "score": 4.488453388214111,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15430",
+      "drug_name": "Pentobarbital",
+      "rank": 9,
+      "score": 4.4351396560668945,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15430",
+              "source_name": "Pentobarbital",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "13566",
+              "target_name": "CHRNA7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13566",
+              "source_name": "CHRNA7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15430",
+              "source_name": "Pentobarbital",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8136",
+              "target_name": "CHRNA4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8136",
+              "source_name": "CHRNA4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6821",
+              "target_name": "VSNL1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6821",
+              "source_name": "VSNL1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15430",
+              "source_name": "Pentobarbital",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8136",
+              "target_name": "CHRNA4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8136",
+              "source_name": "CHRNA4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8317",
+              "target_name": "CHRNB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8317",
+              "source_name": "CHRNB2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14806",
+      "drug_name": "Entacapone",
+      "rank": 10,
+      "score": 4.429396629333496,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14806",
+              "source_name": "Entacapone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "13807",
+              "target_name": "CYP2D6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13807",
+              "source_name": "CYP2D6",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "83960",
+              "target_name": "Alzheimer disease without neurofibrillary tangles",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    }
+  ]
+}

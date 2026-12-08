@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "84260",
+  "disease_name": "scalp dermatosis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14321",
+      "drug_name": "Levodopa",
+      "rank": 1,
+      "score": 2.8150811195373535,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17252",
+      "drug_name": "Antazoline",
+      "rank": 2,
+      "score": 2.332174301147461,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 3,
+      "score": 2.283245086669922,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15095",
+      "drug_name": "Timolol",
+      "rank": 4,
+      "score": 2.009108066558838,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20169",
+      "drug_name": "Magnesium sulfate",
+      "rank": 5,
+      "score": 1.9876148700714111,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14421",
+      "drug_name": "Aranidipine",
+      "rank": 6,
+      "score": 1.9559284448623657,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15420",
+      "drug_name": "Pantoprazole",
+      "rank": 7,
+      "score": 1.6617203950881958,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20306",
+      "drug_name": "Zinc gluconate",
+      "rank": 8,
+      "score": 1.578250527381897,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17638",
+      "drug_name": "Magnesium lactate",
+      "rank": 9,
+      "score": 1.575757384300232,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15081",
+      "drug_name": "Midodrine",
+      "rank": 10,
+      "score": 1.4490163326263428,
+      "explanation_paths": []
+    }
+  ]
+}

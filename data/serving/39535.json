@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "39535",
+  "disease_name": "von Willebrand disease (hereditary or acquired)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14678",
+      "drug_name": "Folic acid",
+      "rank": 1,
+      "score": 3.1023006439208984,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14150",
+      "drug_name": "Morphine",
+      "rank": 2,
+      "score": 2.911841630935669,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15856",
+      "drug_name": "Naltrexone",
+      "rank": 3,
+      "score": 2.773315191268921,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17153",
+      "drug_name": "Diphenoxylate",
+      "rank": 4,
+      "score": 2.678342819213867,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20296",
+      "drug_name": "Polyvinyl alcohol",
+      "rank": 5,
+      "score": 2.6724905967712402,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15078",
+      "drug_name": "Tramadol",
+      "rank": 6,
+      "score": 2.663930892944336,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "18179",
+      "drug_name": "Sucralfate",
+      "rank": 7,
+      "score": 2.6212658882141113,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 8,
+      "score": 2.5524027347564697,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14220",
+      "drug_name": "Apomorphine",
+      "rank": 9,
+      "score": 2.5074543952941895,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15430",
+      "drug_name": "Pentobarbital",
+      "rank": 10,
+      "score": 2.478297710418701,
+      "explanation_paths": []
+    }
+  ]
+}

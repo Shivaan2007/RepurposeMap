@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "disease_id": "33625",
+  "disease_name": "hypophosphatemia (disease)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14774",
+      "drug_name": "Enoxaparin",
+      "rank": 1,
+      "score": 4.688168525695801,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14510",
+      "drug_name": "Heparin",
+      "rank": 2,
+      "score": 4.577292442321777,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14510",
+              "source_name": "Heparin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1687",
+              "target_name": "FGFR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1687",
+              "source_name": "FGFR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33625",
+              "target_name": "hypophosphatemia (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14510",
+              "source_name": "Heparin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2036",
+              "target_name": "FGF1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2036",
+              "source_name": "FGF1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1687",
+              "target_name": "FGFR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1687",
+              "source_name": "FGFR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33625",
+              "target_name": "hypophosphatemia (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14510",
+              "source_name": "Heparin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9004",
+              "target_name": "FGF4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9004",
+              "source_name": "FGF4",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1687",
+              "target_name": "FGFR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1687",
+              "source_name": "FGFR1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33625",
+              "target_name": "hypophosphatemia (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14302",
+      "drug_name": "Amiodarone",
+      "rank": 3,
+      "score": 4.443896293640137,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14589",
+      "drug_name": "Polyethylene glycol 400",
+      "rank": 4,
+      "score": 4.141839981079102,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15763",
+      "drug_name": "Benzocaine",
+      "rank": 5,
+      "score": 4.012659072875977,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16667",
+      "drug_name": "Edoxaban",
+      "rank": 6,
+      "score": 3.8861217498779297,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20254",
+      "drug_name": "Polyethylene glycol",
+      "rank": 7,
+      "score": 3.858982801437378,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14768",
+      "drug_name": "Dalteparin",
+      "rank": 8,
+      "score": 3.8257758617401123,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14707",
+      "drug_name": "Ferrous sulfate anhydrous",
+      "rank": 9,
+      "score": 3.7244350910186768,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16825",
+      "drug_name": "Ardeparin",
+      "rank": 10,
+      "score": 3.4968457221984863,
+      "explanation_paths": []
+    }
+  ]
+}

@@ -1,0 +1,762 @@
+{
+  "schema_version": 1,
+  "disease_id": "28921",
+  "disease_name": "sickle cell anemia",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14052",
+      "drug_name": "Vitamin A",
+      "rank": 1,
+      "score": 4.535295009613037,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14052",
+              "source_name": "Vitamin A",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22982",
+              "target_name": "Pain",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22982",
+              "source_name": "Pain",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14052",
+              "source_name": "Vitamin A",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 2,
+      "score": 4.378039360046387,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14167",
+              "source_name": "Ampicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22982",
+              "target_name": "Pain",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22982",
+              "source_name": "Pain",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14167",
+              "source_name": "Ampicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 3,
+      "score": 4.296465873718262,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14288",
+              "source_name": "Benzylpenicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22982",
+              "target_name": "Pain",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22982",
+              "source_name": "Pain",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14288",
+              "source_name": "Benzylpenicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "15326",
+      "drug_name": "Ofloxacin",
+      "rank": 4,
+      "score": 4.091409206390381,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15326",
+              "source_name": "Ofloxacin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "417",
+              "target_name": "VCAM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "417",
+              "source_name": "VCAM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15326",
+              "source_name": "Ofloxacin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3955",
+              "target_name": "CYP1A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3955",
+              "source_name": "CYP1A2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24143",
+              "target_name": "Splenomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24143",
+              "source_name": "Splenomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15326",
+              "source_name": "Ofloxacin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "3955",
+              "target_name": "CYP1A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3955",
+              "source_name": "CYP1A2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14286",
+      "drug_name": "Rifampicin",
+      "rank": 5,
+      "score": 4.068116188049316,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3209",
+              "target_name": "NR1I2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3209",
+              "source_name": "NR1I2",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.75
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "8212",
+              "target_name": "CYP2E1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8212",
+              "source_name": "CYP2E1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "84339",
+              "target_name": "Cardiomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "84339",
+              "source_name": "Cardiomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14286",
+              "source_name": "Rifampicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "13259",
+              "target_name": "ABCC3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13259",
+              "source_name": "ABCC3",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14678",
+      "drug_name": "Folic acid",
+      "rank": 6,
+      "score": 3.9319660663604736,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14678",
+              "source_name": "Folic acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "13259",
+              "target_name": "ABCC3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13259",
+              "source_name": "ABCC3",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "20411",
+      "drug_name": "Bacampicillin",
+      "rank": 7,
+      "score": 3.7418127059936523,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14318",
+      "drug_name": "Ceftriaxone",
+      "rank": 8,
+      "score": 3.685300827026367,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14318",
+              "source_name": "Ceftriaxone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22982",
+              "target_name": "Pain",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22982",
+              "source_name": "Pain",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14318",
+              "source_name": "Ceftriaxone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 9,
+      "score": 3.6108994483947754,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14201",
+              "source_name": "Oxytetracycline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22982",
+              "target_name": "Pain",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22982",
+              "source_name": "Pain",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14201",
+              "source_name": "Oxytetracycline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    },
+    {
+      "drug_id": "14561",
+      "drug_name": "Cholecalciferol",
+      "rank": 10,
+      "score": 3.6065003871917725,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14561",
+              "source_name": "Cholecalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "201",
+              "target_name": "CYP1A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "201",
+              "source_name": "CYP1A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "84339",
+              "target_name": "Cardiomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "84339",
+              "source_name": "Cardiomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.5833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14561",
+              "source_name": "Cholecalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "201",
+              "target_name": "CYP1A1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "201",
+              "source_name": "CYP1A1",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "24199",
+              "target_name": "Hepatomegaly",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "24199",
+              "source_name": "Hepatomegaly",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "28921",
+              "target_name": "sickle cell anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.33333333333333326
+        }
+      ]
+    }
+  ]
+}

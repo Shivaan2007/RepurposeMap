@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "disease_id": "84239",
+  "disease_name": "retiform hemangioendothelioma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15084",
+      "drug_name": "Clotrimazole",
+      "rank": 1,
+      "score": 2.1443393230438232,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15481",
+      "drug_name": "Topotecan",
+      "rank": 2,
+      "score": 2.059870481491089,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14052",
+      "drug_name": "Vitamin A",
+      "rank": 3,
+      "score": 1.9234089851379395,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17654",
+      "drug_name": "Valrubicin",
+      "rank": 4,
+      "score": 1.7961852550506592,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15057",
+      "drug_name": "Rucaparib",
+      "rank": 5,
+      "score": 1.6884710788726807,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15057",
+              "source_name": "Rucaparib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "568",
+              "target_name": "PARP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "568",
+              "source_name": "PARP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2840",
+              "target_name": "YAP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2840",
+              "source_name": "YAP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84239",
+              "target_name": "retiform hemangioendothelioma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15507",
+      "drug_name": "Mestranol",
+      "rank": 6,
+      "score": 1.6656739711761475,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15507",
+              "source_name": "Mestranol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "375",
+              "target_name": "ESR1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "375",
+              "source_name": "ESR1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "177",
+              "target_name": "PTEN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "177",
+              "source_name": "PTEN",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84239",
+              "target_name": "retiform hemangioendothelioma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15263",
+      "drug_name": "Enasidenib",
+      "rank": 7,
+      "score": 1.6369869709014893,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15263",
+              "source_name": "Enasidenib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9965",
+              "target_name": "IDH2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9965",
+              "source_name": "IDH2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "84239",
+              "target_name": "retiform hemangioendothelioma",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "15420",
+      "drug_name": "Pantoprazole",
+      "rank": 8,
+      "score": 1.5505859851837158,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15780",
+      "drug_name": "Sulfapyridine",
+      "rank": 9,
+      "score": 1.5141522884368896,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14231",
+      "drug_name": "Irinotecan",
+      "rank": 10,
+      "score": 1.491281270980835,
+      "explanation_paths": []
+    }
+  ]
+}

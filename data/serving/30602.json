@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "disease_id": "30602",
+  "disease_name": "familial adrenal hypoplasia with absent pituitary luteinizing hormone",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 1,
+      "score": 2.609915018081665,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14774",
+      "drug_name": "Enoxaparin",
+      "rank": 2,
+      "score": 2.281263589859009,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14342",
+      "drug_name": "Testosterone propionate",
+      "rank": 3,
+      "score": 2.221724033355713,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17559",
+      "drug_name": "Gabapentin enacarbil",
+      "rank": 4,
+      "score": 2.1164326667785645,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "17559",
+              "source_name": "Gabapentin enacarbil",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "transporter",
+              "target_id": "7383",
+              "target_name": "SLC5A6",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7383",
+              "source_name": "SLC5A6",
+              "source_type": "gene/protein",
+              "relation": "phenotype_protein",
+              "display_relation": "associated with",
+              "target_id": "22946",
+              "target_name": "Abnormality of metabolism/homeostasis",
+              "target_type": "effect/phenotype"
+            },
+            {
+              "source_id": "22946",
+              "source_name": "Abnormality of metabolism/homeostasis",
+              "source_type": "effect/phenotype",
+              "relation": "disease_phenotype_positive",
+              "display_relation": "phenotype present",
+              "target_id": "30602",
+              "target_name": "familial adrenal hypoplasia with absent pituitary luteinizing hormone",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14421",
+      "drug_name": "Aranidipine",
+      "rank": 5,
+      "score": 2.0929665565490723,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14321",
+      "drug_name": "Levodopa",
+      "rank": 6,
+      "score": 1.9658286571502686,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15295",
+      "drug_name": "Triamterene",
+      "rank": 7,
+      "score": 1.959233283996582,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16281",
+      "drug_name": "Cysteine",
+      "rank": 8,
+      "score": 1.9144394397735596,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15837",
+      "drug_name": "Methsuximide",
+      "rank": 9,
+      "score": 1.9064610004425049,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16767",
+      "drug_name": "7-Nitroindazole-2-Carboxamidine",
+      "rank": 10,
+      "score": 1.7082548141479492,
+      "explanation_paths": []
+    }
+  ]
+}

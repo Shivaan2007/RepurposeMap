@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "38640",
+  "disease_name": "gestational trophoblastic neoplasm",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 1,
+      "score": 1.6286773681640625,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15425",
+      "drug_name": "Doxycycline",
+      "rank": 2,
+      "score": 1.5282256603240967,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14589",
+      "drug_name": "Polyethylene glycol 400",
+      "rank": 3,
+      "score": 1.303508996963501,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14188",
+      "drug_name": "Ciprofloxacin",
+      "rank": 4,
+      "score": 1.2934906482696533,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20421",
+      "drug_name": "Fosfomycin",
+      "rank": 5,
+      "score": 1.195138931274414,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17524",
+      "drug_name": "Carmustine",
+      "rank": 6,
+      "score": 1.1637808084487915,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20207",
+      "drug_name": "Cefadroxil",
+      "rank": 7,
+      "score": 1.0709636211395264,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14662",
+      "drug_name": "Ribavirin",
+      "rank": 8,
+      "score": 0.8555991649627686,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20351",
+      "drug_name": "Meropenem",
+      "rank": 9,
+      "score": 0.8336520195007324,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14237",
+      "drug_name": "Acyclovir",
+      "rank": 10,
+      "score": 0.8085658550262451,
+      "explanation_paths": []
+    }
+  ]
+}

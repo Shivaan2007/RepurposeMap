@@ -1,0 +1,868 @@
+{
+  "schema_version": 1,
+  "disease_id": "28313",
+  "disease_name": "schizophrenia",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "15119",
+      "drug_name": "Tranylcypromine",
+      "rank": 1,
+      "score": 8.218727111816406,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15119",
+              "source_name": "Tranylcypromine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1650",
+              "target_name": "MAOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1650",
+              "source_name": "MAOA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15119",
+              "source_name": "Tranylcypromine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8192",
+              "target_name": "MAOB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8192",
+              "source_name": "MAOB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15119",
+              "source_name": "Tranylcypromine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1650",
+              "target_name": "MAOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1650",
+              "source_name": "MAOA",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8192",
+              "target_name": "MAOB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8192",
+              "source_name": "MAOB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 2,
+      "score": 7.529598712921143,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14709",
+              "source_name": "Gabapentin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11143",
+              "target_name": "ADORA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11143",
+              "source_name": "ADORA1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14709",
+              "source_name": "Gabapentin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "13872",
+              "target_name": "KCNQ3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13872",
+              "source_name": "KCNQ3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14709",
+              "source_name": "Gabapentin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2787",
+              "target_name": "CACNA1B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2787",
+              "source_name": "CACNA1B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14140",
+      "drug_name": "Ziprasidone",
+      "rank": 3,
+      "score": 7.128324508666992,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14140",
+              "source_name": "Ziprasidone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10106",
+              "target_name": "CHRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10106",
+              "source_name": "CHRM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14140",
+              "source_name": "Ziprasidone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10319",
+              "target_name": "DRD5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10319",
+              "source_name": "DRD5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14140",
+              "source_name": "Ziprasidone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12236",
+              "target_name": "HTR7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12236",
+              "source_name": "HTR7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "15517",
+      "drug_name": "Prazepam",
+      "rank": 4,
+      "score": 7.048050880432129,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15517",
+              "source_name": "Prazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "11539",
+              "target_name": "GABRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11539",
+              "source_name": "GABRB2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15517",
+              "source_name": "Prazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "33799",
+              "target_name": "GABRQ",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "33799",
+              "source_name": "GABRQ",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15517",
+              "source_name": "Prazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "4213",
+              "target_name": "GABRB3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4213",
+              "source_name": "GABRB3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14189",
+      "drug_name": "Nortriptyline",
+      "rank": 5,
+      "score": 7.038723945617676,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14189",
+              "source_name": "Nortriptyline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10106",
+              "target_name": "CHRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10106",
+              "source_name": "CHRM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14189",
+              "source_name": "Nortriptyline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12489",
+              "target_name": "SLC6A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12489",
+              "source_name": "SLC6A2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14189",
+              "source_name": "Nortriptyline",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1659",
+              "target_name": "ADRA1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1659",
+              "source_name": "ADRA1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14321",
+      "drug_name": "Levodopa",
+      "rank": 6,
+      "score": 7.018862724304199,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10319",
+              "target_name": "DRD5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10319",
+              "source_name": "DRD5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3199",
+              "target_name": "DRD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3199",
+              "source_name": "DRD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14321",
+              "source_name": "Levodopa",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8832",
+              "target_name": "DRD3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8832",
+              "source_name": "DRD3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "14220",
+      "drug_name": "Apomorphine",
+      "rank": 7,
+      "score": 6.7632155418396,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10319",
+              "target_name": "DRD5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10319",
+              "source_name": "DRD5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3199",
+              "target_name": "DRD1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3199",
+              "source_name": "DRD1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14220",
+              "source_name": "Apomorphine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "15117",
+      "drug_name": "Trimipramine",
+      "rank": 8,
+      "score": 6.722680568695068,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15117",
+              "source_name": "Trimipramine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10106",
+              "target_name": "CHRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10106",
+              "source_name": "CHRM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15117",
+              "source_name": "Trimipramine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "10319",
+              "target_name": "DRD5",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "10319",
+              "source_name": "DRD5",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15117",
+              "source_name": "Trimipramine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "12489",
+              "target_name": "SLC6A2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "12489",
+              "source_name": "SLC6A2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    },
+    {
+      "drug_id": "19222",
+      "drug_name": "Isocarboxazid",
+      "rank": 9,
+      "score": 6.711636543273926,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "19222",
+              "source_name": "Isocarboxazid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1650",
+              "target_name": "MAOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1650",
+              "source_name": "MAOA",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "19222",
+              "source_name": "Isocarboxazid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8192",
+              "target_name": "MAOB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8192",
+              "source_name": "MAOB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "19222",
+              "source_name": "Isocarboxazid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1650",
+              "target_name": "MAOA",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1650",
+              "source_name": "MAOA",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8192",
+              "target_name": "MAOB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8192",
+              "source_name": "MAOB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15291",
+      "drug_name": "Ropinirole",
+      "rank": 10,
+      "score": 6.668678283691406,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15291",
+              "source_name": "Ropinirole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1659",
+              "target_name": "ADRA1A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1659",
+              "source_name": "ADRA1A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15291",
+              "source_name": "Ropinirole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8832",
+              "target_name": "DRD3",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8832",
+              "source_name": "DRD3",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15291",
+              "source_name": "Ropinirole",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "8999",
+              "target_name": "DRD4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8999",
+              "source_name": "DRD4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "28313",
+              "target_name": "schizophrenia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        }
+      ]
+    }
+  ]
+}

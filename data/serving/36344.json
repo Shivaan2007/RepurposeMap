@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "disease_id": "36344",
+  "disease_name": "aplastic anemia",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "16219",
+      "drug_name": "Alprostadil",
+      "rank": 1,
+      "score": 3.656496047973633,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 2,
+      "score": 3.6378698348999023,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15084",
+      "drug_name": "Clotrimazole",
+      "rank": 3,
+      "score": 3.5853354930877686,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14678",
+      "drug_name": "Folic acid",
+      "rank": 4,
+      "score": 3.520681381225586,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14707",
+      "drug_name": "Ferrous sulfate anhydrous",
+      "rank": 5,
+      "score": 3.4589998722076416,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14578",
+      "drug_name": "Cholic Acid",
+      "rank": 6,
+      "score": 3.3451733589172363,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14286",
+      "drug_name": "Rifampicin",
+      "rank": 7,
+      "score": 3.326458692550659,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16350",
+      "drug_name": "Citric acid",
+      "rank": 8,
+      "score": 3.143937826156616,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "16350",
+              "source_name": "Citric acid",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1170",
+              "target_name": "SRC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1170",
+              "source_name": "SRC",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5129",
+              "target_name": "TERT",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5129",
+              "source_name": "TERT",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "36344",
+              "target_name": "aplastic anemia",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 9,
+      "score": 3.1299026012420654,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "18314",
+      "drug_name": "Benzoic acid",
+      "rank": 10,
+      "score": 3.060272693634033,
+      "explanation_paths": []
+    }
+  ]
+}

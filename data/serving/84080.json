@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "84080",
+  "disease_name": "gonococcal epididymo-orchitis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14017",
+      "drug_name": "Fluorometholone",
+      "rank": 1,
+      "score": 1.331534743309021,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14052",
+      "drug_name": "Vitamin A",
+      "rank": 2,
+      "score": 1.2026487588882446,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 3,
+      "score": 1.2005314826965332,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 4,
+      "score": 1.1439191102981567,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14016",
+      "drug_name": "Medrysone",
+      "rank": 5,
+      "score": 1.1325929164886475,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14201",
+      "drug_name": "Oxytetracycline",
+      "rank": 6,
+      "score": 1.0792570114135742,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20406",
+      "drug_name": "Meticillin",
+      "rank": 7,
+      "score": 1.0125093460083008,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 8,
+      "score": 0.9383985996246338,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20404",
+      "drug_name": "Sulbactam",
+      "rank": 9,
+      "score": 0.8769872188568115,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16350",
+      "drug_name": "Citric acid",
+      "rank": 10,
+      "score": 0.8733843564987183,
+      "explanation_paths": []
+    }
+  ]
+}

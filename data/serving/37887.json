@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "37887",
+  "disease_name": "pleural empyema (disease)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14192",
+      "drug_name": "Lamotrigine",
+      "rank": 1,
+      "score": 1.9481089115142822,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14709",
+      "drug_name": "Gabapentin",
+      "rank": 2,
+      "score": 1.6322413682937622,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14302",
+      "drug_name": "Amiodarone",
+      "rank": 3,
+      "score": 1.0463885068893433,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14993",
+      "drug_name": "Phenobarbital",
+      "rank": 4,
+      "score": 0.9224084615707397,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14952",
+      "drug_name": "Haloperidol",
+      "rank": 5,
+      "score": 0.8248847126960754,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14153",
+      "drug_name": "Valproic acid",
+      "rank": 6,
+      "score": 0.7943148612976074,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14321",
+      "drug_name": "Levodopa",
+      "rank": 7,
+      "score": 0.40011680126190186,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15311",
+      "drug_name": "Primidone",
+      "rank": 8,
+      "score": 0.14788579940795898,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14957",
+      "drug_name": "Fenfluramine",
+      "rank": 9,
+      "score": 0.06129288673400879,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15116",
+      "drug_name": "Paroxetine",
+      "rank": 10,
+      "score": 0.048314809799194336,
+      "explanation_paths": []
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "disease_id": "38641",
+  "disease_name": "hereditary hemochromatosis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14678",
+      "drug_name": "Folic acid",
+      "rank": 1,
+      "score": 3.2566189765930176,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14764",
+      "drug_name": "Mercaptopurine",
+      "rank": 2,
+      "score": 2.864677906036377,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15354",
+      "drug_name": "Eltrombopag",
+      "rank": 3,
+      "score": 2.7055017948150635,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15354",
+              "source_name": "Eltrombopag",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "697",
+              "target_name": "CYP2C8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "697",
+              "source_name": "CYP2C8",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1048",
+              "target_name": "A2M",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1048",
+              "source_name": "A2M",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15354",
+              "source_name": "Eltrombopag",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "697",
+              "target_name": "CYP2C8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "697",
+              "source_name": "CYP2C8",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 4,
+      "score": 2.646244525909424,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14167",
+              "source_name": "Ampicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "16219",
+      "drug_name": "Alprostadil",
+      "rank": 5,
+      "score": 2.6279897689819336,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14192",
+      "drug_name": "Lamotrigine",
+      "rank": 6,
+      "score": 2.608715772628784,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14192",
+              "source_name": "Lamotrigine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "3417",
+              "target_name": "HTR2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3417",
+              "source_name": "HTR2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "13851",
+              "target_name": "ANKS1B",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "13851",
+              "source_name": "ANKS1B",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14192",
+              "source_name": "Lamotrigine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1927",
+              "target_name": "GRIA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1927",
+              "source_name": "GRIA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1069",
+              "target_name": "CAMK2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1069",
+              "source_name": "CAMK2A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14192",
+              "source_name": "Lamotrigine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "22044",
+              "target_name": "SCN11A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "22044",
+              "source_name": "SCN11A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1069",
+              "target_name": "CAMK2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1069",
+              "source_name": "CAMK2A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14294",
+      "drug_name": "Clonazepam",
+      "rank": 7,
+      "score": 2.600809097290039,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14294",
+              "source_name": "Clonazepam",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 8,
+      "score": 2.5709383487701416,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14288",
+              "source_name": "Benzylpenicillin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    },
+    {
+      "drug_id": "14560",
+      "drug_name": "Ergocalciferol",
+      "rank": 9,
+      "score": 2.506427764892578,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14560",
+              "source_name": "Ergocalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9813",
+              "target_name": "CACNA1H",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9813",
+              "source_name": "CACNA1H",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5732",
+              "target_name": "PPP3CB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5732",
+              "source_name": "PPP3CB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14560",
+              "source_name": "Ergocalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2017",
+              "target_name": "VDR",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2017",
+              "source_name": "VDR",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2983",
+              "target_name": "IL10",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2983",
+              "source_name": "IL10",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14560",
+              "source_name": "Ergocalciferol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "9813",
+              "target_name": "CACNA1H",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9813",
+              "source_name": "CACNA1H",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1069",
+              "target_name": "CAMK2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1069",
+              "source_name": "CAMK2A",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14237",
+      "drug_name": "Acyclovir",
+      "rank": 10,
+      "score": 2.4763071537017822,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14237",
+              "source_name": "Acyclovir",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "4872",
+              "target_name": "SUCLG2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4872",
+              "source_name": "SUCLG2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "11585",
+              "target_name": "SDHAF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "11585",
+              "source_name": "SDHAF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14237",
+              "source_name": "Acyclovir",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "carrier",
+              "target_id": "4315",
+              "target_name": "ALB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "4315",
+              "source_name": "ALB",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3879",
+              "target_name": "APOE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3879",
+              "source_name": "APOE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "38641",
+              "target_name": "hereditary hemochromatosis",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.6666666666666667
+        }
+      ]
+    }
+  ]
+}

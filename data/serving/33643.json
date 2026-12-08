@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "disease_id": "33643",
+  "disease_name": "renal cell carcinoma (disease)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14142",
+      "drug_name": "Metoprolol",
+      "rank": 1,
+      "score": 3.022825002670288,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2936",
+              "target_name": "PDHB",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2936",
+              "source_name": "PDHB",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "708",
+              "target_name": "MITF",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "708",
+              "source_name": "MITF",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14142",
+              "source_name": "Metoprolol",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1494",
+              "target_name": "ADRB2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1494",
+              "source_name": "ADRB2",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "9234",
+              "target_name": "IL6R",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9234",
+              "source_name": "IL6R",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14269",
+      "drug_name": "Methylprednisolone",
+      "rank": 2,
+      "score": 2.9914560317993164,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2920",
+              "target_name": "KRT8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2920",
+              "source_name": "KRT8",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2319",
+              "target_name": "ANXA1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2319",
+              "source_name": "ANXA1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "7512",
+              "target_name": "ANXA4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "7512",
+              "source_name": "ANXA4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14269",
+              "source_name": "Methylprednisolone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2034",
+              "target_name": "AHNAK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2034",
+              "source_name": "AHNAK",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "15134",
+      "drug_name": "Hydroxyurea",
+      "rank": 3,
+      "score": 2.6814827919006348,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15134",
+              "source_name": "Hydroxyurea",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "5012",
+              "target_name": "RRM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5012",
+              "source_name": "RRM1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1164",
+              "target_name": "EEF2",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1164",
+              "source_name": "EEF2",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14186",
+      "drug_name": "Cisplatin",
+      "rank": 4,
+      "score": 2.511634111404419,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "5176",
+              "target_name": "GSTM1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5176",
+              "source_name": "GSTM1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "6627",
+              "target_name": "GSTT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6627",
+              "source_name": "GSTT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.25
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14186",
+              "source_name": "Cisplatin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "1497",
+              "target_name": "GSTP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1497",
+              "source_name": "GSTP1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    },
+    {
+      "drug_id": "15020",
+      "drug_name": "Axitinib",
+      "rank": 5,
+      "score": 2.2492177486419678,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15020",
+              "source_name": "Axitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2160",
+              "target_name": "FLT4",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2160",
+              "source_name": "FLT4",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15020",
+              "source_name": "Axitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2850",
+              "target_name": "FLT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2850",
+              "source_name": "FLT1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.5
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15020",
+              "source_name": "Axitinib",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "2850",
+              "target_name": "FLT1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2850",
+              "source_name": "FLT1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "8029",
+              "target_name": "SCARB1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "8029",
+              "source_name": "SCARB1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14024",
+      "drug_name": "Prednisone",
+      "rank": 6,
+      "score": 2.2383415699005127,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2034",
+              "target_name": "AHNAK",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2034",
+              "source_name": "AHNAK",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2920",
+              "target_name": "KRT8",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2920",
+              "source_name": "KRT8",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14024",
+              "source_name": "Prednisone",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "509",
+              "target_name": "NR3C1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "509",
+              "source_name": "NR3C1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2987",
+              "target_name": "KRT7",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2987",
+              "source_name": "KRT7",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "20509",
+      "drug_name": "Belotecan",
+      "rank": 7,
+      "score": 2.13659405708313,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15107",
+      "drug_name": "Vinblastine",
+      "rank": 8,
+      "score": 1.742504358291626,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "15107",
+              "source_name": "Vinblastine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1305",
+              "target_name": "TUBG1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1305",
+              "source_name": "TUBG1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "6763",
+              "target_name": "PNKD",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6763",
+              "source_name": "PNKD",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15107",
+              "source_name": "Vinblastine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "326",
+              "target_name": "JUN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "326",
+              "source_name": "JUN",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "2083",
+              "target_name": "EPAS1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "2083",
+              "source_name": "EPAS1",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "15107",
+              "source_name": "Vinblastine",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "326",
+              "target_name": "JUN",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "326",
+              "source_name": "JUN",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "3451",
+              "target_name": "IL13",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "3451",
+              "source_name": "IL13",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "17654",
+      "drug_name": "Valrubicin",
+      "rank": 9,
+      "score": 1.6722807884216309,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "17654",
+              "source_name": "Valrubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "977",
+              "target_name": "ELOC",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "977",
+              "source_name": "ELOC",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17654",
+              "source_name": "Valrubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "17654",
+              "source_name": "Valrubicin",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "6976",
+              "target_name": "TOP2A",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "6976",
+              "source_name": "TOP2A",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "78",
+              "target_name": "VHL",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "78",
+              "source_name": "VHL",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 0.8333333333333333
+        }
+      ]
+    },
+    {
+      "drug_id": "14231",
+      "drug_name": "Irinotecan",
+      "rank": 10,
+      "score": 1.636756181716919,
+      "explanation_paths": [
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "9134",
+              "target_name": "UGT1A9",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "9134",
+              "source_name": "UGT1A9",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "5347",
+              "target_name": "CDK15",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "5347",
+              "source_name": "CDK15",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.1666666666666667
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "target",
+              "target_id": "1749",
+              "target_name": "TOP1",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1749",
+              "source_name": "TOP1",
+              "source_type": "gene/protein",
+              "relation": "protein_protein",
+              "display_relation": "ppi",
+              "target_id": "1785",
+              "target_name": "TP53",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "1785",
+              "source_name": "TP53",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0833333333333333
+        },
+        {
+          "steps": [
+            {
+              "source_id": "14231",
+              "source_name": "Irinotecan",
+              "source_type": "drug",
+              "relation": "drug_protein",
+              "display_relation": "enzyme",
+              "target_id": "341",
+              "target_name": "BCHE",
+              "target_type": "gene/protein"
+            },
+            {
+              "source_id": "341",
+              "source_name": "BCHE",
+              "source_type": "gene/protein",
+              "relation": "disease_protein",
+              "display_relation": "associated with",
+              "target_id": "33643",
+              "target_name": "renal cell carcinoma (disease)",
+              "target_type": "disease"
+            }
+          ],
+          "path_score": 1.0
+        }
+      ]
+    }
+  ]
+}

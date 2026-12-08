@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "36821",
+  "disease_name": "fallopian tube carcinoma",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "17605",
+      "drug_name": "Cetuximab",
+      "rank": 1,
+      "score": 1.5247501134872437,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19349",
+      "drug_name": "Oregovomab",
+      "rank": 2,
+      "score": 1.4414864778518677,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19605",
+      "drug_name": "Cemiplimab",
+      "rank": 3,
+      "score": 1.2605969905853271,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19569",
+      "drug_name": "CR002",
+      "rank": 4,
+      "score": 1.229231834411621,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19456",
+      "drug_name": "(5R,6S,8S)-8-[3-(AMINOMETHYL)PHENYL]-6-HYDROXY-5-ISOPROPYL-3-OXO-1-PHENYL-2,7-DIOXA-4-AZA-6-PHOSPHANONAN-9-OIC ACID 6-OXIDE",
+      "rank": 5,
+      "score": 0.9462899565696716,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19602",
+      "drug_name": "CT-011",
+      "rank": 6,
+      "score": 0.9349442720413208,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17893",
+      "drug_name": "Olaratumab",
+      "rank": 7,
+      "score": 0.9242700338363647,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20194",
+      "drug_name": "Mogamulizumab",
+      "rank": 8,
+      "score": 0.8115957975387573,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19621",
+      "drug_name": "Amatuximab",
+      "rank": 9,
+      "score": 0.7742593288421631,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16129",
+      "drug_name": "(S)-N-(4-carbamimidoylbenzyl)-1-(2-(cyclopentyloxy)ethanoyl)pyrrolidine-2-carboxamide",
+      "rank": 10,
+      "score": 0.7106788158416748,
+      "explanation_paths": []
+    }
+  ]
+}

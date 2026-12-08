@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "36068",
+  "disease_name": "oophoritis",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "17524",
+      "drug_name": "Carmustine",
+      "rank": 1,
+      "score": 2.666391372680664,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15420",
+      "drug_name": "Pantoprazole",
+      "rank": 2,
+      "score": 2.1045563220977783,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "19699",
+      "drug_name": "Dinoprost",
+      "rank": 3,
+      "score": 1.3433191776275635,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15485",
+      "drug_name": "Atovaquone",
+      "rank": 4,
+      "score": 1.3216345310211182,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15084",
+      "drug_name": "Clotrimazole",
+      "rank": 5,
+      "score": 1.2887001037597656,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "15872",
+      "drug_name": "Permethrin",
+      "rank": 6,
+      "score": 1.0687615871429443,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 7,
+      "score": 1.0392272472381592,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 8,
+      "score": 1.0230517387390137,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14935",
+      "drug_name": "Fluconazole",
+      "rank": 9,
+      "score": 0.9771168231964111,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "16837",
+      "drug_name": "Urea",
+      "rank": 10,
+      "score": 0.9392193555831909,
+      "explanation_paths": []
+    }
+  ]
+}

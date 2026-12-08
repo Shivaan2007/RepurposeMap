@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "disease_id": "33657",
+  "disease_name": "goiter (disease)",
+  "ranking_method": "rgcn",
+  "provenance": {
+    "ranking_method": "rgcn",
+    "source_experiment_file": "ml/experiments/rgcn_final_locked_test_ca9313b1.json",
+    "source_commit": null
+  },
+  "generated_at": "2026-12-07T17:16:28.325037+00:00",
+  "candidate_universe": {
+    "description": "full PrimeKG drug universe used by rgcn training (7957 drugs)",
+    "size": 7957
+  },
+  "candidates": [
+    {
+      "drug_id": "14167",
+      "drug_name": "Ampicillin",
+      "rank": 1,
+      "score": 5.3857574462890625,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14288",
+      "drug_name": "Benzylpenicillin",
+      "rank": 2,
+      "score": 4.425680637359619,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "17376",
+      "drug_name": "Cefotaxime",
+      "rank": 3,
+      "score": 4.314428806304932,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14318",
+      "drug_name": "Ceftriaxone",
+      "rank": 4,
+      "score": 3.9570059776306152,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14384",
+      "drug_name": "Prucalopride",
+      "rank": 5,
+      "score": 3.8732950687408447,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14678",
+      "drug_name": "Folic acid",
+      "rank": 6,
+      "score": 3.6016063690185547,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20404",
+      "drug_name": "Sulbactam",
+      "rank": 7,
+      "score": 3.593034029006958,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "20146",
+      "drug_name": "Magnesium carbonate",
+      "rank": 8,
+      "score": 3.3259353637695312,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "18313",
+      "drug_name": "Oxacillin",
+      "rank": 9,
+      "score": 3.116945266723633,
+      "explanation_paths": []
+    },
+    {
+      "drug_id": "14208",
+      "drug_name": "Testosterone",
+      "rank": 10,
+      "score": 3.075648307800293,
+      "explanation_paths": []
+    }
+  ]
+}
