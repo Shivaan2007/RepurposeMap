@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { freshness, snapshotDate } from "../lib/evidenceModel.js";
+import { universeSuffix } from "../lib/researchBrief.js";
 import type { EvidenceMeta, RankingResponse, SystemInfoResponse } from "../lib/types.js";
 import { Flag, Notice, PageHead, Section } from "./ui.js";
 
@@ -80,7 +81,7 @@ export function SystemView({
               <Row label="Source commit">{ranking.artifact?.source_commit ? <span className="mono">{ranking.artifact.source_commit}</span> : NOT_RECORDED}</Row>
               <Row label="Candidate universe">
                 {ranking.candidate_universe ?? NOT_RECORDED}
-                {ranking.artifact?.candidate_universe_size != null ? ` (${ranking.artifact.candidate_universe_size.toLocaleString()} drugs)` : ""}
+                {universeSuffix(ranking)}
               </Row>
               <Row label="Ranking generated">{snapshotDate(ranking.generated_at) ?? NOT_RECORDED}</Row>
             </dl>
