@@ -24,30 +24,31 @@ RepurposeMap is **not** a treatment recommendation system. It does not:
 - Frontend: https://repurposemap.vercel.app
 - API: https://repurposemap-api.onrender.com (`/health`, `/api/v1/system/info`, `/openapi.json`)
 - The free API tier sleeps when idle, so the first request after a pause can take 30 to 60 seconds.
-- Candidate rankings are **precomputed** for 5 diseases and served from files, not computed live (`serving_mode: "precomputed"`). Any other disease honestly returns `model_status: "not_available"`.
+- Candidate rankings are **precomputed** for 105 diseases (the locked-test set plus five earlier ones) and served from files, not computed live (`serving_mode: "precomputed"`). Any other disease honestly returns `model_status: "not_available"`.
 - Deployment details and how updates reach each side: [docs/DEPLOY_RUNBOOK.md](docs/DEPLOY_RUNBOOK.md).
 
 ![Overview for breast cancer: top candidate drugs, top genes, how to read it](docs/screenshots/02-overview.png)
 
 ### The workflow
 
-Home (search) -> Overview -> Candidates -> Biology -> Targets -> Evidence -> Compare -> Notebook -> downloadable research brief (Markdown).
+Home (search) -> Overview -> Candidates -> Biology (explanation-path chains, all associated genes) -> Targets -> Evidence (literature, trials, safety labels, source status) -> Compare -> Notebook -> Research brief (preview and Markdown download), with a Provenance page showing which artifact each number came from.
 
 | | |
 |---|---|
 | ![Home](docs/screenshots/01-home.png) | ![Candidates](docs/screenshots/03-ranked-candidates.png) |
 | ![Evidence](docs/screenshots/04-evidence-lookup.png) | ![Compare](docs/screenshots/05-compare.png) |
 | ![Notebook and research brief](docs/screenshots/06-research-brief.png) | ![A disease with no ranking](docs/screenshots/07-not-ranked-overview.png) |
-| ![Disease biology](docs/screenshots/08-disease-biology.png) | ![How well does it work](docs/screenshots/10-how-well-does-it-work.png) |
+| ![Disease biology](docs/screenshots/08-disease-biology.png) | ![Target scorecard](docs/screenshots/09-target-scorecard.png) |
+| ![Provenance](docs/screenshots/11-provenance.png) | ![How well does it work](docs/screenshots/10-how-well-does-it-work.png) |
 
-All captured from the live site on 2026-12-04, nothing mocked. Details: [docs/DEMO_MATERIALS.md](docs/DEMO_MATERIALS.md). Which diseases to try, and what each one shows: [docs/DEMO_DISEASES.md](docs/DEMO_DISEASES.md). How to widen rankings beyond 5 diseases (needs the trained checkpoint): [docs/EXPAND_RANKINGS.md](docs/EXPAND_RANKINGS.md).
+All captured from the live site on 2026-12-10 (1440 px wide, light mode), nothing mocked. Details: [docs/DEMO_MATERIALS.md](docs/DEMO_MATERIALS.md). Which diseases to try, and what each one shows: [docs/DEMO_DISEASES.md](docs/DEMO_DISEASES.md). How the ranked-disease list was widened to 105 (needs the trained checkpoint): [docs/EXPAND_RANKINGS.md](docs/EXPAND_RANKINGS.md).
 
 ### Headline results and limits
 
 - Locked test (100 diseases, 498 pairs, evaluated once): R-GCN Hits@10 0.062, MRR 0.033, versus TransE 0.016. Low in absolute terms; a research baseline, not a validated predictor. Full tables: [docs/FINAL_RESULTS.md](docs/FINAL_RESULTS.md).
 - Time-travel check (exploratory): R-GCN recovered 1.9% of later-approved pairs, popularity 1.5% (no clear difference), random 0.5%.
 - Significance against TransE could not be computed (per-disease outcomes were not saved); this is documented, not hidden.
-- Served rankings carry scores only, no explanation paths, and cover 5 diseases. No clinician has reviewed any output.
+- Served rankings cover 105 diseases; 70 of the 105 bundles include explanation paths (graph connectivity, not evidence of efficacy), the rest are scores only. The context bar and Provenance page say which artifact produced a ranking; fields the artifact does not record (source commit, model and graph version) are shown as "Not recorded". No clinician has reviewed any output.
 - Tech stack: React 18, TypeScript, Vite, hand-written CSS (Tailwind was not used), generated typed API client, FastAPI. Analytics are off unless `VITE_PLAUSIBLE_DOMAIN` is set; no error-monitoring service is connected.
 
 ## Architecture
@@ -63,7 +64,7 @@ flowchart LR
     G --> H[TypeScript client + React research workspace]
 ```
 
-Built today: everything up to the ranking for the path, popularity, TransE and R-GCN models (R-GCN's rankings are precomputed for 5 diseases and served from files, see "Live demo"), the typed API, and the React workspace. Explanation paths exist for the path baseline only; the served R-GCN rankings carry scores but no reasoning paths. Evidence and safety are live lookups across PubMed, ClinicalTrials.gov, openFDA and DailyMed, wired into the API and UI (see "Evidence/safety domain" below) -- disease biology and target scorecard (Open Targets) are live as well.
+Built today: everything up to the ranking for the path, popularity, TransE and R-GCN models (R-GCN's rankings are precomputed for 105 diseases and served from files, see "Live demo"), the typed API, and the React workspace. The path baseline produces explanation paths; 70 of the 105 served R-GCN bundles also carry explanation paths, the others scores only. Evidence and safety are live lookups across PubMed, ClinicalTrials.gov, openFDA and DailyMed, wired into the API and UI (see "Evidence/safety domain" below) -- disease biology and target scorecard (Open Targets) are live as well.
 
 See [API.md](API.md) for the FastAPI / OpenAPI / TypeScript boundary in
 detail, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full-stack
@@ -100,7 +101,7 @@ exist.
 - 3-config TransE validation search (Kaggle, GPU) — see [ml/experiments/transe_stage_d_validation_search_606711d.json](ml/experiments/transe_stage_d_validation_search_606711d.json)
 - Final TransE training (`search-dim128`, 4 epochs, Kaggle GPU) and the exactly-once locked-test evaluation — see "Final TransE result (locked test)" below and [ml/experiments/transe_stage_d_final_locked_test_c8997e9.json](ml/experiments/transe_stage_d_final_locked_test_c8997e9.json)
 - Sampled R-GCN validation search, final training and the single locked-test evaluation: result in [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md) and "Final R-GCN result (locked test)" above ([ml/experiments/rgcn_final_locked_test_ca9313b1.json](ml/experiments/rgcn_final_locked_test_ca9313b1.json))
-- Precomputed ranking serving for 5 diseases, 3 masked case studies in `case_studies/`, deployment on Render (API) and Vercel (frontend), see "Live demo"
+- Precomputed ranking serving for 105 diseases, 3 masked case studies in `case_studies/`, deployment on Render (API) and Vercel (frontend), see "Live demo"
 - Time-travel test (pre-registered): later PubMed/ClinicalTrials.gov evidence for top-ranked pairs that had none at the PrimeKG release date, against popularity and random baselines, see "Time-travel test" below, [`docs/TIME_TRAVEL_RESULTS.md`](docs/TIME_TRAVEL_RESULTS.md) and its extension to all 100 test diseases, [`docs/TIME_TRAVEL_RESULTS_100.md`](docs/TIME_TRAVEL_RESULTS_100.md)
 
 **Not done / out of scope for V1**
@@ -139,7 +140,7 @@ On a controlled 100-disease, 498-pair benchmark (seed 42), the path baseline sco
 Not implemented yet, as of this writing:
 
 - Evidence/safety lookup is real but synchronous and uncached: PubMed, ClinicalTrials.gov, openFDA and DailyMed are all wired into `POST /api/v1/evidence` and `EvidenceView` (see above), but each request queries all four sources in-process rather than through the background-job layer `PLAN.md`'s tech stack calls for.
-- The React frontend's ranking view (`web/app`) exists and queries the real `/api/v1/rank` + `/api/v1/rank/diseases` endpoints, backed by a real precomputed-serving mechanism (`repurposemap.serving`), now serving 5 real R-GCN-ranked diseases -- see "Final R-GCN result (locked test)" above and [API.md](API.md). Any other disease still honestly returns `model_status: "not_available"`. The evidence lookup view is real and live.
+- The React frontend's ranking view (`web/app`) exists and queries the real `/api/v1/rank` + `/api/v1/rank/diseases` endpoints, backed by a real precomputed-serving mechanism (`repurposemap.serving`), now serving 105 real R-GCN-ranked diseases -- see "Final R-GCN result (locked test)" above and [API.md](API.md). Any other disease still honestly returns `model_status: "not_available"`. The evidence lookup view is real and live.
 
 ## Evaluation protocol
 

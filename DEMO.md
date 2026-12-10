@@ -124,11 +124,10 @@ correctness against the commands and env vars documented here.
 
 ## Known limitations
 
-- **Rankings exist for 5 diseases only, and are precomputed.** `POST /api/v1/rank`
-  serves real R-GCN rankings from `data/serving/` for those 5 (breast cancer, breast
-  neoplasm, hereditary breast carcinoma and two uterine carcinomas); any other disease
-  honestly reports `not_available`. They carry scores but no explanation paths, and
-  nothing is computed live -- see API.md's "Precomputed ranking serving" section.
+- **Rankings exist for 105 diseases only, and are precomputed.** `POST /api/v1/rank`
+  serves real R-GCN rankings from `data/serving/` for those 105; any other disease
+  honestly reports `not_available`. Some bundles carry explanation paths, the rest scores
+  only, and nothing is computed live -- see API.md's "Precomputed ranking serving" section.
 - **The evidence/biology endpoints are synchronous.** Each request calls
   up to four external APIs in-process on the request thread, so a slow or
   rate-limited source adds directly to response latency. PLAN.md calls
