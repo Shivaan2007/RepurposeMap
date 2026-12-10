@@ -1,4 +1,4 @@
-# The 5 diseases with a served ranking
+# The first 5 diseases with a served ranking (historical; 105 are served now)
 
 Written 2026-12-04 from the files in `data/serving/` and `case_studies/`. Only facts that can be checked in the repository
 are stated. The earlier, informal reason for picking these diseases was **not recorded**, so no selection rationale is

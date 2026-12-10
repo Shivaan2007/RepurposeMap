@@ -14,7 +14,7 @@ Seven real endpoints exist today: `/health`, `/api/v1/system/info`,
 `GET /api/v1/rank/diseases`. `POST /api/v1/rank` is backed by the
 precomputed serving mechanism (`repurposemap.serving`) rather than live
 model inference -- see "Precomputed ranking serving" below. `data/serving/`
-holds precomputed R-GCN rankings for 5 diseases, which this endpoint serves
+holds precomputed R-GCN rankings for 105 diseases, which this endpoint serves
 (`model_status: "ready"`, `serving_mode: "precomputed"`); any other disease gets
 `model_status: "not_available"`. The evidence/biology/scorecard lookup endpoints are
 synchronous -- see "Evidence/safety domain" and "Disease biology domain"
@@ -79,13 +79,14 @@ Re-export `openapi.json` first if you've changed anything in
    bundles in `data/serving/` by exact match only (case-insensitive for
    names) -- never a fuzzy guess at which bundle a free-text name means.
 
-`data/serving/` holds 5 real bundles, exported from the final R-GCN checkpoint by
+`data/serving/` holds 105 real bundles, exported from the final R-GCN checkpoint by
 `scripts/post_checkpoint.py export` (see `docs/POST_RGCN_COMMANDS.md`), each recording its
 source experiment record and commit. A request for one of those diseases returns
 `model_status: "ready"` and `serving_mode: "precomputed"` with the real candidates; any other
 disease returns `model_status: "not_available"`, `serving_mode: "not_available"` and an empty
-candidate list, never a fabricated one. The served candidates carry scores only: the bundles
-hold no explanation paths. `GET /api/v1/rank/diseases` lists whichever
+candidate list, never a fabricated one. Served candidates always carry scores; 70 of the 105 bundles also carry
+explanation paths. The response's `artifact` field reports the source experiment file, source
+commit (null when not recorded) and candidate-universe size. `GET /api/v1/rank/diseases` lists whichever
 diseases do have a bundle, so a caller can discover this without a
 failed query first.
 

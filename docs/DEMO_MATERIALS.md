@@ -6,29 +6,30 @@ GitHub project description. Companion to `docs/DEMO_SCRIPT.md` (the full
 click-through demo walkthrough) and `docs/PORTFOLIO.md` (resume bullets,
 tech stack, research/engineering contributions).
 
-State as of 2026-12-04: the frozen R-GCN has been evaluated once on the locked test (see
-[`docs/FINAL_RESULTS.md`](FINAL_RESULTS.md)), 5 precomputed R-GCN rankings are served, and the app is live at
+State as of 2026-12-10: the frozen R-GCN has been evaluated once on the locked test (see
+[`docs/FINAL_RESULTS.md`](FINAL_RESULTS.md)), 105 precomputed R-GCN rankings are served, and the app is live at
 https://repurposemap.vercel.app (API: https://repurposemap-api.onrender.com). Same ground rule as before: state only what
 is true, and **never** describe the rankings as live model inference, as evidence that a drug works, or as a
 validated benchmark. Update this file, `docs/DEMO_SCRIPT.md` and `docs/PORTFOLIO.md` together if anything changes.
 
 ## Screenshots
 
-Retaken on 2026-12-04, after the interface redesign, from the live deployment in a real browser (1280 px wide, light mode), with real data in every
+Retaken on 2026-12-10, after the frontend rebuild, from the live deployment in a real browser (1440 px wide at 2x, light mode), with real data in every
 field. Nothing is mocked or edited.
 
 | File | What it shows |
 |---|---|
-| [`01-home.png`](screenshots/01-home.png) | Home page: plain-language intro, search box, the 5 diseases with a ranking, the research-only notice. |
-| [`02-overview.png`](screenshots/02-overview.png) | Overview for breast cancer: top 5 drugs, top 5 genes, how to read it, research-brief button. |
-| [`03-ranked-candidates.png`](screenshots/03-ranked-candidates.png) | Full candidate list, labelled as a precomputed ranking, raw scores, no explanation paths. |
+| [`01-home.png`](screenshots/01-home.png) | Home page: plain-language intro, search box, example diseases with a ranking, the research-only notice. |
+| [`02-overview.png`](screenshots/02-overview.png) | Overview for breast neoplasm: ranking status and artifact, top candidates, top genes, evidence-source status. |
+| [`03-ranked-candidates.png`](screenshots/03-ranked-candidates.png) | Full candidate list, with raw scores, explanation-path counts and the context pane for the selected candidate. |
 | [`04-evidence-lookup.png`](screenshots/04-evidence-lookup.png) | Evidence lookup (PubMed, ClinicalTrials.gov, openFDA, DailyMed) with per-source status. |
-| [`05-compare.png`](screenshots/05-compare.png) | Compare view: two drugs side by side, bars from zero, "not looked up" shown explicitly. |
-| [`06-research-brief.png`](screenshots/06-research-brief.png) | Notebook with a saved hypothesis and the "Download research brief" button. |
-| [`07-not-ranked-overview.png`](screenshots/07-not-ranked-overview.png) | A disease with no ranking: honest explanation, did-you-mean chips, biology still shown. |
-| [`08-disease-biology.png`](screenshots/08-disease-biology.png) | Disease biology from Open Targets. |
-| [`09-target-scorecard.png`](screenshots/09-target-scorecard.png) | Target scorecard from Open Targets. |
+| [`05-compare.png`](screenshots/05-compare.png) | Compare matrix (Ranking / Biology / Live evidence / Research context), bars from zero, "Not looked up" and "Unavailable" shown explicitly. |
+| [`06-research-brief.png`](screenshots/06-research-brief.png) | Research brief preview with copy and Markdown download. |
+| [`07-not-ranked-overview.png`](screenshots/07-not-ranked-overview.png) | A disease with no ranking (psoriasis): honest explanation, biology still shown. |
+| [`08-disease-biology.png`](screenshots/08-disease-biology.png) | Disease biology: explanation-path chains from the candidate to the disease, plus Open Targets genes. |
+| [`09-target-scorecard.png`](screenshots/09-target-scorecard.png) | Target scorecard from Open Targets, linked to the selected candidate's paths. |
 | [`10-how-well-does-it-work.png`](screenshots/10-how-well-does-it-work.png) | About page: results and limits in plain language. |
+| [`11-provenance.png`](screenshots/11-provenance.png) | Provenance page: source experiment, candidate universe, serving mode, and fields "Not recorded" in the artifact. |
 
 Not captured: the Markdown file the brief button downloads (its structure is covered by unit tests).
 
@@ -51,7 +52,7 @@ video intro, a hallway conversation, the first 90 seconds of a longer demo.
 > This is a real ranking from a relational graph neural network I trained and
 > evaluated exactly once on a locked set of 100 held-out diseases -- it beats my
 > TransE baseline (Hits@10 0.062 vs 0.016), but it is still weak in absolute terms
-> and it is precomputed for five diseases, not live. [one real query -- disease
+> and it is precomputed for 105 diseases, not live. [one real query -- disease
 > biology or evidence lookup] That part is live, real data, right now.
 
 (Everything in the brackets is a stage direction; the numbers are from
@@ -93,7 +94,7 @@ steps 1-3 and 9 of it, compressed.
 > between them; and with 498 pairs I can't give a significance interval, because
 > I never saved TransE's per-disease results. The model's output is exported
 > through a serving layer so the API and UI read precomputed files, not a live
-> model -- five diseases today.
+> model -- 105 diseases today.
 
 ## GitHub project description
 

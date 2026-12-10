@@ -45,7 +45,7 @@ no real ranking exists.
   in the top 10 for about 6 in 100 held-out pairs).
 - No significance interval for R-GCN vs TransE (TransE's per-disease results were not saved), and the path
   baseline ranks a smaller candidate set, so no ranking against it is claimed.
-- Rankings are precomputed for 5 diseases, not live, and carry scores but no explanation paths.
+- Rankings are precomputed for 105 diseases, not live; 70 of the 105 bundles carry explanation paths, the rest scores only.
 - The time-travel test does not show that the R-GCN beats a popularity baseline (no evidence of a difference on
   50 diseases, nor on all 100), its hits are literature co-mentions and registered trials rather than demonstrated efficacy, and
   3.9% of pairs could not be looked up on ClinicalTrials.gov.

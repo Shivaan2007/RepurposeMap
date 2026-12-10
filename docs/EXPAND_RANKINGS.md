@@ -1,12 +1,12 @@
 # Widening the ranked-disease list from 5 to 105
 
-The app only shows a drug ranking for diseases that have a file in `data/serving/`. Today that is 5 diseases, none of which is in the 100-disease locked test. The 100 locked-test diseases have no file yet. The ranking numbers have to come from the trained model, so
+The app only shows a drug ranking for diseases that have a file in `data/serving/`. This was written when only 5 diseases had a file; the list has since been widened to 105 (the 100 locked-test diseases plus the earlier 5). The ranking numbers have to come from the trained model, so
 this step has to run on the machine that has the final R-GCN checkpoint and its export directory (where `rgcn-final` was
 trained and evaluated). It does not run on the web host.
 
 ## Run it
 
-From the repository root, on that machine, with the same paths you used for the first 5 diseases:
+From the repository root, on that machine, with the same paths you used for the first 5 diseases (historical):
 
 ```bash
 python ml/scripts/export_model_rankings.py \
