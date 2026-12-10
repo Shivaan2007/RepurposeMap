@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-export const VIEWS = ["home", "overview", "candidates", "biology", "targets", "evidence", "compare", "notebook", "about"] as const;
+export const VIEWS = ["home", "overview", "candidates", "biology", "targets", "evidence", "compare", "notebook", "brief", "system", "about"] as const;
 export type View = (typeof VIEWS)[number];
 
 function fromHash(): View {

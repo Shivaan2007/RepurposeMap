@@ -1,16 +1,13 @@
+import { PageHead } from "./ui.js";
+
 const REPO = "https://github.com/Shivaan2007/RepurposeMap";
 
-export function AboutView() {
+export function AboutView({ rankedCount }: { rankedCount: number }) {
   return (
-    <div className="view about-view">
-      <header className="view-header">
-        <div>
-          <h2>How well does this work?</h2>
-          <p className="lede">The plain version first, then the numbers. We would rather show you the limits than hide them.</p>
-        </div>
-      </header>
+    <div className="page about-view">
+      <PageHead eyebrow="About" title="How well does this work?" lede="The plain version first, then the numbers. We would rather show you the limits than hide them." />
 
-      <section className="ov-panel">
+      <section className="prose-section">
         <h3>What it is</h3>
         <p>
           A computer model learned from a large public map of biology (PrimeKG: about 8 million links between drugs, diseases, genes and more). For a disease it
@@ -18,7 +15,7 @@ export function AboutView() {
         </p>
       </section>
 
-      <section className="ov-panel">
+      <section className="prose-section">
         <h3>How we tested the model</h3>
         <p>
           We held back 100 diseases whose known treatments the model never saw during training, and tested it once, with the method written down before the
@@ -33,7 +30,7 @@ export function AboutView() {
         </p>
       </section>
 
-      <section className="ov-panel">
+      <section className="prose-section">
         <h3>A test against the future</h3>
         <p>
           We asked: for drugs the model ranked highly but that had no link to the disease in the data, did new papers or trials connecting them show up
@@ -49,17 +46,17 @@ export function AboutView() {
         </p>
       </section>
 
-      <section className="ov-panel">
+      <section className="prose-section">
         <h3>What this does not show</h3>
         <ul>
           <li>It does not show that any listed drug treats any disease.</li>
           <li>It does not show the model beats simply picking the most-studied drugs.</li>
-          <li>Rankings exist for only 5 diseases so far, and they are precomputed, not live.</li>
-          <li>No clinician has reviewed the output, and no drug-disease explanation paths are shown yet.</li>
+          <li>Rankings exist for {rankedCount > 0 ? rankedCount : "a limited set of"} diseases, and they are precomputed, not live.</li>
+          <li>No clinician has reviewed the output. Explanation paths are shown where the graph search found a route; many candidates have none, and many paths run through generic genes or symptoms.</li>
         </ul>
       </section>
 
-      <section className="ov-panel">
+      <section className="prose-section">
         <h3>Where the information comes from</h3>
         <ul>
           <li>Drug rankings: our own model on PrimeKG.</li>
@@ -75,7 +72,7 @@ export function AboutView() {
         </p>
       </section>
 
-      <section className="safety">
+      <section className="safety-note">
         <h3>Not medical advice</h3>
         <p>Do not start, stop or change a medicine because of anything on this site. Talk to a doctor or pharmacist.</p>
       </section>

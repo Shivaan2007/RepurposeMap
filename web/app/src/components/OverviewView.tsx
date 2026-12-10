@@ -1,245 +1,198 @@
 import { useEffect } from "react";
 import type { components } from "@repurposemap/api-client";
-import { RepurposeMapApiError } from "@repurposemap/api-client";
 
 import { apiClient } from "../api.js";
 import { useLookup } from "../hooks/useLookup.js";
 import type { View } from "../hooks/useHashView.js";
 import { fixed } from "../lib/format.js";
-import { suggest } from "../lib/suggest.js";
-import type { QueryState } from "./CandidatesView.js";
-import { SearchBox } from "./SearchBox.js";
-import { Notice, ScoreBar, Skeleton } from "./ui.js";
+import { freshness, snapshotDate } from "../lib/evidenceModel.js";
+import { scoreOf } from "../lib/types.js";
+import type { EvidenceMeta, QueryState, SelectedCandidate } from "../lib/types.js";
+import { EmptyState, Flag, PageHead, ScoreBar, Skeleton } from "./ui.js";
 
 type DiseaseBiologyResponse = components["schemas"]["DiseaseBiologyResponse"];
 
-function biologyError(error: unknown): string {
-  if (error instanceof RepurposeMapApiError && error.status === 404) {
-    return "The gene database did not recognise this name. Try a more common name for the condition.";
-  }
-  return "Could not reach the gene database. The server may still be waking up; try again in a minute.";
-}
-
-/** One page for one disease: the drug ranking if there is one, and the biology either way. */
-export function OverviewView({
-  disease,
-  state,
-  rankedNames,
-  busy,
-  onSearch,
-  onView,
-  onEvidence,
-  onOpenTarget,
-  onBrief,
-}: {
+interface OverviewProps {
   disease: string;
   state: QueryState;
-  rankedNames: string[];
-  busy: boolean;
-  onSearch: (name: string) => void;
+  examples: string[];
+  selected: SelectedCandidate | null;
+  evidence: EvidenceMeta | null;
+  onSearchOther: () => void;
+  onDisease: (name: string) => void;
   onView: (view: View) => void;
-  onEvidence: (drug: string) => void;
+  onSelectRank: (rank: number) => void;
   onOpenTarget: (gene: string) => void;
-  onBrief: () => void;
-}) {
-  const biology = useLookup<DiseaseBiologyResponse>("biology");
+}
+
+export function OverviewView({ disease, state, examples, selected, evidence, onSearchOther, onDisease, onView, onSelectRank, onOpenTarget }: OverviewProps) {
+  const { state: biology, key, run } = useLookup<DiseaseBiologyResponse>("biology");
 
   useEffect(() => {
     const name = disease.trim();
-    if (name.length === 0) return;
-    if (biology.key !== name.toLowerCase()) {
-      void biology.run(name.toLowerCase(), () => apiClient.lookupDiseaseBiology({ disease_name: name, max_targets: 10 }), biologyError);
-    }
+    if (name && key !== name.toLowerCase()) void run(name.toLowerCase(), () => apiClient.lookupDiseaseBiology({ disease_name: name, max_targets: 10 }), () => "Gene associations could not be loaded.");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [disease]);
 
-  if (disease.trim().length === 0) {
+  if (!disease) {
     return (
-      <div className="view">
-        <header className="view-header">
-          <div>
-            <h2>Overview</h2>
-            <p className="lede">Search a disease to see everything we have on it in one place.</p>
-          </div>
-        </header>
-        <SearchBox options={rankedNames} onSearch={onSearch} large />
-      </div>
-    );
-  }
-
-  return (
-    <div className="view">
-      <header className="view-header">
-        <div>
-          <h2>{disease}</h2>
-          <p className="lede">Everything we have for this disease on one page. Each part says where it comes from.</p>
-        </div>
-        <button type="button" className="btn" onClick={onBrief} title="Ranking, compared candidates, your notes and provenance, as one Markdown file">
-          Download research brief
-        </button>
-      </header>
-      <SearchBox initial={disease} options={rankedNames} busy={busy} onSearch={onSearch} />
-
-      <section className="ov-panel" aria-labelledby="ov-drugs">
-        <h3 id="ov-drugs">Existing drugs a model ranked for this disease</h3>
-        <Drugs state={state} disease={disease} rankedNames={rankedNames} onSearch={onSearch} onView={onView} onEvidence={onEvidence} />
-      </section>
-
-      <section className="ov-panel" aria-labelledby="ov-bio">
-        <h3 id="ov-bio">Genes linked to this disease</h3>
-        <Biology state={biology.state} onView={onView} onOpenTarget={onOpenTarget} />
-      </section>
-
-      <section className="ov-panel ov-how" aria-labelledby="ov-read">
-        <h3 id="ov-read">How to read this page</h3>
-        <ul>
-          <li>A drug's position is a model's guess based on what is already known about similar drugs and diseases. It is a starting point for researchers, not a result.</li>
-          <li>A gene being "linked" to a disease is a statistical association. It does not prove the gene causes the disease.</li>
-          <li>Open a drug to check live papers, trials and label warnings before drawing any conclusion.</li>
-        </ul>
-      </section>
-    </div>
-  );
-}
-
-function Drugs({
-  state,
-  disease,
-  rankedNames,
-  onSearch,
-  onView,
-  onEvidence,
-}: {
-  state: QueryState;
-  disease: string;
-  rankedNames: string[];
-  onSearch: (name: string) => void;
-  onView: (view: View) => void;
-  onEvidence: (drug: string) => void;
-}) {
-  if (state.phase === "idle" || state.phase === "loading") return <Skeleton rows={5} label="Loading the drug ranking" />;
-  if (state.phase === "error") {
-    return <Notice tone="bad">{state.message} The server may still be waking up; try again in a minute.</Notice>;
-  }
-
-  const result = state.result;
-  const candidates = result.candidates ?? [];
-
-  if (result.model_status === "not_available" || candidates.length === 0) {
-    const near = suggest(disease, rankedNames);
-    return (
-      <div className="ov-empty">
-        <p className="ov-empty-title">We have not ranked drugs for "{disease}" yet.</p>
-        <p>
-          The model's rankings are prepared in advance, one disease at a time, and only {rankedNames.length} are ready. We do not guess or make one up on
-          the spot. The gene information below is live and works for most diseases.
-        </p>
-        {near.length > 0 && (
-          <p>
-            Did you mean:{" "}
-            {near.map((name) => (
-              <button key={name} type="button" className="disease-chip" onClick={() => onSearch(name)}>
-                {name}
-              </button>
-            ))}
-          </p>
-        )}
-        {rankedNames.length > 0 && (
-          <div className="try">
-            <span className="try-label">Diseases that do have a ranking:</span>
-            <div className="chip-set">
-              {rankedNames.map((name) => (
-                <button key={name} type="button" className="disease-chip" onClick={() => onSearch(name)}>
+      <div className="page">
+        <PageHead eyebrow="Overview" title="Start with a disease" lede="Pick a disease to see its ranked drug candidates, the biology behind it, and live evidence, all in one workspace." />
+        <EmptyState
+          title="No disease selected"
+          actions={
+            <button type="button" className="button" onClick={onSearchOther}>
+              Search another disease
+            </button>
+          }
+        >
+          <p>Try an example disease:</p>
+          <ul className="example-row">
+            {examples.map((name) => (
+              <li key={name}>
+                <button type="button" className="button button-primary" onClick={() => onDisease(name)}>
                   {name}
                 </button>
-              ))}
-            </div>
-          </div>
-        )}
-        <p>
-          Know a drug you want to check for this disease?{" "}
-          <button type="button" className="link" onClick={() => onEvidence("")}>
-            Look up papers, trials and label warnings for a drug.
-          </button>
-        </p>
+              </li>
+            ))}
+          </ul>
+        </EmptyState>
       </div>
     );
   }
 
-  const top = candidates.slice(0, 5);
-  const scores = top.map((candidate) => (candidate.scores ?? [])[0]?.value ?? 0);
-  const max = Math.max(...scores, 0);
+  const ready = state.phase === "done" && state.result.model_status !== "not_available";
+  const candidates = state.phase === "done" ? (state.result.candidates ?? []) : [];
+  const withPaths = candidates.filter((candidate) => (candidate.explanation_paths ?? []).length > 0).length;
+  const maxScore = Math.max(0, ...candidates.map((candidate) => scoreOf(candidate) ?? 0));
+
   return (
-    <>
-      <ol className="ov-list">
-        {top.map((candidate, index) => {
-          const value = scores[index] ?? 0;
-          return (
-            <li key={candidate.drug_id}>
-              <span className="ov-rank">{index + 1}</span>
-              <span className="ov-name">{candidate.drug_name}</span>
-              <ScoreBar value={value} max={max} label={`${candidate.drug_name}: model score ${fixed(value)}`} />
-              <button type="button" className="btn btn-small" onClick={() => onEvidence(candidate.drug_name)}>
-                Check evidence
+    <div className="page">
+      <PageHead eyebrow="Overview" title={disease} lede="The state of this workspace: what the ranking offers, what the graph can explain, which evidence has been looked up, and where to go next." />
+
+      <div className="overview-grid">
+        <section className="panel" aria-labelledby="ov-rank">
+          <h2 className="panel-title" id="ov-rank">
+            Ranking
+          </h2>
+          {state.phase === "loading" && <Skeleton rows={5} label="Loading the ranking" />}
+          {state.phase === "error" && <p className="is-danger-text">The ranking could not be loaded.</p>}
+          {state.phase === "done" && !ready && (
+            <>
+              <p>
+                <Flag tone="caution">No ranking</Flag>
+              </p>
+              <p className="muted">No precomputed ranking exists for this disease, and none is made up. Biology and evidence still work.</p>
+            </>
+          )}
+          {ready && state.phase === "done" && (
+            <>
+              <p className="panel-facts">
+                <Flag tone="ok">Ranking available</Flag>
+                <span>{candidates.length} candidates</span>
+                <span>{withPaths} with graph paths</span>
+              </p>
+              <p className="meta-text">
+                <span className="mono">{state.result.ranking_method ?? "method not recorded"}</span> · serving: precomputed ranking{snapshotDate(state.result.generated_at) ? ` · snapshot ${snapshotDate(state.result.generated_at)}` : ""}.
+              </p>
+              <ol className="mini-table">
+                {candidates.slice(0, 5).map((candidate, index) => (
+                  <li key={candidate.drug_id}>
+                    <button type="button" className="mini-row" onClick={() => onSelectRank(index + 1)} aria-pressed={selected?.drugId === candidate.drug_id}>
+                      <span className="mono mini-rank">{index + 1}</span>
+                      <span className="mini-name">{candidate.drug_name}</span>
+                      <ScoreBar value={scoreOf(candidate) ?? 0} max={maxScore} label={`${candidate.drug_name}: raw score ${fixed(scoreOf(candidate))}`} />
+                      <span className="mono mini-score">{fixed(scoreOf(candidate))}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <button type="button" className="text-button" onClick={() => onView("candidates")}>
+                See all {candidates.length} candidates
               </button>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="axis-note">
-        Showing the top {top.length} of {candidates.length}. Bars start at zero and the scores are the model's own numbers, not chances of working. This is a
-        precomputed ranking, not a live prediction.
-      </p>
-      <p>
-        <button type="button" className="link" onClick={() => onView("candidates")}>
-          See all {candidates.length} with details and compare them
-        </button>
-      </p>
-    </>
-  );
-}
+            </>
+          )}
+        </section>
 
-function Biology({ state, onView, onOpenTarget }: { state: ReturnType<typeof useLookup<DiseaseBiologyResponse>>["state"]; onView: (view: View) => void; onOpenTarget: (gene: string) => void }) {
-  if (state.phase === "idle" || state.phase === "loading") return <Skeleton rows={5} label="Loading gene associations" />;
-  if (state.phase === "error") return <Notice tone="bad">{state.message}</Notice>;
+        <section className="panel" aria-labelledby="ov-bio">
+          <h2 className="panel-title" id="ov-bio">
+            Biology
+          </h2>
+          {biology.phase === "loading" && <Skeleton rows={5} label="Loading gene associations" />}
+          {biology.phase === "error" && <p className="muted">{biology.message}</p>}
+          {biology.phase === "done" && (
+            <>
+              <p className="panel-facts">
+                <span>{biology.result.module.total_associated_targets.toLocaleString()} associated genes</span>
+                <span className="meta-text">Open Targets, {freshness(biology.result.module.retrieved_at)}</span>
+              </p>
+              <ul className="mini-table">
+                {(biology.result.module.targets ?? []).slice(0, 5).map((target) => (
+                  <li key={target.ensembl_id}>
+                    <button type="button" className="mini-row" onClick={() => onOpenTarget(target.approved_symbol)} title={`Open target scorecard for ${target.approved_symbol}`}>
+                      <span className="mini-name mono">{target.approved_symbol}</span>
+                      <ScoreBar value={target.overall_score} max={1} label={`${target.approved_symbol} overall score ${fixed(target.overall_score)}`} tone="ink" />
+                      <span className="mono mini-score">{fixed(target.overall_score, 2)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className="text-button" onClick={() => onView("biology")}>
+                Open biology and all genes
+              </button>
+            </>
+          )}
+        </section>
 
-  const { module } = state.result;
-  const genes = [...(module.targets ?? [])].sort((a, b) => b.overall_score - a.overall_score).slice(0, 5);
+        <section className="panel" aria-labelledby="ov-sel">
+          <h2 className="panel-title" id="ov-sel">
+            Selected candidate
+          </h2>
+          {selected ? (
+            <>
+              <p className="panel-big">
+                <span className="mono">#{selected.rank}</span> {selected.drugName}
+              </p>
+              <p className="meta-text">{selected.pathCount > 0 ? `${selected.pathCount} graph paths to ${disease}` : "No explanation path recorded"}</p>
+              <div className="panel-actions">
+                <button type="button" className="button button-primary" onClick={() => onView("evidence")}>
+                  Look up evidence
+                </button>
+                <button type="button" className="button" onClick={() => onView("biology")}>
+                  See paths
+                </button>
+              </div>
+            </>
+          ) : (
+            <p className="muted">{ready ? "Choose a candidate from the ranking to follow it through biology, evidence and comparison." : "Candidates appear here once a ranking is available."}</p>
+          )}
+        </section>
 
-  if (genes.length === 0) {
-    return (
-      <Notice>
-        The gene database lists no genes for this exact name ("{module.disease_name}"). For narrow or rare conditions it usually records them under a broader
-        disease, so try a more general name.
-      </Notice>
-    );
-  }
-
-  return (
-    <>
-      <p className="prose">
-        Matched to <strong>{module.disease_name}</strong>. {module.total_associated_targets.toLocaleString()} genes are linked to it; these are the top {genes.length}.
-      </p>
-      <ol className="ov-list">
-        {genes.map((gene, index) => (
-          <li key={gene.ensembl_id}>
-            <span className="ov-rank">{index + 1}</span>
-            <span className="ov-name">
-              <span className="mono">{gene.approved_symbol}</span> <span className="muted">{gene.approved_name}</span>
-            </span>
-            <ScoreBar value={gene.overall_score} max={1} tone="ink" label={`${gene.approved_symbol}: association score ${fixed(gene.overall_score, 2)} out of 1`} />
-            <button type="button" className="btn btn-small" onClick={() => onOpenTarget(gene.approved_symbol)}>
-              Is it druggable?
-            </button>
-          </li>
-        ))}
-      </ol>
-      <p className="axis-note">Bars run from 0 to 1, as scored by Open Targets.</p>
-      <p>
-        <button type="button" className="link" onClick={() => onView("biology")}>
-          See more genes and pathways
-        </button>
-      </p>
-    </>
+        <section className="panel" aria-labelledby="ov-evidence">
+          <h2 className="panel-title" id="ov-evidence">
+            Evidence sources
+          </h2>
+          {evidence ? (
+            <>
+              <p className="panel-big">{evidence.drug}</p>
+              <ul className="pane-counts">
+                <li>
+                  <span className="mono">{evidence.pubmed}</span> papers
+                </li>
+                <li>
+                  <span className="mono">{evidence.trials}</span> trials
+                </li>
+                <li>
+                  <span className="mono">{evidence.labels}</span> labels
+                </li>
+              </ul>
+              <p className="meta-text">{evidence.failed.length > 0 ? `${evidence.failed.length} source(s) did not answer. ` : ""}{freshness(evidence.retrievedAt)}</p>
+            </>
+          ) : (
+            <p className="muted">PubMed, ClinicalTrials.gov, openFDA and DailyMed are queried live when you ask. Nothing has been looked up in this session.</p>
+          )}
+        </section>
+      </div>
+    </div>
   );
 }

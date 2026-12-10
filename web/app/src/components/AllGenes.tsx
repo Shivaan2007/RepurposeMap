@@ -30,12 +30,12 @@ export function AllGenes({ diseaseId, diseaseName, total, onOpenTarget }: { dise
 
   return (
     <section className="all-genes" aria-label={`All genes associated with ${diseaseName}`}>
-      <div className="list-head">
-        <h3>
+      <div className="all-genes-head">
+        <h3 className="subsection-title">
           All genes <span className="muted">{total.toLocaleString()} in Open Targets</span>
         </h3>
         {!opened && (
-          <button type="button" className="btn btn-primary" onClick={load}>
+          <button type="button" className="button button-primary" onClick={load}>
             Browse and search all {total.toLocaleString()} genes
           </button>
         )}
@@ -45,8 +45,8 @@ export function AllGenes({ diseaseId, diseaseName, total, onOpenTarget }: { dise
           {state.phase === "loading" && <Skeleton rows={6} label={`Loading ${total.toLocaleString()} genes from Open Targets. The first load can take up to a minute.`} />}
           {state.phase === "error" && (
             <>
-              <Notice tone="bad">{state.message}</Notice>
-              <button type="button" className="btn" onClick={load}>
+              <Notice tone="danger" title="Full gene list unavailable">{state.message}</Notice>
+              <button type="button" className="button" onClick={load}>
                 Try again
               </button>
             </>
@@ -108,11 +108,11 @@ function GeneTable({ result, onOpenTarget }: { result: DiseaseGenesResponse; onO
         </label>
       </div>
 
-      <p className="axis-note">
+      <p className="table-note">
         Showing <strong>{rows.length.toLocaleString()}</strong> of {list.genes?.length.toLocaleString()} genes.{" "}
         <button
           type="button"
-          className="link"
+          className="text-button"
           disabled={rows.length === 0}
           onClick={() => downloadText(`${slugify(list.disease_name, "genes")}.csv`, genesToCsv(rows), "text/csv")}
         >
@@ -124,10 +124,10 @@ function GeneTable({ result, onOpenTarget }: { result: DiseaseGenesResponse; onO
         <Notice>No gene matches. Try a shorter search, or lower the minimum score.</Notice>
       ) : (
         <div className="gene-table-wrap">
-          <table className="gene-table">
+          <table className="data-table gene-table">
             <thead>
               <tr>
-                <th scope="col">#</th>
+                <th scope="col" className="col-rank">#</th>
                 <th scope="col">Gene</th>
                 <th scope="col">Name</th>
                 <th scope="col">Overall score</th>
@@ -137,26 +137,26 @@ function GeneTable({ result, onOpenTarget }: { result: DiseaseGenesResponse; onO
             <tbody>
               {visible.map(({ gene, rank }) => (
                 <tr key={gene.ensembl_id}>
-                  <td className="mono muted">{rank.toLocaleString()}</td>
+                  <td className="mono col-rank">{rank.toLocaleString()}</td>
                   <td>
-                    <button type="button" className="link gene-symbol" title={`Open target scorecard for ${gene.approved_symbol}`} onClick={() => onOpenTarget(gene.approved_symbol)}>
+                    <button type="button" className="row-select" title={`Open target scorecard for ${gene.approved_symbol}`} onClick={() => onOpenTarget(gene.approved_symbol)}>
                       {gene.approved_symbol}
                     </button>
                   </td>
-                  <td className="gene-name">{gene.approved_name}</td>
+                  <td>{gene.approved_name}</td>
                   <td>
-                    <span className="gene-bar-line">
+                    <span className="cell-bar">
                       <ScoreBar value={gene.overall_score} max={1} label={`${gene.approved_symbol} overall score ${fixed(gene.overall_score)}`} tone="ink" />
-                      <span className="gene-val">{fixed(gene.overall_score, 2)}</span>
+                      <span className="mono">{fixed(gene.overall_score, 2)}</span>
                     </span>
                   </td>
                   <td>
                     {gene.genetic_association_score == null ? (
-                      <span className="gene-val muted">none</span>
+                      <span className="muted">None</span>
                     ) : (
-                      <span className="gene-bar-line">
+                      <span className="cell-bar">
                         <ScoreBar value={gene.genetic_association_score} max={1} label={`${gene.approved_symbol} genetic association ${fixed(gene.genetic_association_score)}`} />
-                        <span className="gene-val">{fixed(gene.genetic_association_score, 2)}</span>
+                        <span className="mono">{fixed(gene.genetic_association_score, 2)}</span>
                       </span>
                     )}
                   </td>
@@ -169,13 +169,13 @@ function GeneTable({ result, onOpenTarget }: { result: DiseaseGenesResponse; onO
 
       {pages > 1 && (
         <nav className="pager" aria-label="Gene list pages">
-          <button type="button" className="btn" disabled={safePage === 0} onClick={() => goToPage(safePage - 1)}>
+          <button type="button" className="button" disabled={safePage === 0} onClick={() => goToPage(safePage - 1)}>
             Previous
           </button>
           <span>
             Page {safePage + 1} of {pages.toLocaleString()}
           </span>
-          <button type="button" className="btn" disabled={safePage >= pages - 1} onClick={() => goToPage(safePage + 1)}>
+          <button type="button" className="button" disabled={safePage >= pages - 1} onClick={() => goToPage(safePage + 1)}>
             Next
           </button>
         </nav>

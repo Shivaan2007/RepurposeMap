@@ -1045,9 +1045,63 @@
         "title": "PubMedEvidence",
         "type": "object"
       },
+      "RankingArtifact": {
+        "description": "Where a precomputed ranking came from, copied from the serving bundle's\nown provenance. Every field is ``None`` when the artifact does not record\nit -- never guessed. ``source_commit`` is ``None`` for bundles exported\nwhere git was unreadable.",
+        "properties": {
+          "candidate_universe_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "number of drugs the ranking was computed over, if recorded",
+            "title": "Candidate Universe Size"
+          },
+          "source_commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "git commit the ranking code ran at, if recorded",
+            "title": "Source Commit"
+          },
+          "source_experiment_file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "experiment record under ml/experiments/ that the ranking's checkpoint came from",
+            "title": "Source Experiment File"
+          }
+        },
+        "title": "RankingArtifact",
+        "type": "object"
+      },
       "RankingResponse": {
         "description": "The candidate-ranking response shape. ``model_status`` is\n``\"ready\"`` only when a precomputed serving bundle\n(``repurposemap.serving``) exists for the requested disease --\nnever a live model inference result today, and never silently\nsubstituted with a mock or random ranking otherwise.\n\n``serving_mode`` makes the provenance of a ``\"ready\"`` response\nexplicit: ``\"precomputed\"`` means every candidate here came from an\non-disk ``CandidateRankingBundle`` exported by\n``repurposemap.serving.export_rankings`` from an already-approved\nranking output, not from inference run during this request.",
         "properties": {
+          "artifact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RankingArtifact"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "provenance of the precomputed ranking bundle -- set only when serving_mode is 'precomputed'"
+          },
           "candidate_universe": {
             "anyOf": [
               {

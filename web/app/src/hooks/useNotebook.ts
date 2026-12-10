@@ -29,6 +29,10 @@ export interface HypothesisEntry {
   status: HypothesisStatus;
   notes: string;
   createdAt: string;
+  /** Optional: older saved entries do not have these. */
+  rationale?: string;
+  limitations?: string;
+  followUp?: string;
 }
 
 function loadEntries(): HypothesisEntry[] {

@@ -3,12 +3,21 @@ import type { FormEvent } from "react";
 
 import { STATUS_LABEL, STATUS_ORDER } from "../hooks/useNotebook.js";
 import type { HypothesisEntry, HypothesisStatus, Notebook } from "../hooks/useNotebook.js";
-import { Notice, ViewHeader } from "./ui.js";
+import type { View } from "../hooks/useHashView.js";
+import { EmptyState, Flag, PageHead } from "./ui.js";
 
-export function NotebookView({ notebook, workspaceDisease, onBrief }: { notebook: Notebook; workspaceDisease: string; onBrief: () => void }) {
+const FIELDS: { key: "rationale" | "notes" | "limitations" | "followUp"; label: string; placeholder: string }[] = [
+  { key: "rationale", label: "Rationale", placeholder: "Why this candidate is worth a closer look." },
+  { key: "notes", label: "Evidence notes", placeholder: "What you found in the papers, trials and labels." },
+  { key: "limitations", label: "Limitations", placeholder: "What weakens the case." },
+  { key: "followUp", label: "Follow-up questions", placeholder: "What you would check next." },
+];
+
+export function NotebookView({ notebook, workspaceDisease, onView }: { notebook: Notebook; workspaceDisease: string; onView: (view: View) => void }) {
   const [drug, setDrug] = useState("");
   const [disease, setDisease] = useState(workspaceDisease);
   const [message, setMessage] = useState<string | null>(null);
+  const [filter, setFilter] = useState<"all" | HypothesisStatus>("all");
 
   function add(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -18,21 +27,22 @@ export function NotebookView({ notebook, workspaceDisease, onBrief }: { notebook
     if (outcome === "added") setDrug("");
   }
 
-  const grouped = STATUS_ORDER.map((status) => ({ status, items: notebook.entries.filter((entry) => entry.status === status) }));
+  const shown = notebook.entries.filter((entry) => filter === "all" || entry.status === filter);
 
   return (
-    <div className="view">
-      <ViewHeader
-        title="Notebook"
-        lede="Keep track of hypotheses while you review them, with a stage and your own notes. Stored only in this browser. It is not on a server, it is lost if this browser's site data is cleared, and it is not shared with any other device or person."
-      >
-        {workspaceDisease ? (
-          <button type="button" className="btn" onClick={onBrief} title="Ranking, compared candidates, your notes and provenance for the current disease, as one Markdown file">
-            Download research brief
+    <div className="page">
+      <PageHead
+        eyebrow="Notebook"
+        title="Research notebook"
+        lede="Track the hypotheses you are reviewing. Entries are stored only in this browser: not on a server, not shared, and lost if this browser's site data is cleared."
+        actions={
+          <button type="button" className="button" onClick={() => onView("brief")}>
+            Open research brief
           </button>
-        ) : null}
-      </ViewHeader>
-      <form className="inline-form two-fields" onSubmit={add}>
+        }
+      />
+
+      <form className="lookup-form lookup-form-wide" onSubmit={add}>
         <div className="field">
           <label htmlFor="notebook-drug-input">Drug</label>
           <input id="notebook-drug-input" type="text" value={drug} onChange={(event) => setDrug(event.target.value)} placeholder="e.g. sildenafil" autoComplete="off" />
@@ -41,7 +51,7 @@ export function NotebookView({ notebook, workspaceDisease, onBrief }: { notebook
           <label htmlFor="notebook-disease-input">Disease or condition</label>
           <input id="notebook-disease-input" type="text" value={disease} onChange={(event) => setDisease(event.target.value)} placeholder="e.g. pulmonary arterial hypertension" autoComplete="off" />
         </div>
-        <button type="submit" className="btn btn-primary" disabled={drug.trim().length === 0 || disease.trim().length === 0}>
+        <button type="submit" className="button button-primary" disabled={drug.trim().length === 0 || disease.trim().length === 0}>
           Save hypothesis
         </button>
       </form>
@@ -50,62 +60,73 @@ export function NotebookView({ notebook, workspaceDisease, onBrief }: { notebook
       </p>
 
       {notebook.entries.length === 0 ? (
-        <Notice>No hypotheses saved yet. Save one from a candidate, or add one above.</Notice>
+        <EmptyState title="No hypotheses saved yet">
+          <p>Save a candidate from the selected-candidate panel, or add one above. Each entry has a stage and room for your rationale, evidence notes, limitations and follow-up questions.</p>
+        </EmptyState>
       ) : (
-        <div className="board">
-          {grouped.map(({ status, items }) => (
-            <section key={status} className="board-col" aria-label={STATUS_LABEL[status]}>
-              <h3>
-                {STATUS_LABEL[status]} <span className="tab-count">{items.length}</span>
-              </h3>
-              {items.length === 0 ? <p className="muted board-empty">Nothing here.</p> : null}
-              <ul>
-                {items.map((entry) => (
-                  <Entry key={entry.id} entry={entry} notebook={notebook} />
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <>
+          <div className="segmented" role="group" aria-label="Filter by stage">
+            <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
+              All ({notebook.entries.length})
+            </button>
+            {STATUS_ORDER.map((status) => (
+              <button key={status} type="button" aria-pressed={filter === status} onClick={() => setFilter(status)}>
+                {STATUS_LABEL[status]} ({notebook.entries.filter((entry) => entry.status === status).length})
+              </button>
+            ))}
+          </div>
+          <ul className="entry-list">
+            {shown.map((entry) => (
+              <Entry key={entry.id} entry={entry} notebook={notebook} />
+            ))}
+          </ul>
+        </>
       )}
     </div>
   );
 }
 
 function Entry({ entry, notebook }: { entry: HypothesisEntry; notebook: Notebook }) {
+  const filled = FIELDS.filter((field) => (entry[field.key] ?? "").trim().length > 0).length;
   return (
     <li className="entry">
-      <p className="entry-title">
-        <strong>{entry.drugName}</strong>
-        <span className="entry-arrow" aria-hidden="true">
-          &rarr;
-        </span>
-        <span className="sr-only"> for </span>
-        {entry.diseaseName}
-      </p>
-      <div className="segmented segmented-wrap" role="group" aria-label={`Stage for ${entry.drugName}`}>
-        {STATUS_ORDER.map((status: HypothesisStatus) => (
-          <button key={status} type="button" aria-pressed={entry.status === status} onClick={() => notebook.update(entry.id, { status })}>
-            {STATUS_LABEL[status]}
-          </button>
-        ))}
-      </div>
-      <label className="sr-only" htmlFor={`notes-${entry.id}`}>
-        Notes for {entry.drugName}
-      </label>
-      <textarea
-        id={`notes-${entry.id}`}
-        value={entry.notes}
-        onChange={(event) => notebook.update(entry.id, { notes: event.target.value })}
-        rows={3}
-        placeholder="Your own research notes. Never shown anywhere else."
-      />
-      <div className="entry-foot">
-        <span className="muted">{entry.createdAt.slice(0, 10)}</span>
-        <button type="button" className="link" onClick={() => notebook.remove(entry.id)}>
-          Remove
-        </button>
-      </div>
+      <details open={filled === 0}>
+        <summary>
+          <span className="entry-title">
+            <strong>{entry.drugName}</strong>
+            <span className="entry-for"> for </span>
+            {entry.diseaseName}
+          </span>
+          <Flag tone={entry.status === "dropped" ? "neutral" : "accent"}>{STATUS_LABEL[entry.status]}</Flag>
+          <span className="meta-text">{filled}/{FIELDS.length} notes</span>
+        </summary>
+        <div className="entry-body">
+          <div className="field">
+            <label htmlFor={`stage-${entry.id}`}>Stage</label>
+            <select id={`stage-${entry.id}`} value={entry.status} onChange={(event) => notebook.update(entry.id, { status: event.target.value as HypothesisStatus })}>
+              {STATUS_ORDER.map((status) => (
+                <option key={status} value={status}>
+                  {STATUS_LABEL[status]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="entry-fields">
+            {FIELDS.map((field) => (
+              <div className="field" key={field.key}>
+                <label htmlFor={`${field.key}-${entry.id}`}>{field.label}</label>
+                <textarea id={`${field.key}-${entry.id}`} rows={3} value={entry[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => notebook.update(entry.id, { [field.key]: event.target.value })} />
+              </div>
+            ))}
+          </div>
+          <div className="entry-foot">
+            <span className="meta-text">Saved {entry.createdAt.slice(0, 10)}</span>
+            <button type="button" className="text-button is-danger-text" onClick={() => notebook.remove(entry.id)}>
+              Remove entry
+            </button>
+          </div>
+        </div>
+      </details>
     </li>
   );
 }

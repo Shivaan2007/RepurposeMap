@@ -28,6 +28,7 @@ from repurposemap.api.schemas import (
     DiseaseQuery,
     ExplanationPath,
     ExplanationStep,
+    RankingArtifact,
     RankingResponse,
     SupportedDiseasesResponse,
     SupportedDiseaseSummary,
@@ -116,4 +117,9 @@ def rank_candidates(query: DiseaseQuery) -> RankingResponse:
         candidate_universe=bundle.candidate_universe.description,
         generated_at=bundle.generated_at,
         provenance=None,
+        artifact=RankingArtifact(
+            source_experiment_file=bundle.provenance.source_experiment_file,
+            source_commit=bundle.provenance.source_commit,
+            candidate_universe_size=bundle.candidate_universe.size,
+        ),
     )

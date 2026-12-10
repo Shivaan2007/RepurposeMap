@@ -6,7 +6,8 @@ import { RepurposeMapApiError } from "@repurposemap/api-client";
 import { apiClient } from "../api.js";
 import { useLookup } from "../hooks/useLookup.js";
 import { fixed } from "../lib/format.js";
-import { DivergingBar, Notice, ScoreBar, Skeleton, ViewHeader } from "./ui.js";
+import { freshness } from "../lib/evidenceModel.js";
+import { DivergingBar, EmptyState, Flag, Notice, PageHead, ScoreBar, Section, Skeleton, describeLookupFailure } from "./ui.js";
 
 type TargetScorecardResponse = components["schemas"]["TargetScorecardResponse"];
 
@@ -24,10 +25,10 @@ const MODALITY_NAME: Record<string, string> = {
 
 function describeError(error: unknown): string {
   if (error instanceof RepurposeMapApiError && error.status === 404) return "Open Targets found no matching gene.";
-  return "Could not reach the target-scorecard API.";
+  return describeLookupFailure(error, "target scorecard");
 }
 
-export function TargetsView({ request }: { request: TargetRequest | null }) {
+export function TargetsView({ request, pathGenes, candidateName }: { request: TargetRequest | null; pathGenes: string[]; candidateName: string | null }) {
   const [draft, setDraft] = useState(request?.gene ?? "");
   const { state, key, run } = useLookup<TargetScorecardResponse>("target");
 
@@ -50,29 +51,49 @@ export function TargetsView({ request }: { request: TargetRequest | null }) {
   }
 
   return (
-    <div className="view">
-      <ViewHeader
+    <div className="page">
+      <PageHead
+        eyebrow="Targets"
         title="Target scorecard"
-        lede="Which proteins are worth hitting? Tractability, Open Targets' own prioritisation factors, and the tissues where a gene is most highly expressed. There is no disease context here."
+        lede="Is a gene a workable target? Tractability, Open Targets' own prioritisation factors and where the gene is most expressed. There is no disease context on this page."
       />
-      <form className="inline-form" onSubmit={submit}>
-        <label htmlFor="scorecard-gene-input">Gene symbol</label>
-        <input id="scorecard-gene-input" type="text" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="e.g. BMPR2" autoComplete="off" />
-        <button type="submit" className="btn btn-primary" disabled={state.phase === "loading" || draft.trim().length === 0}>
-          Look up
+      <form className="lookup-form" onSubmit={submit}>
+        <div className="field">
+          <label htmlFor="scorecard-gene-input">Gene symbol</label>
+          <input id="scorecard-gene-input" type="text" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="e.g. BMPR2" autoComplete="off" />
+        </div>
+        <button type="submit" className="button button-primary" disabled={state.phase === "loading" || draft.trim().length === 0}>
+          {state.phase === "loading" ? "Looking up" : "Look up"}
         </button>
       </form>
+      {pathGenes.length > 0 && (
+        <p className="section-note">
+          Genes on {candidateName ? `${candidateName}'s` : "the selected candidate's"} explanation paths:{" "}
+          {pathGenes.slice(0, 10).map((gene, index) => (
+            <span key={gene}>
+              {index > 0 ? ", " : ""}
+              <button type="button" className="entity-link" onClick={() => lookup(gene)}>
+                {gene}
+              </button>
+            </span>
+          ))}
+        </p>
+      )}
       <div aria-live="polite">
-        {state.phase === "idle" && <Notice>Type a gene symbol, or open one from the Biology view by clicking a gene.</Notice>}
+        {state.phase === "idle" && (
+          <EmptyState title="No gene selected">
+            <p>Type a gene symbol above, or open a gene from the Biology page, or from a candidate's explanation paths.</p>
+          </EmptyState>
+        )}
         {state.phase === "loading" && <Skeleton rows={8} label="Querying Open Targets" />}
-        {state.phase === "error" && <Notice tone="bad">{state.message}</Notice>}
-        {state.phase === "done" && <Result result={state.result} />}
+        {state.phase === "error" && <Notice tone="danger" title="Target scorecard unavailable">{state.message}</Notice>}
+        {state.phase === "done" && <Result result={state.result} onPath={pathGenes.some((gene) => gene.toLowerCase() === state.result.scorecard.approved_symbol.toLowerCase())} candidateName={candidateName} />}
       </div>
     </div>
   );
 }
 
-function Result({ result }: { result: TargetScorecardResponse }) {
+function Result({ result, onPath, candidateName }: { result: TargetScorecardResponse; onPath: boolean; candidateName: string | null }) {
   const { scorecard, resolved_from: resolvedFrom } = result;
   const [order, setOrder] = useState<"value" | "name">("value");
   const tractability = scorecard.tractability ?? [];
@@ -89,32 +110,47 @@ function Result({ result }: { result: TargetScorecardResponse }) {
 
   return (
     <>
-      <div className="gene-title">
-        <span className="gene-title-symbol">{scorecard.approved_symbol}</span>
-        <span className="gene-title-name">{scorecard.approved_name}</span>
-      </div>
-      <p className="provenance">
-        Resolved to <strong>{scorecard.approved_symbol}</strong> <span className="mono">{scorecard.ensembl_id}</span>
-        {resolvedFrom && resolvedFrom.length > 1 ? `. ${resolvedFrom.length} other candidates were considered.` : "."}
-      </p>
+      <header className="entity-head">
+        <div>
+          <h2 className="entity-symbol">{scorecard.approved_symbol}</h2>
+          <p className="entity-name">{scorecard.approved_name}</p>
+        </div>
+        <dl className="entity-ids">
+          <div>
+            <dt>Ensembl ID</dt>
+            <dd className="mono">{scorecard.ensembl_id}</dd>
+          </div>
+          <div>
+            <dt>Source</dt>
+            <dd>Open Targets Platform</dd>
+          </div>
+          <div>
+            <dt>Retrieved</dt>
+            <dd>{freshness(scorecard.retrieved_at) ?? "Not recorded"}</dd>
+          </div>
+        </dl>
+      </header>
+      {resolvedFrom && resolvedFrom.length > 1 ? <p className="provenance-line">Matched from {resolvedFrom.length} candidate genes; showing the best match.</p> : null}
+      {onPath && (
+        <p className="section-note">
+          <Flag tone="accent">Linked to candidate</Flag> This gene sits on an explanation path for {candidateName ?? "the selected candidate"}. That is graph connectivity, not evidence the drug acts on it.
+        </p>
+      )}
 
-      <section className="block">
-        <h3>Tractability</h3>
+      <Section title="Tractability" id="tractability-heading">
         {tractability.length === 0 ? (
           <Notice>No tractability criteria were reported.</Notice>
         ) : (
           <>
-            <p className="axis-note">{anyMet ? "A filled dot means the criterion is met." : "No tractability criterion is met for this gene."}</p>
-            <div className="matrix-wrap">
-              <table className="matrix">
+            <p className="table-note">{anyMet ? "A filled dot means the criterion is met." : "No tractability criterion is met for this gene."}</p>
+            <div className="table-wrap">
+              <table className="data-table matrix-table">
                 <thead>
                   <tr>
-                    <th scope="col">
-                      <span className="sr-only">Criterion</span>
-                    </th>
+                    <th scope="col">Criterion</th>
                     {modalities.map((modality) => (
                       <th key={modality} scope="col" title={MODALITY_NAME[modality] ?? modality}>
-                        {modality}
+                        {MODALITY_NAME[modality] ?? modality}
                       </th>
                     ))}
                   </tr>
@@ -128,7 +164,7 @@ function Result({ result }: { result: TargetScorecardResponse }) {
                         return (
                           <td key={modality}>
                             {value === undefined ? (
-                              <span className="cell-none" aria-label="not applicable">
+                              <span className="muted" aria-label="not applicable">
                                 -
                               </span>
                             ) : (
@@ -142,16 +178,14 @@ function Result({ result }: { result: TargetScorecardResponse }) {
                 </tbody>
               </table>
             </div>
-            <p className="legend">
-              {modalities.map((modality) => `${modality} = ${MODALITY_NAME[modality] ?? modality}`).join(". ")}.
-            </p>
           </>
         )}
-      </section>
+      </Section>
 
-      <section className="block">
-        <div className="list-head">
-          <h3>Prioritisation factors</h3>
+      <Section
+        title="Prioritisation factors"
+        id="factors-heading"
+        aside={
           <div className="segmented" role="group" aria-label="Order factors by">
             <button type="button" aria-pressed={order === "value"} onClick={() => setOrder("value")}>
               By value
@@ -160,46 +194,44 @@ function Result({ result }: { result: TargetScorecardResponse }) {
               By name
             </button>
           </div>
-        </div>
+        }
+      >
         {factors.length === 0 ? (
           <Notice>No prioritisation factors were reported.</Notice>
         ) : (
           <>
-            <p className="axis-note">Each factor is reported on a scale from -1 to +1. The bar grows left of the centre line for negative values.</p>
+            <p className="table-note">Each factor is on a scale from -1 to +1; negative values grow left of the centre line.</p>
             <ul className="factor-list">
-              {factors.map(([name, value], index) => (
-                <li key={name} style={{ ["--i" as string]: index }}>
+              {factors.map(([name, value]) => (
+                <li key={name}>
                   <span className="factor-name">{name}</span>
                   <DivergingBar value={value} label={`${name}: ${fixed(value)}`} />
-                  <span className="factor-val">{fixed(value, 2)}</span>
+                  <span className="mono factor-val">{fixed(value, 2)}</span>
                 </li>
               ))}
             </ul>
           </>
         )}
-      </section>
+      </Section>
 
-      <section className="block">
-        <h3>Highest-expressing tissues</h3>
+      <Section title="Highest-expressing tissues" id="tissues-heading">
         {tissues.length === 0 ? (
-          <Notice>No tissue expression data.</Notice>
+          <Notice>No tissue expression data was reported.</Notice>
         ) : (
           <>
-            <p className="axis-note">
-              Bars start at zero{unit ? `. Unit: ${unit}` : ""}. The same tissue can appear more than once: these are separate records as reported.
-            </p>
+            <p className="table-note">Bars start at zero{unit ? `. Unit: ${unit}` : ""}. The same tissue can appear more than once: these are separate records as reported.</p>
             <ul className="factor-list">
               {tissues.map((tissue, index) => (
-                <li key={`${tissue.tissue}-${index}`} style={{ ["--i" as string]: index }}>
+                <li key={`${tissue.tissue}-${index}`}>
                   <span className="factor-name">{tissue.tissue}</span>
                   <ScoreBar value={tissue.median ?? 0} max={tissueMax} label={`${tissue.tissue}: ${fixed(tissue.median, 1)}`} tone="ink" />
-                  <span className="factor-val">{tissue.median === null || tissue.median === undefined ? "n/a" : tissue.median.toFixed(1)}</span>
+                  <span className="mono factor-val">{tissue.median === null || tissue.median === undefined ? "n/a" : tissue.median.toFixed(1)}</span>
                 </li>
               ))}
             </ul>
           </>
         )}
-      </section>
+      </Section>
       <p className="disclaimer">{result.disclaimer}</p>
     </>
   );

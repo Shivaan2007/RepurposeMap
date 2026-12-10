@@ -1,0 +1,111 @@
+/* RepurposeMap design tokens. One accent (orange) for active context, selected navigation, primary actions and focus.
+   Green, amber and red carry meaning only: ok/available, caution/incomplete, danger/real safety or error significance. */
+:root {
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-ui: "Source Sans 3", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --bg: #f4f1ea;
+  --surface: #faf8f3;
+  --raised: #ffffff;
+  --sunken: #ece8de;
+  --ink: #1d2328;
+  --ink-2: #4b545c;
+  --ink-3: #6c757d;
+  --rule: #e2ddd0;
+  --rule-strong: #c9c2b2;
+  --track: #e4dfd2;
+
+  --accent: #bf4310;
+  --accent-ink: #9a3508;
+  --accent-wash: #f8e9df;
+  --on-accent: #ffffff;
+
+  --ok: #1d7648;
+  --ok-wash: #e3f1e8;
+  --caution: #94580a;
+  --caution-wash: #f8ecd2;
+  --danger: #b0261e;
+  --danger-wash: #f8e1de;
+
+  --src-pubmed: #3b6ea5;
+  --src-trials: #6b5aa6;
+  --src-label: #8a6d1f;
+
+  --focus: #1f5fbf;
+  --shadow: 0 8px 28px rgba(29, 35, 40, 0.14);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius-s: 2px;
+  --radius: 4px;
+  --radius-l: 6px;
+
+  --nav-w: 15.5rem;
+  --pane-w: 22rem;
+  --content-max: 76rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181c;
+    --surface: #191e23;
+    --raised: #1f252b;
+    --sunken: #101417;
+    --ink: #e9e6de;
+    --ink-2: #b4b9bd;
+    --ink-3: #8c949a;
+    --rule: #2a3137;
+    --rule-strong: #3a434a;
+    --track: #2b333a;
+    --accent: #ff8148;
+    --accent-ink: #ff9a6b;
+    --accent-wash: #33231b;
+    --on-accent: #1a1006;
+    --ok: #52c488;
+    --ok-wash: #172a21;
+    --caution: #e0a64a;
+    --caution-wash: #2e2514;
+    --danger: #ff7b72;
+    --danger-wash: #35191a;
+    --src-pubmed: #7fb0e6;
+    --src-trials: #aa9be6;
+    --src-label: #d1b55e;
+    --focus: #7db3ff;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14181c;
+  --surface: #191e23;
+  --raised: #1f252b;
+  --sunken: #101417;
+  --ink: #e9e6de;
+  --ink-2: #b4b9bd;
+  --ink-3: #8c949a;
+  --rule: #2a3137;
+  --rule-strong: #3a434a;
+  --track: #2b333a;
+  --accent: #ff8148;
+  --accent-ink: #ff9a6b;
+  --accent-wash: #33231b;
+  --on-accent: #1a1006;
+  --ok: #52c488;
+  --ok-wash: #172a21;
+  --caution: #e0a64a;
+  --caution-wash: #2e2514;
+  --danger: #ff7b72;
+  --danger-wash: #35191a;
+  --src-pubmed: #7fb0e6;
+  --src-trials: #aa9be6;
+  --src-label: #d1b55e;
+  --focus: #7db3ff;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
