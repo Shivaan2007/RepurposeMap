@@ -20,7 +20,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
         <h1>Something went wrong on this page.</h1>
         <p>Nothing you did caused this, and no data was lost. Reload to try again.</p>
         <p>
-          <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
+          <button type="button" className="button button-primary" onClick={() => window.location.reload()}>
             Reload
           </button>{" "}
           <a href="#/home" onClick={() => window.location.reload()}>

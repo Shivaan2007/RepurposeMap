@@ -48,7 +48,7 @@ export function SearchBox({
           <option key={name} value={name} />
         ))}
       </datalist>
-      <button type="submit" className="btn btn-primary" disabled={busy || draft.trim().length === 0}>
+      <button type="submit" className="button button-primary" disabled={busy || draft.trim().length === 0}>
         Search
       </button>
     </form>

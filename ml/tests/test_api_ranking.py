@@ -95,6 +95,13 @@ def test_rank_by_disease_name_returns_the_precomputed_bundle(serving_dir):
     assert len(body["candidates"]) == 1
     assert body["candidates"][0]["drug_name"] == "demo drug one"
     assert body["candidates"][0]["explanation_paths"][0]["path_score"] == 0.7
+    # The bundle's own provenance is passed through; fields it does not record stay null.
+    assert body["artifact"] == {"source_experiment_file": None, "source_commit": None, "candidate_universe_size": 1}
+
+
+def test_rank_not_available_has_no_artifact_provenance():
+    body = client.post("/api/v1/rank", json={"disease_name": "an unseeded disease", "top_k": 5}).json()
+    assert body["artifact"] is None
 
 
 def test_rank_by_disease_name_is_case_insensitive_exact_match(serving_dir):

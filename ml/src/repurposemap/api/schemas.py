@@ -176,6 +176,17 @@ class CandidateDrug(BaseModel):
     safety_flags: list[SafetyFlag] = Field(default_factory=list)
 
 
+class RankingArtifact(BaseModel):
+    """Where a precomputed ranking came from, copied from the serving bundle's
+    own provenance. Every field is ``None`` when the artifact does not record
+    it -- never guessed. ``source_commit`` is ``None`` for bundles exported
+    where git was unreadable."""
+
+    source_experiment_file: str | None = Field(default=None, description="experiment record under ml/experiments/ that the ranking's checkpoint came from")
+    source_commit: str | None = Field(default=None, description="git commit the ranking code ran at, if recorded")
+    candidate_universe_size: int | None = Field(default=None, description="number of drugs the ranking was computed over, if recorded")
+
+
 class RankingResponse(BaseModel):
     """The candidate-ranking response shape. ``model_status`` is
     ``"ready"`` only when a precomputed serving bundle
@@ -197,6 +208,7 @@ class RankingResponse(BaseModel):
     candidate_universe: str | None = Field(default=None, description="what set of drugs the ranking was computed over -- set only when serving_mode is 'precomputed'")
     generated_at: str | None = Field(default=None, description="when the precomputed bundle was generated -- set only when serving_mode is 'precomputed'")
     provenance: Provenance | None = None
+    artifact: RankingArtifact | None = Field(default=None, description="provenance of the precomputed ranking bundle -- set only when serving_mode is 'precomputed'")
     disclaimer: str = "Research hypothesis ranking. Not a treatment recommendation."
 
 

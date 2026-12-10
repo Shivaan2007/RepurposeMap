@@ -660,6 +660,30 @@ export interface components {
             url?: string | null;
         };
         /**
+         * RankingArtifact
+         * @description Where a precomputed ranking came from, copied from the serving bundle's
+         *     own provenance. Every field is ``None`` when the artifact does not record
+         *     it -- never guessed. ``source_commit`` is ``None`` for bundles exported
+         *     where git was unreadable.
+         */
+        RankingArtifact: {
+            /**
+             * Candidate Universe Size
+             * @description number of drugs the ranking was computed over, if recorded
+             */
+            candidate_universe_size?: number | null;
+            /**
+             * Source Commit
+             * @description git commit the ranking code ran at, if recorded
+             */
+            source_commit?: string | null;
+            /**
+             * Source Experiment File
+             * @description experiment record under ml/experiments/ that the ranking's checkpoint came from
+             */
+            source_experiment_file?: string | null;
+        };
+        /**
          * RankingResponse
          * @description The candidate-ranking response shape. ``model_status`` is
          *     ``"ready"`` only when a precomputed serving bundle
@@ -674,6 +698,8 @@ export interface components {
          *     ranking output, not from inference run during this request.
          */
         RankingResponse: {
+            /** @description provenance of the precomputed ranking bundle -- set only when serving_mode is 'precomputed' */
+            artifact?: components["schemas"]["RankingArtifact"] | null;
             /**
              * Candidate Universe
              * @description what set of drugs the ranking was computed over -- set only when serving_mode is 'precomputed'
