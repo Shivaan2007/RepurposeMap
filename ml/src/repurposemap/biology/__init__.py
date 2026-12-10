@@ -5,7 +5,9 @@ from __future__ import annotations
 
 from repurposemap.biology.models import (
     DiseaseBiologyModule,
+    DiseaseGeneList,
     DiseaseMatch,
+    GeneAssociation,
     Pathway,
     TargetAssociation,
     TargetMatch,
@@ -23,7 +25,9 @@ from repurposemap.biology.open_targets import (
 
 __all__ = [
     "DiseaseBiologyModule",
+    "DiseaseGeneList",
     "DiseaseMatch",
+    "GeneAssociation",
     "OpenTargetsAdapter",
     "OpenTargetsError",
     "OpenTargetsNotFoundError",

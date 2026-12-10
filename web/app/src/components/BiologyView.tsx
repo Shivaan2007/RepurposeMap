@@ -6,6 +6,7 @@ import { RepurposeMapApiError } from "@repurposemap/api-client";
 import { apiClient } from "../api.js";
 import { useLookup } from "../hooks/useLookup.js";
 import { fixed } from "../lib/format.js";
+import { AllGenes } from "./AllGenes.js";
 import { Notice, ScoreBar, Skeleton, ViewHeader } from "./ui.js";
 
 type DiseaseBiologyResponse = components["schemas"]["DiseaseBiologyResponse"];
@@ -135,6 +136,9 @@ function Result({ result, sort, onSort, onOpenTarget }: { result: DiseaseBiology
             />
           ))}
         </ol>
+      )}
+      {module.total_associated_targets > targets.length && (
+        <AllGenes diseaseId={module.disease_id} diseaseName={module.disease_name} total={module.total_associated_targets} onOpenTarget={onOpenTarget} />
       )}
       <p className="disclaimer">{result.disclaimer}</p>
     </>

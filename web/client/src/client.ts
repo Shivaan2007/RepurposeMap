@@ -8,6 +8,8 @@ import type { components } from "./types.js";
 
 type DiseaseBiologyQuery = components["schemas"]["DiseaseBiologyQuery"];
 type DiseaseBiologyResponse = components["schemas"]["DiseaseBiologyResponse"];
+type DiseaseGenesQuery = components["schemas"]["DiseaseGenesQuery"];
+type DiseaseGenesResponse = components["schemas"]["DiseaseGenesResponse"];
 type DiseaseQuery = components["schemas"]["DiseaseQuery"];
 type EvidenceLookupResponse = components["schemas"]["EvidenceLookupResponse"];
 type EvidenceQuery = components["schemas"]["EvidenceQuery"];
@@ -113,6 +115,18 @@ export class RepurposeMapClient {
    */
   lookupDiseaseBiology(query: DiseaseBiologyQuery): Promise<DiseaseBiologyResponse> {
     return this.request<DiseaseBiologyResponse>("/api/v1/disease-biology", {
+      method: "POST",
+      body: JSON.stringify(query),
+    });
+  }
+
+  /**
+   * Every gene Open Targets associates with a disease (often thousands),
+   * without pathways. The first call for a disease can take several seconds;
+   * the server caches the finished list.
+   */
+  lookupDiseaseGenes(query: DiseaseGenesQuery): Promise<DiseaseGenesResponse> {
+    return this.request<DiseaseGenesResponse>("/api/v1/disease-genes", {
       method: "POST",
       body: JSON.stringify(query),
     });

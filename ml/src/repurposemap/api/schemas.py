@@ -20,7 +20,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from repurposemap.biology import DiseaseBiologyModule, DiseaseMatch, TargetMatch, TargetScorecard
+from repurposemap.biology import DiseaseBiologyModule, DiseaseGeneList, DiseaseMatch, TargetMatch, TargetScorecard
 from repurposemap.evidence import EvidenceBundle, EvidenceSource
 
 # --------------------------------------------------------------------------
@@ -284,6 +284,23 @@ class DiseaseBiologyResponse(BaseModel):
     could have meant, not just the one picked."""
 
     module: DiseaseBiologyModule
+    resolved_from: list[DiseaseMatch] | None = None
+    disclaimer: str = "Research evidence integration from Open Targets. Association with a gene is not a causal claim."
+
+
+class DiseaseGenesQuery(BaseModel):
+    """A request for every gene associated with one disease. Exactly one
+    of ``disease_name``/``disease_id`` should be given."""
+
+    disease_name: str | None = None
+    disease_id: str | None = None
+
+
+class DiseaseGenesResponse(BaseModel):
+    """What ``POST /api/v1/disease-genes`` returns: the complete gene list
+    (not just the top few), plus how the disease name was resolved."""
+
+    gene_list: DiseaseGeneList
     resolved_from: list[DiseaseMatch] | None = None
     disclaimer: str = "Research evidence integration from Open Targets. Association with a gene is not a causal claim."
 

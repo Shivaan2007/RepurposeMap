@@ -41,11 +41,14 @@ import json
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from repurposemap.biology.models import (
     DiseaseBiologyModule,
+    DiseaseGeneList,
     DiseaseMatch,
+    GeneAssociation,
     Pathway,
     TargetAssociation,
     TargetMatch,
@@ -111,6 +114,26 @@ query DiseaseBiology($efoId: String!, $size: Int!) {
   }
 }
 """
+
+_ALL_GENES_QUERY = """
+query AllGenes($efoId: String!, $size: Int!, $index: Int!) {
+  disease(efoId: $efoId) {
+    id
+    name
+    associatedTargets(page: {index: $index, size: $size}) {
+      count
+      rows {
+        score
+        datatypeScores { id score }
+        target { id approvedSymbol approvedName }
+      }
+    }
+  }
+}
+"""
+
+ALL_GENES_PAGE_SIZE = 500
+ALL_GENES_MAX_WORKERS = 6
 
 Fetcher = Callable[[str, bytes, float], bytes]
 
@@ -232,6 +255,60 @@ class OpenTargetsAdapter:
             disease_description=disease.get("description"),
             total_associated_targets=total_associated_targets,
             targets=targets,
+            retrieved_at=self._now().astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        )
+
+    def get_all_genes(
+        self, efo_id: str, *, page_size: int = ALL_GENES_PAGE_SIZE, max_workers: int = ALL_GENES_MAX_WORKERS
+    ) -> DiseaseGeneList:
+        """Every associated gene for one disease, fetched page by page.
+
+        The first page gives the total count; the remaining pages are
+        fetched concurrently. If any page fails, the whole call fails --
+        a silently truncated list would look like a complete one."""
+        if page_size < 1:
+            raise ValueError("page_size must be positive")
+
+        def fetch(index: int) -> tuple[dict, list[dict]]:
+            data = self._graphql(_ALL_GENES_QUERY, {"efoId": efo_id, "size": page_size, "index": index})
+            disease = data.get("disease")
+            if disease is None:
+                raise OpenTargetsNotFoundError(f"Open Targets has no disease with ID {efo_id!r}")
+            associated = disease.get("associatedTargets") or {}
+            return disease, associated.get("rows") or []
+
+        first, first_rows = fetch(0)
+        total = (first.get("associatedTargets") or {}).get("count")
+        if not isinstance(total, int):
+            raise OpenTargetsParseError("'disease.associatedTargets.count' was missing or not an integer")
+        pages = -(-total // page_size)
+        rows = list(first_rows)
+        if pages > 1:
+            with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                for _, page_rows in pool.map(fetch, range(1, pages)):
+                    rows.extend(page_rows)
+        if len(rows) != total:
+            raise OpenTargetsParseError(f"expected {total} associated genes but received {len(rows)}")
+
+        genes = []
+        for row in rows:
+            target = row["target"]
+            datatype_scores = {s["id"]: s["score"] for s in row.get("datatypeScores", [])}
+            genes.append(
+                GeneAssociation(
+                    ensembl_id=target["id"],
+                    approved_symbol=target["approvedSymbol"],
+                    approved_name=target["approvedName"],
+                    overall_score=row["score"],
+                    genetic_association_score=datatype_scores.get("genetic_association"),
+                )
+            )
+        genes.sort(key=lambda gene: gene.overall_score, reverse=True)
+        return DiseaseGeneList(
+            disease_id=first["id"],
+            disease_name=first["name"],
+            total_associated_targets=total,
+            genes=genes,
             retrieved_at=self._now().astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         )
 

@@ -13,9 +13,11 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
 from repurposemap.api.cors import get_allowed_origins
 from repurposemap.api.disease_biology import router as disease_biology_router
+from repurposemap.api.disease_genes import router as disease_genes_router
 from repurposemap.api.evidence import router as evidence_router
 from repurposemap.api.health import router as health_router
 from repurposemap.api.ranking import router as ranking_router
@@ -33,6 +35,7 @@ def create_app() -> FastAPI:
             "research hypothesis for expert review, never a treatment recommendation."
         ),
     )
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=get_allowed_origins(),
@@ -45,6 +48,7 @@ def create_app() -> FastAPI:
     app.include_router(ranking_router)
     app.include_router(evidence_router)
     app.include_router(disease_biology_router)
+    app.include_router(disease_genes_router)
     app.include_router(target_scorecard_router)
     return app
 
