@@ -178,7 +178,9 @@ export function App() {
   const pathGenes = useMemo(() => (selectedCandidate ? intermediates(selectedCandidate.explanation_paths ?? []).filter((node) => node.type.toLowerCase().includes("gene")).map((node) => node.name) : []), [selectedCandidate]);
 
   const evidenceForSelected = selected ? (evidenceByKey[evidenceKey(selected.drugName, disease)] ?? null) : null;
-  const contextEvidence = evidenceForSelected ?? lastEvidence;
+  const sameDisease = (e: EvidenceMeta | null) => (e && e.disease.trim().toLowerCase() === disease.trim().toLowerCase() ? e : null);
+  const currentEvidence = sameDisease(lastEvidence);
+  const contextEvidence = evidenceForSelected ?? currentEvidence;
 
   const briefDoc = useMemo(
     () =>
@@ -292,7 +294,7 @@ export function App() {
             )}
             {view === "notebook" && <NotebookView notebook={notebook} workspaceDisease={disease} onView={setView} />}
             {view === "brief" && <BriefView doc={briefDoc} disease={disease} />}
-            {view === "system" && <SystemView systemInfo={systemInfo} error={systemInfoError} waking={waking} supportedCount={supported === null ? null : supported.length} ranking={ranking} evidence={lastEvidence} />}
+            {view === "system" && <SystemView systemInfo={systemInfo} error={systemInfoError} waking={waking} supportedCount={supported === null ? null : supported.length} ranking={ranking} evidence={currentEvidence} />}
             {view === "about" && <AboutView rankedCount={rankedNames.length} />}
             <footer className="main-foot">
               <p>Research hypothesis ranking. Not a treatment recommendation. Every output requires expert review.</p>
