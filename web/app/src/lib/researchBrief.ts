@@ -91,7 +91,7 @@ export function buildBriefDoc(input: BriefInput): BriefDoc {
   } else {
     ranking_blocks.push({
       kind: "paragraph",
-      text: `Method: ${ranking.ranking_method ?? "not recorded"}. Serving: precomputed ranking, not live inference. Candidate universe: ${ranking.candidate_universe ?? "not recorded"}${ranking.artifact?.candidate_universe_size != null ? ` (${ranking.artifact.candidate_universe_size.toLocaleString()} drugs)` : ""}. Snapshot: ${snapshotDate(ranking.generated_at) ?? "not recorded"}.`,
+      text: `Method: ${ranking.ranking_method ?? "not recorded"}. Serving: precomputed ranking, not live inference. Candidate universe: ${ranking.candidate_universe ?? "not recorded"}${universeSuffix(ranking)}. Snapshot: ${snapshotDate(ranking.generated_at) ?? "not recorded"}.`,
     });
     ranking_blocks.push({
       kind: "table",
@@ -207,4 +207,13 @@ export function briefToMarkdown(doc: BriefDoc): string {
 
 export function buildResearchBrief(input: BriefInput): string {
   return briefToMarkdown(buildBriefDoc(input));
+}
+
+/** Adds the artifact's universe size only when the description does not already state it. */
+export function universeSuffix(ranking: { candidate_universe?: string | null; artifact?: { candidate_universe_size?: number | null } | null }): string {
+  const size = ranking.artifact?.candidate_universe_size;
+  if (size == null) return "";
+  const text = ranking.candidate_universe ?? "";
+  if (text.includes(String(size)) || text.includes(size.toLocaleString())) return "";
+  return ` (${size.toLocaleString()} drugs)`;
 }

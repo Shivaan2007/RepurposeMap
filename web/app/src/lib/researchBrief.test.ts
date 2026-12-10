@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { briefToMarkdown, buildBriefDoc } from "./researchBrief.js";
+import { briefToMarkdown, buildBriefDoc, universeSuffix } from "./researchBrief.js";
 import type { BriefInput } from "./researchBrief.js";
 import type { CandidateDrug, RankingResponse } from "./types.js";
 
@@ -52,5 +52,17 @@ describe("research brief", () => {
   it("reports unlooked-up evidence honestly", () => {
     const markdown = briefToMarkdown(buildBriefDoc({ ...base, pins: [{ drugName: "drugA", rank: 1, score: 0.9, evidence: undefined }] }));
     expect(markdown).toContain("Evidence not looked up in this session.");
+  });
+});
+
+describe("universeSuffix", () => {
+  it("does not repeat a size the description already states", () => {
+    expect(universeSuffix({ candidate_universe: "full universe (7957 drugs)", artifact: { candidate_universe_size: 7957 } })).toBe("");
+  });
+  it("adds the size when the description lacks it", () => {
+    expect(universeSuffix({ candidate_universe: "full universe", artifact: { candidate_universe_size: 7957 } })).toBe(" (7,957 drugs)");
+  });
+  it("adds nothing when the size is not recorded", () => {
+    expect(universeSuffix({ candidate_universe: "x", artifact: null })).toBe("");
   });
 });
