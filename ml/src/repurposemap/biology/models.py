@@ -64,6 +64,32 @@ class DiseaseBiologyModule(BaseModel):
     retrieved_at: str
 
 
+class GeneAssociation(BaseModel):
+    """One row of the full gene list for a disease: no pathways, so
+    thousands of rows stay small enough to send in one response."""
+
+    ensembl_id: str
+    approved_symbol: str
+    approved_name: str
+    overall_score: float = Field(description="Open Targets' overall association score (0-1), across all datatypes")
+    genetic_association_score: float | None = Field(
+        default=None, description="the 'genetic_association' datatype score (0-1), if Open Targets reports one"
+    )
+
+
+class DiseaseGeneList(BaseModel):
+    """Every gene Open Targets associates with one disease, ordered by
+    overall score. ``total_associated_targets`` is Open Targets' own count;
+    ``genes`` holds all of them (the adapter raises rather than return a
+    partial list)."""
+
+    disease_id: str
+    disease_name: str
+    total_associated_targets: int
+    genes: list[GeneAssociation] = Field(default_factory=list)
+    retrieved_at: str
+
+
 class TargetMatch(BaseModel):
     """One candidate target returned when resolving a free-text gene
     symbol to an Open Targets target ID (Ensembl)."""

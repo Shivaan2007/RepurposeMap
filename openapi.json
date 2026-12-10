@@ -357,6 +357,103 @@
         "title": "DiseaseBiologyResponse",
         "type": "object"
       },
+      "DiseaseGeneList": {
+        "description": "Every gene Open Targets associates with one disease, ordered by\noverall score. ``total_associated_targets`` is Open Targets' own count;\n``genes`` holds all of them (the adapter raises rather than return a\npartial list).",
+        "properties": {
+          "disease_id": {
+            "title": "Disease Id",
+            "type": "string"
+          },
+          "disease_name": {
+            "title": "Disease Name",
+            "type": "string"
+          },
+          "genes": {
+            "items": {
+              "$ref": "#/components/schemas/GeneAssociation"
+            },
+            "title": "Genes",
+            "type": "array"
+          },
+          "retrieved_at": {
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "total_associated_targets": {
+            "title": "Total Associated Targets",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "disease_id",
+          "disease_name",
+          "total_associated_targets",
+          "retrieved_at"
+        ],
+        "title": "DiseaseGeneList",
+        "type": "object"
+      },
+      "DiseaseGenesQuery": {
+        "description": "A request for every gene associated with one disease. Exactly one\nof ``disease_name``/``disease_id`` should be given.",
+        "properties": {
+          "disease_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disease Id"
+          },
+          "disease_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disease Name"
+          }
+        },
+        "title": "DiseaseGenesQuery",
+        "type": "object"
+      },
+      "DiseaseGenesResponse": {
+        "description": "What ``POST /api/v1/disease-genes`` returns: the complete gene list\n(not just the top few), plus how the disease name was resolved.",
+        "properties": {
+          "disclaimer": {
+            "default": "Research evidence integration from Open Targets. Association with a gene is not a causal claim.",
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "gene_list": {
+            "$ref": "#/components/schemas/DiseaseGeneList"
+          },
+          "resolved_from": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DiseaseMatch"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved From"
+          }
+        },
+        "required": [
+          "gene_list"
+        ],
+        "title": "DiseaseGenesResponse",
+        "type": "object"
+      },
       "DiseaseMatch": {
         "description": "One candidate disease returned when resolving a free-text name to\nan Open Targets disease ID (EFO or MONDO).",
         "properties": {
@@ -647,6 +744,48 @@
           "target_type"
         ],
         "title": "ExplanationStep",
+        "type": "object"
+      },
+      "GeneAssociation": {
+        "description": "One row of the full gene list for a disease: no pathways, so\nthousands of rows stay small enough to send in one response.",
+        "properties": {
+          "approved_name": {
+            "title": "Approved Name",
+            "type": "string"
+          },
+          "approved_symbol": {
+            "title": "Approved Symbol",
+            "type": "string"
+          },
+          "ensembl_id": {
+            "title": "Ensembl Id",
+            "type": "string"
+          },
+          "genetic_association_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the 'genetic_association' datatype score (0-1), if Open Targets reports one",
+            "title": "Genetic Association Score"
+          },
+          "overall_score": {
+            "description": "Open Targets' overall association score (0-1), across all datatypes",
+            "title": "Overall Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "ensembl_id",
+          "approved_symbol",
+          "approved_name",
+          "overall_score"
+        ],
+        "title": "GeneAssociation",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -1594,6 +1733,44 @@
           }
         },
         "summary": "Lookup Disease Biology"
+      }
+    },
+    "/api/v1/disease-genes": {
+      "post": {
+        "operationId": "lookup_disease_genes_api_v1_disease_genes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiseaseGenesQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiseaseGenesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lookup Disease Genes"
       }
     },
     "/api/v1/evidence": {

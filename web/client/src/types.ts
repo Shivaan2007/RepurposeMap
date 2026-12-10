@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/disease-genes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lookup Disease Genes */
+        post: operations["lookup_disease_genes_api_v1_disease_genes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/evidence": {
         parameters: {
             query?: never;
@@ -299,6 +316,51 @@ export interface components {
             resolved_from?: components["schemas"]["DiseaseMatch"][] | null;
         };
         /**
+         * DiseaseGeneList
+         * @description Every gene Open Targets associates with one disease, ordered by
+         *     overall score. ``total_associated_targets`` is Open Targets' own count;
+         *     ``genes`` holds all of them (the adapter raises rather than return a
+         *     partial list).
+         */
+        DiseaseGeneList: {
+            /** Disease Id */
+            disease_id: string;
+            /** Disease Name */
+            disease_name: string;
+            /** Genes */
+            genes?: components["schemas"]["GeneAssociation"][];
+            /** Retrieved At */
+            retrieved_at: string;
+            /** Total Associated Targets */
+            total_associated_targets: number;
+        };
+        /**
+         * DiseaseGenesQuery
+         * @description A request for every gene associated with one disease. Exactly one
+         *     of ``disease_name``/``disease_id`` should be given.
+         */
+        DiseaseGenesQuery: {
+            /** Disease Id */
+            disease_id?: string | null;
+            /** Disease Name */
+            disease_name?: string | null;
+        };
+        /**
+         * DiseaseGenesResponse
+         * @description What ``POST /api/v1/disease-genes`` returns: the complete gene list
+         *     (not just the top few), plus how the disease name was resolved.
+         */
+        DiseaseGenesResponse: {
+            /**
+             * Disclaimer
+             * @default Research evidence integration from Open Targets. Association with a gene is not a causal claim.
+             */
+            disclaimer: string;
+            gene_list: components["schemas"]["DiseaseGeneList"];
+            /** Resolved From */
+            resolved_from?: components["schemas"]["DiseaseMatch"][] | null;
+        };
+        /**
          * DiseaseMatch
          * @description One candidate disease returned when resolving a free-text name to
          *     an Open Targets disease ID (EFO or MONDO).
@@ -453,6 +515,29 @@ export interface components {
             target_name: string;
             /** Target Type */
             target_type: string;
+        };
+        /**
+         * GeneAssociation
+         * @description One row of the full gene list for a disease: no pathways, so
+         *     thousands of rows stay small enough to send in one response.
+         */
+        GeneAssociation: {
+            /** Approved Name */
+            approved_name: string;
+            /** Approved Symbol */
+            approved_symbol: string;
+            /** Ensembl Id */
+            ensembl_id: string;
+            /**
+             * Genetic Association Score
+             * @description the 'genetic_association' datatype score (0-1), if Open Targets reports one
+             */
+            genetic_association_score?: number | null;
+            /**
+             * Overall Score
+             * @description Open Targets' overall association score (0-1), across all datatypes
+             */
+            overall_score: number;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -947,6 +1032,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DiseaseBiologyResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    lookup_disease_genes_api_v1_disease_genes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DiseaseGenesQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiseaseGenesResponse"];
                 };
             };
             /** @description Validation Error */

@@ -1841,3 +1841,86 @@ button:disabled {
 .chip-more:hover {
   background: var(--signal-wash);
 }
+
+/* ---------- Full gene table ---------- */
+
+.all-genes {
+  margin-top: 2.2rem;
+}
+
+.gene-tools {
+  display: grid;
+  grid-template-columns: minmax(14rem, 2fr) repeat(2, minmax(9rem, 1fr)) auto;
+  gap: 0.9rem 1.2rem;
+  align-items: end;
+  margin: 0.6rem 0 0.8rem;
+}
+
+.gene-tools label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.gene-tools input[type="search"],
+.gene-tools select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper, #fff);
+  color: var(--ink);
+  font: inherit;
+}
+
+.gene-tools .gene-check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.55rem;
+}
+
+.gene-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.gene-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gene-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.gene-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.gene-table td:nth-child(4),
+.gene-table td:nth-child(5) {
+  min-width: 9rem;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.1rem 0 0.4rem;
+}
+
+@media (max-width: 720px) {
+  .gene-tools {
+    grid-template-columns: 1fr;
+  }
+}
