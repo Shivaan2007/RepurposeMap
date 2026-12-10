@@ -644,6 +644,8 @@
 /* ---------- Brief ---------- */
 .brief-preview {
   max-width: 52rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--space-6);
   margin-top: var(--space-4);
   background: var(--raised);
