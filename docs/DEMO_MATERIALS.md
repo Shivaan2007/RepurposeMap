@@ -26,7 +26,7 @@ field. Nothing is mocked or edited.
 | [`05-compare.png`](screenshots/05-compare.png) | Compare matrix (Ranking / Biology / Live evidence / Research context), bars from zero, "Not looked up" and "Unavailable" shown explicitly. |
 | [`06-research-brief.png`](screenshots/06-research-brief.png) | Research brief preview with copy and Markdown download. |
 | [`07-not-ranked-overview.png`](screenshots/07-not-ranked-overview.png) | A disease with no ranking (psoriasis): honest explanation, biology still shown. |
-| [`08-disease-biology.png`](screenshots/08-disease-biology.png) | Disease biology: explanation-path chains from the candidate to the disease, plus Open Targets genes. |
+| [`08-disease-biology.png`](screenshots/08-disease-biology.png) | Disease biology: an About panel (Open Targets description, categories, reported phenotypes, Reactome pathway links), explanation-path chains, and Open Targets genes. |
 | [`09-target-scorecard.png`](screenshots/09-target-scorecard.png) | Target scorecard from Open Targets, linked to the selected candidate's paths. |
 | [`10-how-well-does-it-work.png`](screenshots/10-how-well-does-it-work.png) | About page: results and limits in plain language. |
 | [`11-provenance.png`](screenshots/11-provenance.png) | Provenance page: source experiment, candidate universe, serving mode, and fields "Not recorded" in the artifact. |
