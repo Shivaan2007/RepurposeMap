@@ -9,6 +9,7 @@ from repurposemap.biology.models import (
     DiseaseMatch,
     GeneAssociation,
     Pathway,
+    Phenotype,
     TargetAssociation,
     TargetMatch,
     TargetScorecard,
@@ -25,6 +26,7 @@ from repurposemap.biology.open_targets import (
 
 __all__ = [
     "DiseaseBiologyModule",
+    "Phenotype",
     "DiseaseGeneList",
     "DiseaseMatch",
     "GeneAssociation",

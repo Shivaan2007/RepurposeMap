@@ -264,6 +264,14 @@
             "title": "Disease Name",
             "type": "string"
           },
+          "phenotypes": {
+            "description": "a sample of those phenotypes, as reported",
+            "items": {
+              "$ref": "#/components/schemas/Phenotype"
+            },
+            "title": "Phenotypes",
+            "type": "array"
+          },
           "retrieved_at": {
             "title": "Retrieved At",
             "type": "string"
@@ -275,9 +283,29 @@
             "title": "Targets",
             "type": "array"
           },
+          "therapeutic_areas": {
+            "description": "Open Targets' own broad categories for the disease, as reported",
+            "items": {
+              "type": "string"
+            },
+            "title": "Therapeutic Areas",
+            "type": "array"
+          },
           "total_associated_targets": {
             "title": "Total Associated Targets",
             "type": "integer"
+          },
+          "total_phenotypes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "how many HPO phenotypes Open Targets links to this exact term; null if not reported",
+            "title": "Total Phenotypes"
           }
         },
         "required": [
@@ -912,6 +940,25 @@
           "top_level_term"
         ],
         "title": "Pathway",
+        "type": "object"
+      },
+      "Phenotype": {
+        "description": "One Human Phenotype Ontology term Open Targets links to a disease.",
+        "properties": {
+          "hpo_id": {
+            "title": "Hpo Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hpo_id",
+          "name"
+        ],
+        "title": "Phenotype",
         "type": "object"
       },
       "Provenance": {
