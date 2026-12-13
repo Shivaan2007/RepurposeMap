@@ -928,3 +928,45 @@
 .gene-search { display: grid; gap: .25rem; min-width: min(100%, 18rem); flex: 1 1 18rem; }
 .picker-list { list-style: none; margin: 0; padding: 0; }
 .contours { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .06; pointer-events: none; color: var(--ink); }
+
+/* Disease context panel */
+.context-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.context-facts {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.context-facts dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: var(--space-1);
+}
+
+.context-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pill {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--raised);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 960px) {
+  .context-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

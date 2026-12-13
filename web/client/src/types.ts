@@ -271,12 +271,27 @@ export interface components {
             disease_id: string;
             /** Disease Name */
             disease_name: string;
+            /**
+             * Phenotypes
+             * @description a sample of those phenotypes, as reported
+             */
+            phenotypes?: components["schemas"]["Phenotype"][];
             /** Retrieved At */
             retrieved_at: string;
             /** Targets */
             targets?: components["schemas"]["TargetAssociation"][];
+            /**
+             * Therapeutic Areas
+             * @description Open Targets' own broad categories for the disease, as reported
+             */
+            therapeutic_areas?: string[];
             /** Total Associated Targets */
             total_associated_targets: number;
+            /**
+             * Total Phenotypes
+             * @description how many HPO phenotypes Open Targets links to this exact term; null if not reported
+             */
+            total_phenotypes?: number | null;
         };
         /**
          * DiseaseBiologyQuery
@@ -612,6 +627,16 @@ export interface components {
             pathway_id: string;
             /** Top Level Term */
             top_level_term: string;
+        };
+        /**
+         * Phenotype
+         * @description One Human Phenotype Ontology term Open Targets links to a disease.
+         */
+        Phenotype: {
+            /** Hpo Id */
+            hpo_id: string;
+            /** Name */
+            name: string;
         };
         /**
          * Provenance

@@ -10,6 +10,7 @@ import { freshness } from "../lib/evidenceModel.js";
 import { intermediates } from "../lib/pathModel.js";
 import type { CandidateDrug, QueryState, SelectedCandidate } from "../lib/types.js";
 import { AllGenes } from "./AllGenes.js";
+import { DiseaseContext } from "./DiseaseContext.js";
 import { PathChain } from "./PathChain.js";
 import { EmptyState, Flag, Notice, PageHead, ScoreBar, Section, Skeleton, describeLookupFailure } from "./ui.js";
 
@@ -61,6 +62,13 @@ export function BiologyView({ disease, ranking, selected, candidate, onOpenTarge
         title="Disease biology and explanation paths"
         lede="What the knowledge graph connects between a candidate and the disease, and which genes Open Targets associates with the disease. A connection is a research signal, not a causal claim."
       />
+
+      {state.phase === "done" && <DiseaseContext module={state.result.module} />}
+      {state.phase === "loading" && (
+        <Section title="About this disease" id="disease-context-loading">
+          <Skeleton rows={3} label="Loading the disease description from Open Targets" />
+        </Section>
+      )}
 
       <Section title="Explanation paths" id="paths-heading" aside={selected ? <Flag>{selected.drugName}</Flag> : null}>
         <Paths ranking={ranking} selected={selected} candidate={candidate} disease={disease} onOpenTarget={onOpenTarget} onSelectRank={onSelectRank} />
@@ -178,14 +186,11 @@ function Paths({ ranking, selected, candidate, disease, onOpenTarget, onSelectRa
 
 function Genes({ result, sort, onSort, onOpenTarget }: { result: DiseaseBiologyResponse; sort: SortKey; onSort: (key: SortKey) => void; onOpenTarget: (gene: string) => void }) {
   const { module, resolved_from: resolvedFrom } = result;
-  const [expandedText, setExpandedText] = useState(false);
   const targets = [...(module.targets ?? [])].sort((a, b) => {
     const left = sort === "genetic" ? (a.genetic_association_score ?? -1) : a.overall_score;
     const right = sort === "genetic" ? (b.genetic_association_score ?? -1) : b.overall_score;
     return right - left;
   });
-  const description = module.disease_description ?? "";
-  const long = description.length > 320;
 
   return (
     <>
@@ -193,16 +198,6 @@ function Genes({ result, sort, onSort, onOpenTarget }: { result: DiseaseBiologyR
         Resolved to <strong>{module.disease_name}</strong> <span className="mono">{module.disease_id}</span>
         {resolvedFrom && resolvedFrom.length > 1 ? `. ${resolvedFrom.length - 1} other candidate matches were considered.` : "."} {freshness(module.retrieved_at)}.
       </p>
-      {description && (
-        <p className="prose">
-          {long && !expandedText ? `${description.slice(0, 320)}...` : description}{" "}
-          {long && (
-            <button type="button" className="text-button" onClick={() => setExpandedText((value) => !value)}>
-              {expandedText ? "Show less" : "Show more"}
-            </button>
-          )}
-        </p>
-      )}
       {targets.length === 0 ? (
         <Notice title="No gene associations for this exact term">Open Targets usually records evidence for narrow or rare subtypes on a broader parent disease. Try a more general name.</Notice>
       ) : (

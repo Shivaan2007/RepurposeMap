@@ -50,6 +50,13 @@ class TargetAssociation(BaseModel):
     pathways: list[Pathway] = Field(default_factory=list)
 
 
+class Phenotype(BaseModel):
+    """One Human Phenotype Ontology term Open Targets links to a disease."""
+
+    hpo_id: str
+    name: str
+
+
 class DiseaseBiologyModule(BaseModel):
     """What Open Targets reports for one disease: its own description,
     plus the targets most strongly associated with it, ranked by genetic
@@ -59,6 +66,13 @@ class DiseaseBiologyModule(BaseModel):
     disease_id: str
     disease_name: str
     disease_description: str | None = None
+    therapeutic_areas: list[str] = Field(
+        default_factory=list, description="Open Targets' own broad categories for the disease, as reported"
+    )
+    total_phenotypes: int | None = Field(
+        default=None, description="how many HPO phenotypes Open Targets links to this exact term; null if not reported"
+    )
+    phenotypes: list[Phenotype] = Field(default_factory=list, description="a sample of those phenotypes, as reported")
     total_associated_targets: int
     targets: list[TargetAssociation] = Field(default_factory=list)
     retrieved_at: str

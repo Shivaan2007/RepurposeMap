@@ -50,6 +50,7 @@ from repurposemap.biology.models import (
     DiseaseMatch,
     GeneAssociation,
     Pathway,
+    Phenotype,
     TargetAssociation,
     TargetMatch,
     TargetScorecard,
@@ -98,6 +99,8 @@ query DiseaseBiology($efoId: String!, $size: Int!) {
     id
     name
     description
+    therapeuticAreas { name }
+    phenotypes(page: {index: 0, size: 12}) { count rows { phenotypeHPO { id name } } }
     associatedTargets(page: {index: 0, size: $size}, orderByScore: "genetic_association desc") {
       count
       rows {
@@ -231,6 +234,13 @@ class OpenTargetsAdapter:
             # different fact Open Targets does sometimes report.
             raise OpenTargetsParseError("'disease.associatedTargets.count' was missing or not an integer")
         rows = associated.get("rows") or []
+        phenotype_block = disease.get("phenotypes") or {}
+        phenotype_count = phenotype_block.get("count") if isinstance(phenotype_block.get("count"), int) else None
+        phenotypes = [
+            Phenotype(hpo_id=hpo["id"], name=hpo["name"])
+            for row in (phenotype_block.get("rows") or [])
+            if isinstance((hpo := row.get("phenotypeHPO")), dict) and hpo.get("id") and hpo.get("name")
+        ]
         targets = []
         for row in rows:
             target = row["target"]
@@ -253,6 +263,9 @@ class OpenTargetsAdapter:
             disease_id=disease["id"],
             disease_name=disease["name"],
             disease_description=disease.get("description"),
+            therapeutic_areas=[a["name"] for a in (disease.get("therapeuticAreas") or []) if a.get("name")],
+            total_phenotypes=phenotype_count,
+            phenotypes=phenotypes,
             total_associated_targets=total_associated_targets,
             targets=targets,
             retrieved_at=self._now().astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
