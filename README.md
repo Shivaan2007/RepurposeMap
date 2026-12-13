@@ -31,7 +31,7 @@ RepurposeMap is **not** a treatment recommendation system. It does not:
 
 ### The workflow
 
-Home (search) -> Overview -> Candidates -> Biology (explanation-path chains, all associated genes) -> Targets -> Evidence (literature, trials, safety labels, source status) -> Compare -> Notebook -> Research brief (preview and Markdown download), with a Provenance page showing which artifact each number came from.
+Home (search) -> Overview -> Candidates -> Biology (an "About this disease" panel from Open Targets, explanation-path chains, all associated genes) -> Targets -> Evidence (literature, trials, safety labels, source status) -> Compare -> Notebook -> Research brief (preview and Markdown download), with a Provenance page showing which artifact each number came from.
 
 | | |
 |---|---|
