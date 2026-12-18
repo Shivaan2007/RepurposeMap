@@ -2,6 +2,8 @@ import { chainFromPath } from "./pathModel.js";
 import { freshness, snapshotDate } from "./evidenceModel.js";
 import type { CandidateDrug, EvidenceMeta, RankingResponse } from "./types.js";
 import { scoreOf } from "./types.js";
+import { associatedTargets, stageSummary } from "./candidateContext.js";
+import type { CandidateContextLike } from "./candidateContext.js";
 
 export type Block =
   | { kind: "paragraph"; text: string }
@@ -42,6 +44,8 @@ export interface BriefInput {
   selected: { candidate: CandidateDrug; rank: number } | null;
   pins: BriefPin[];
   notes: BriefNote[];
+  /** Open Targets disease context for the ranked drugs, when it was loaded. */
+  openTargets?: { diseaseId: string; diseaseName: string; retrievedAt: string; candidates: CandidateContextLike[] } | null;
   dataSource: string | null;
   dataRetrieved: string | null;
   generatedAt: string;
@@ -93,12 +97,25 @@ export function buildBriefDoc(input: BriefInput): BriefDoc {
       kind: "paragraph",
       text: `Method: ${ranking.ranking_method ?? "not recorded"}. Serving: precomputed ranking, not live inference. Candidate universe: ${ranking.candidate_universe ?? "not recorded"}${universeSuffix(ranking)}. Snapshot: ${snapshotDate(ranking.generated_at) ?? "not recorded"}.`,
     });
+    const ot = input.openTargets ?? null;
     ranking_blocks.push({
       kind: "table",
-      header: ["Rank", "Drug", "Raw model score", "Graph paths"],
-      rows: (ranking.candidates ?? []).map((item, index) => [String(index + 1), item.drug_name, scoreOf(item) === null ? "n/a" : (scoreOf(item) as number).toFixed(3), String((item.explanation_paths ?? []).length)]),
+      header: ["Rank", "Drug", "Raw model score", "Graph paths", ...(ot ? ["Open Targets context"] : [])],
+      rows: (ranking.candidates ?? []).map((item, index) => [
+        String(index + 1),
+        item.drug_name,
+        scoreOf(item) === null ? "n/a" : (scoreOf(item) as number).toFixed(3),
+        String((item.explanation_paths ?? []).length),
+        ...(ot ? [openTargetsCell(ot.candidates, item.drug_name)] : []),
+      ]),
     });
     ranking_blocks.push({ kind: "note", text: "Scores are the model's raw numbers, not probabilities, and compare only within this list." });
+    if (ot) {
+      ranking_blocks.push({
+        kind: "note",
+        text: `Open Targets context: Open Targets Platform, disease ${ot.diseaseName} (${ot.diseaseId}), retrieved ${ot.retrievedAt}. Stage is Open Targets' highest clinical stage for that drug and this disease; targets are the drug's mechanism-of-action targets with Open Targets' 0 to 1 association score for this disease. Drugs are matched by exact name.`,
+      });
+    }
   }
   sections.push({ title: "Model ranking", blocks: ranking_blocks });
 
@@ -174,7 +191,7 @@ export function buildBriefDoc(input: BriefInput): BriefDoc {
         items: [
           `Knowledge graph: ${input.dataSource ?? "PrimeKG"}${input.dataRetrieved ? `, retrieved ${input.dataRetrieved}` : ""}.`,
           ready && ranking ? `Ranking artifact: ${ranking.artifact?.source_experiment_file ?? "experiment file not recorded"}; source commit ${ranking.artifact?.source_commit ?? "not recorded"}.` : "Ranking artifact: none for this disease.",
-          "Gene associations: Open Targets. Papers: PubMed. Trials: ClinicalTrials.gov. Labels: openFDA and DailyMed.",
+          "Gene associations, drug targets and clinical stages: Open Targets. Papers: PubMed. Trials: ClinicalTrials.gov. Labels: openFDA and DailyMed.",
         ],
       },
     ],
@@ -186,6 +203,15 @@ export function buildBriefDoc(input: BriefInput): BriefDoc {
   });
 
   return { title: `Research brief: ${input.disease || "no disease selected"}`, generatedAt: input.generatedAt, sections };
+}
+
+function openTargetsCell(candidates: CandidateContextLike[], drugName: string): string {
+  const wanted = drugName.trim().toLowerCase();
+  const context = candidates.find((item) => item.drug_name.trim().toLowerCase() === wanted);
+  if (!context) return "not looked up";
+  const { associated } = associatedTargets(context.targets);
+  const targets = associated.slice(0, 3).map((target) => `${target.approved_symbol} ${(target.disease_association_score as number).toFixed(2)}`);
+  return [stageSummary(context), targets.length > 0 ? `targets ${targets.join(", ")}` : ""].filter(Boolean).join("; ");
 }
 
 export function briefToMarkdown(doc: BriefDoc): string {

@@ -607,3 +607,29 @@ select:disabled {
   font-size: 0.8125rem;
   color: var(--ink-3);
 }
+
+/* Open Targets disease context on each candidate */
+.col-context {
+  min-width: 12rem;
+}
+
+.ot-cell {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  font-size: 0.8125rem;
+}
+
+.ot-targets {
+  color: var(--ink-2);
+}
+
+.ot-source {
+  flex-basis: 100%;
+  margin-top: var(--space-3);
+  max-width: 72ch;
+}
+
+.table-note.is-caution {
+  color: var(--caution);
+}

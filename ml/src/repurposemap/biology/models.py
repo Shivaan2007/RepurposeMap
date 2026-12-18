@@ -154,3 +154,51 @@ class TargetScorecard(BaseModel):
     prioritisation_factors: dict[str, float] = Field(default_factory=dict)
     top_tissue_expression: list[TissueExpression] = Field(default_factory=list)
     retrieved_at: str
+
+
+class CandidateTarget(BaseModel):
+    """One protein a candidate drug acts on, by Open Targets' (ChEMBL-curated)
+    mechanism-of-action records, with how strongly Open Targets associates
+    that protein with the disease being ranked. ``disease_association_score``
+    is ``None`` when Open Targets reports no association between this target
+    and the disease -- never defaulted to 0, which would read as a scored
+    "weak association" rather than "none recorded"."""
+
+    ensembl_id: str
+    approved_symbol: str
+    mechanism_of_action: str
+    action_type: str | None = None
+    disease_association_score: float | None = Field(
+        default=None, description="Open Targets' overall association score (0-1) for this target and the disease, if any"
+    )
+
+
+class CandidateDiseaseContext(BaseModel):
+    """What Open Targets records about one ranked drug in the context of the
+    ranked disease. ``chembl_id`` is ``None`` when the drug's name did not map
+    exactly (case aside) to an Open Targets drug; every other field is then
+    empty, because nothing was looked up for it. ``clinical_stage`` is Open
+    Targets' own highest clinical stage for this drug *for this disease*
+    (``APPROVAL``, ``PHASE_3``, ...), or ``None`` when Open Targets has no
+    clinical record pairing them."""
+
+    drug_name: str
+    chembl_id: str | None = None
+    open_targets_name: str | None = None
+    clinical_stage: str | None = Field(
+        default=None, description="Open Targets' highest clinical stage for this drug and disease, e.g. APPROVAL or PHASE_2"
+    )
+    targets: list[CandidateTarget] = Field(default_factory=list)
+
+
+class CandidateContextSet(BaseModel):
+    """Open Targets disease context for a list of ranked drugs, in the order
+    they were asked for. ``total_clinical_candidates`` is how many drugs Open
+    Targets records as approved or in clinical development for the disease
+    overall, so a reader can see how crowded the disease already is."""
+
+    disease_id: str
+    disease_name: str
+    total_clinical_candidates: int
+    candidates: list[CandidateDiseaseContext] = Field(default_factory=list)
+    retrieved_at: str

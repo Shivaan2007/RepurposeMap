@@ -5,6 +5,8 @@ import { freshness } from "../../lib/evidenceModel.js";
 import { intermediates } from "../../lib/pathModel.js";
 import type { View } from "../../hooks/useHashView.js";
 import { ScoreBar } from "../ui.js";
+import { CandidateContextDetail } from "../CandidateContext.js";
+import type { CandidateContextState, CandidateDiseaseContext } from "../CandidateContext.js";
 
 /** Candidate summary that stays beside the work. Rendered only when a candidate is selected. */
 export function ContextPane({
@@ -14,6 +16,8 @@ export function ContextPane({
   total,
   disease,
   evidence,
+  contextState,
+  openTargets,
   pinned,
   pinsFull,
   inNotebook,
@@ -29,6 +33,8 @@ export function ContextPane({
   total: number;
   disease: string;
   evidence: EvidenceMeta | null;
+  contextState: CandidateContextState;
+  openTargets: CandidateDiseaseContext | null;
   pinned: boolean;
   pinsFull: boolean;
   inNotebook: boolean;
@@ -93,6 +99,11 @@ export function ContextPane({
           </ul>
         </section>
       )}
+
+      <section className="pane-section">
+        <h3 className="pane-heading">Disease context (Open Targets)</h3>
+        <CandidateContextDetail state={contextState} context={openTargets} disease={disease} />
+      </section>
 
       <section className="pane-section">
         <h3 className="pane-heading">Live evidence</h3>

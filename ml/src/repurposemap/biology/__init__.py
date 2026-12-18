@@ -4,6 +4,9 @@ contracts plus a live Open Targets Platform adapter."""
 from __future__ import annotations
 
 from repurposemap.biology.models import (
+    CandidateContextSet,
+    CandidateDiseaseContext,
+    CandidateTarget,
     DiseaseBiologyModule,
     DiseaseGeneList,
     DiseaseMatch,
@@ -25,6 +28,9 @@ from repurposemap.biology.open_targets import (
 )
 
 __all__ = [
+    "CandidateContextSet",
+    "CandidateDiseaseContext",
+    "CandidateTarget",
     "DiseaseBiologyModule",
     "Phenotype",
     "DiseaseGeneList",

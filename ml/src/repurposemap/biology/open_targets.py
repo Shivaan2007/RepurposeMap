@@ -13,6 +13,9 @@ required):
   genetic-association evidence (``orderByScore: "genetic_association
   desc"``), each with its Reactome pathways -- one round trip, no
   separate per-target fetch.
+- ``get_candidate_context``: for one disease and a list of ranked drug
+  names, each drug's Open Targets clinical stage for that disease, the
+  proteins it acts on, and those proteins' association with the disease.
 - ``get_target_scorecard``: for one target ID (no disease context),
   its tractability assessments, Open Targets' own target-prioritisation
   factors, and its highest-expressing tissues.
@@ -45,6 +48,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from repurposemap.biology.models import (
+    CandidateContextSet,
+    CandidateDiseaseContext,
+    CandidateTarget,
     DiseaseBiologyModule,
     DiseaseGeneList,
     DiseaseMatch,
@@ -134,6 +140,46 @@ query AllGenes($efoId: String!, $size: Int!, $index: Int!) {
   }
 }
 """
+
+_MAP_DRUG_NAMES_QUERY = """
+query MapDrugNames($terms: [String!]!) {
+  mapIds(queryTerms: $terms, entityNames: ["drug"]) {
+    mappings { term hits { id name } }
+  }
+}
+"""
+
+_CANDIDATE_CONTEXT_QUERY = """
+query CandidateContext($efoId: String!, $chemblIds: [String!]!) {
+  disease(efoId: $efoId) {
+    id
+    name
+    drugAndClinicalCandidates {
+      count
+      rows { maxClinicalStage drug { id } }
+    }
+  }
+  drugs(chemblIds: $chemblIds) {
+    id
+    name
+    mechanismsOfAction {
+      rows { mechanismOfAction actionType targets { id approvedSymbol } }
+    }
+  }
+}
+"""
+
+_TARGET_SCORES_FOR_DISEASE_QUERY = """
+query TargetScoresForDisease($efoId: String!, $ensemblIds: [String!]!, $size: Int!) {
+  disease(efoId: $efoId) {
+    associatedTargets(Bs: $ensemblIds, page: {index: 0, size: $size}) {
+      rows { score target { id } }
+    }
+  }
+}
+"""
+
+MAX_CANDIDATE_CONTEXT_DRUGS = 50
 
 ALL_GENES_PAGE_SIZE = 500
 ALL_GENES_MAX_WORKERS = 6
@@ -322,6 +368,105 @@ class OpenTargetsAdapter:
             disease_name=first["name"],
             total_associated_targets=total,
             genes=genes,
+            retrieved_at=self._now().astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        )
+
+    def get_candidate_context(self, efo_id: str, drug_names: list[str]) -> CandidateContextSet:
+        """Open Targets context for each ranked drug against one disease:
+        its clinical stage for that disease (if any), the proteins it acts
+        on, and how strongly each protein is associated with the disease.
+
+        A drug name is matched to an Open Targets drug only when one of the
+        hits from Open Targets' own ID mapping has exactly that name (case
+        aside). A near miss such as a related compound is never taken, so a
+        drug with no exact match is reported as unmatched, not guessed.
+        Three round trips at most, whatever the number of drugs."""
+        if not drug_names:
+            raise ValueError("drug_names must not be empty")
+        if len(drug_names) > MAX_CANDIDATE_CONTEXT_DRUGS:
+            raise ValueError(f"at most {MAX_CANDIDATE_CONTEXT_DRUGS} drug names per call")
+
+        terms = list(dict.fromkeys(name.strip() for name in drug_names if name.strip()))
+        matched: dict[str, tuple[str, str]] = {}
+        if terms:
+            data = self._graphql(_MAP_DRUG_NAMES_QUERY, {"terms": terms})
+            mappings = (data.get("mapIds") or {}).get("mappings")
+            if not isinstance(mappings, list):
+                raise OpenTargetsParseError("'mapIds.mappings' was missing from the response")
+            for mapping in mappings:
+                term = str(mapping.get("term", "")).strip()
+                for hit in mapping.get("hits") or []:
+                    if str(hit.get("name", "")).casefold() == term.casefold():
+                        matched[term.casefold()] = (hit["id"], hit["name"])
+                        break
+
+        chembl_ids = list(dict.fromkeys(chembl_id for chembl_id, _ in matched.values()))
+        data = self._graphql(_CANDIDATE_CONTEXT_QUERY, {"efoId": efo_id, "chemblIds": chembl_ids})
+        disease = data.get("disease")
+        if disease is None:
+            raise OpenTargetsNotFoundError(f"Open Targets has no disease with ID {efo_id!r}")
+        clinical = disease.get("drugAndClinicalCandidates") or {}
+        total_clinical = clinical.get("count")
+        if not isinstance(total_clinical, int):
+            raise OpenTargetsParseError("'disease.drugAndClinicalCandidates.count' was missing or not an integer")
+        stage_by_drug = {
+            row["drug"]["id"]: row["maxClinicalStage"]
+            for row in (clinical.get("rows") or [])
+            if isinstance(row.get("drug"), dict) and row["drug"].get("id") and row.get("maxClinicalStage")
+        }
+
+        mechanisms_by_drug: dict[str, list[tuple[str, str, str, str | None]]] = {}
+        for drug in data.get("drugs") or []:
+            if not isinstance(drug, dict) or not drug.get("id"):
+                continue
+            seen: set[str] = set()
+            entries = []
+            for row in (drug.get("mechanismsOfAction") or {}).get("rows") or []:
+                for target in row.get("targets") or []:
+                    if not target.get("id") or target["id"] in seen:
+                        continue
+                    seen.add(target["id"])
+                    entries.append((target["id"], target.get("approvedSymbol") or target["id"], row.get("mechanismOfAction") or "", row.get("actionType")))
+            mechanisms_by_drug[drug["id"]] = entries
+
+        target_ids = list(dict.fromkeys(entry[0] for entries in mechanisms_by_drug.values() for entry in entries))
+        scores: dict[str, float] = {}
+        if target_ids:
+            data = self._graphql(
+                _TARGET_SCORES_FOR_DISEASE_QUERY, {"efoId": efo_id, "ensemblIds": target_ids, "size": len(target_ids)}
+            )
+            associated = ((data.get("disease") or {}).get("associatedTargets") or {}).get("rows")
+            if not isinstance(associated, list):
+                raise OpenTargetsParseError("'disease.associatedTargets.rows' was missing from the response")
+            scores = {row["target"]["id"]: row["score"] for row in associated if isinstance(row.get("target"), dict)}
+
+        candidates = []
+        for name in drug_names:
+            hit = matched.get(name.strip().casefold())
+            if hit is None:
+                candidates.append(CandidateDiseaseContext(drug_name=name))
+                continue
+            chembl_id, ot_name = hit
+            targets = [
+                CandidateTarget(
+                    ensembl_id=ensembl_id, approved_symbol=symbol, mechanism_of_action=mechanism,
+                    action_type=action_type, disease_association_score=scores.get(ensembl_id),
+                )
+                for ensembl_id, symbol, mechanism, action_type in mechanisms_by_drug.get(chembl_id, [])
+            ]
+            targets.sort(key=lambda t: -1.0 if t.disease_association_score is None else t.disease_association_score, reverse=True)
+            candidates.append(
+                CandidateDiseaseContext(
+                    drug_name=name, chembl_id=chembl_id, open_targets_name=ot_name,
+                    clinical_stage=stage_by_drug.get(chembl_id), targets=targets,
+                )
+            )
+
+        return CandidateContextSet(
+            disease_id=disease["id"],
+            disease_name=disease["name"],
+            total_clinical_candidates=total_clinical,
+            candidates=candidates,
             retrieved_at=self._now().astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         )
 
