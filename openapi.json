@@ -1,6 +1,170 @@
 {
   "components": {
     "schemas": {
+      "CandidateContextQuery": {
+        "description": "A request for Open Targets disease context on a list of ranked drugs.\nExactly one of ``disease_name``/``disease_id`` should be given, resolved\nthe same way as ``DiseaseBiologyQuery``.",
+        "properties": {
+          "disease_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disease Id"
+          },
+          "disease_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disease Name"
+          },
+          "drug_names": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Drug Names",
+            "type": "array"
+          }
+        },
+        "required": [
+          "drug_names"
+        ],
+        "title": "CandidateContextQuery",
+        "type": "object"
+      },
+      "CandidateContextResponse": {
+        "description": "What ``POST /api/v1/candidate-context`` returns. ``resolved_from`` is\nset only when ``disease_name`` was given and had to be resolved first, so\na caller can show which Open Targets disease the context is about.",
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/CandidateContextSet"
+          },
+          "disclaimer": {
+            "default": "Research context from Open Targets. A clinical record or a target association is a lead for review, not evidence that the drug works for the disease.",
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "resolved_from": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DiseaseMatch"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved From"
+          }
+        },
+        "required": [
+          "context"
+        ],
+        "title": "CandidateContextResponse",
+        "type": "object"
+      },
+      "CandidateContextSet": {
+        "description": "Open Targets disease context for a list of ranked drugs, in the order\nthey were asked for. ``total_clinical_candidates`` is how many drugs Open\nTargets records as approved or in clinical development for the disease\noverall, so a reader can see how crowded the disease already is.",
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateDiseaseContext"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "disease_id": {
+            "title": "Disease Id",
+            "type": "string"
+          },
+          "disease_name": {
+            "title": "Disease Name",
+            "type": "string"
+          },
+          "retrieved_at": {
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "total_clinical_candidates": {
+            "title": "Total Clinical Candidates",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "disease_id",
+          "disease_name",
+          "total_clinical_candidates",
+          "retrieved_at"
+        ],
+        "title": "CandidateContextSet",
+        "type": "object"
+      },
+      "CandidateDiseaseContext": {
+        "description": "What Open Targets records about one ranked drug in the context of the\nranked disease. ``chembl_id`` is ``None`` when the drug's name did not map\nexactly (case aside) to an Open Targets drug; every other field is then\nempty, because nothing was looked up for it. ``clinical_stage`` is Open\nTargets' own highest clinical stage for this drug *for this disease*\n(``APPROVAL``, ``PHASE_3``, ...), or ``None`` when Open Targets has no\nclinical record pairing them.",
+        "properties": {
+          "chembl_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chembl Id"
+          },
+          "clinical_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Open Targets' highest clinical stage for this drug and disease, e.g. APPROVAL or PHASE_2",
+            "title": "Clinical Stage"
+          },
+          "drug_name": {
+            "title": "Drug Name",
+            "type": "string"
+          },
+          "open_targets_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Targets Name"
+          },
+          "targets": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateTarget"
+            },
+            "title": "Targets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "drug_name"
+        ],
+        "title": "CandidateDiseaseContext",
+        "type": "object"
+      },
       "CandidateDrug": {
         "description": "One ranked candidate drug for a ``DiseaseQuery``.",
         "properties": {
@@ -77,6 +241,53 @@
           "method"
         ],
         "title": "CandidateScore",
+        "type": "object"
+      },
+      "CandidateTarget": {
+        "description": "One protein a candidate drug acts on, by Open Targets' (ChEMBL-curated)\nmechanism-of-action records, with how strongly Open Targets associates\nthat protein with the disease being ranked. ``disease_association_score``\nis ``None`` when Open Targets reports no association between this target\nand the disease -- never defaulted to 0, which would read as a scored\n\"weak association\" rather than \"none recorded\".",
+        "properties": {
+          "action_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action Type"
+          },
+          "approved_symbol": {
+            "title": "Approved Symbol",
+            "type": "string"
+          },
+          "disease_association_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Open Targets' overall association score (0-1) for this target and the disease, if any",
+            "title": "Disease Association Score"
+          },
+          "ensembl_id": {
+            "title": "Ensembl Id",
+            "type": "string"
+          },
+          "mechanism_of_action": {
+            "title": "Mechanism Of Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ensembl_id",
+          "approved_symbol",
+          "mechanism_of_action"
+        ],
+        "title": "CandidateTarget",
         "type": "object"
       },
       "ClinicalTrialEvidence": {
@@ -1798,6 +2009,44 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/candidate-context": {
+      "post": {
+        "operationId": "lookup_candidate_context_api_v1_candidate_context_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CandidateContextQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidateContextResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lookup Candidate Context"
+      }
+    },
     "/api/v1/disease-biology": {
       "post": {
         "operationId": "lookup_disease_biology_api_v1_disease_biology_post",

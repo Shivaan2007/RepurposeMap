@@ -19,10 +19,14 @@ import { ContextPane } from "./components/shell/ContextPane.js";
 import { exampleDiseases } from "./components/shell/DiseasePicker.js";
 import { Sidebar, healthOf } from "./components/shell/Sidebar.js";
 import { useHashView } from "./hooks/useHashView.js";
+import { useLookup } from "./hooks/useLookup.js";
 import type { View } from "./hooks/useHashView.js";
 import { useNotebook } from "./hooks/useNotebook.js";
 import { useTheme } from "./hooks/useTheme.js";
 import { track } from "./lib/analytics.js";
+import { candidateContextKey, contextFor } from "./lib/candidateContext.js";
+import type { CandidateContextResponse } from "./components/CandidateContext.js";
+import { describeLookupFailure } from "./components/ui.js";
 import { intermediates } from "./lib/pathModel.js";
 import { loadRecent, pushRecent, saveRecent } from "./lib/recent.js";
 import { buildBriefDoc } from "./lib/researchBrief.js";
@@ -119,6 +123,22 @@ export function App() {
   const candidates = useMemo<CandidateDrug[]>(() => (ranking && ranking.model_status !== "not_available" ? (ranking.candidates ?? []) : []), [ranking]);
   const maxScore = useMemo(() => Math.max(0, ...candidates.map((candidate) => scoreOf(candidate) ?? 0)), [candidates]);
 
+  // Open Targets disease context for every ranked drug, fetched once per ranking and kept for the page's life.
+  const candidateContext = useLookup<CandidateContextResponse>("candidate-context");
+  const runCandidateContext = candidateContext.run;
+  useEffect(() => {
+    if (!disease || candidates.length === 0) return;
+    const names = candidates.map((candidate) => candidate.drug_name);
+    void runCandidateContext(
+      candidateContextKey(disease, names),
+      () => apiClient.lookupCandidateContext({ disease_name: disease, drug_names: names }),
+      (error) => describeLookupFailure(error, "Open Targets context"),
+    );
+  }, [disease, candidates, runCandidateContext]);
+  const contextState =
+    candidateContext.key !== null && disease && candidateContext.key === candidateContextKey(disease, candidates.map((candidate) => candidate.drug_name)) ? candidateContext.state : ({ phase: "idle" } as const);
+  const contexts = contextState.phase === "done" ? contextState.result.context.candidates : null;
+
   const selectedIndex = selectedId ? candidates.findIndex((candidate) => candidate.drug_id === selectedId) : -1;
   const selectedCandidate = selectedIndex >= 0 ? (candidates[selectedIndex] ?? null) : null;
   const selected: SelectedCandidate | null = selectedCandidate
@@ -192,12 +212,16 @@ export function App() {
         notes: notebook.entries
           .filter((entry) => entry.diseaseName.trim().toLowerCase() === disease.trim().toLowerCase())
           .map((entry) => ({ drugName: entry.drugName, status: entry.status, rationale: entry.rationale, notes: entry.notes, limitations: entry.limitations, followUp: entry.followUp })),
+        openTargets:
+          contextState.phase === "done"
+            ? { diseaseId: contextState.result.context.disease_id, diseaseName: contextState.result.context.disease_name, retrievedAt: contextState.result.context.retrieved_at, candidates: contextState.result.context.candidates ?? [] }
+            : null,
         dataSource: systemInfo?.data_provenance?.source ?? null,
         dataRetrieved: systemInfo?.data_provenance?.retrieved_date ?? null,
         generatedAt: new Date().toISOString(),
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [disease, ranking, selectedCandidate, pins, evidenceByKey, notebook.entries, systemInfo, view],
+    [disease, ranking, selectedCandidate, pins, evidenceByKey, notebook.entries, systemInfo, view, contextState],
   );
 
   const rankedNames = (supported ?? []).map((item) => item.disease_name);
@@ -265,6 +289,8 @@ export function App() {
                 pins={pins}
                 maxPins={MAX_PINS}
                 onSelect={selectCandidate}
+                contextState={contextState}
+                contextOf={(drugName) => contextFor(contexts, drugName)}
                 onTogglePin={togglePin}
                 onEvidence={(name) => {
                   const match = candidates.find((candidate) => candidate.drug_name === name);
@@ -308,6 +334,8 @@ export function App() {
               total={candidates.length}
               disease={disease}
               evidence={contextEvidence}
+              contextState={contextState}
+              openTargets={contextFor(contexts, selected.drugName)}
               pinned={pins.some((pin) => pin.drugId === selected.drugId)}
               pinsFull={pins.length >= MAX_PINS}
               inNotebook={notebook.has(selected.drugName, disease)}
