@@ -99,6 +99,9 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
   gap: var(--space-5);
+  /* Each panel is as tall as its own content: stretching them to the tallest
+     in the row left the short ones mostly empty. */
+  align-items: start;
 }
 
 .panel-title {
@@ -930,26 +933,37 @@
 .contours { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .06; pointer-events: none; color: var(--ink); }
 
 /* Disease context panel */
-/* Description across the top, then the facts side by side. A two-column
-   split left a tall gap under a short description, which read as a panel
-   that had failed to load. */
+/* One row of columns: the description beside the facts, each as wide as it
+   needs. A two-column split left a tall gap under a short description, which
+   read as a panel that had failed to load. */
 .context-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr);
   gap: var(--space-5);
   align-items: start;
 }
 
-.context-text {
-  max-width: 68ch;
+/* The facts' blocks are the panel's own cells, so a short description does not
+   leave a column of empty space beside a tall list. The description holds the
+   first column, the two short lists stack in the second, and the pathway list,
+   which is the long one, takes the third. */
+.context-facts {
+  display: contents;
 }
 
-.context-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: var(--space-5);
-  margin: 0;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
+.context-text {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.context-facts > div:nth-child(1),
+.context-facts > div:nth-child(2) {
+  grid-column: 2;
+}
+
+.context-facts > div:nth-child(3) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
 }
 
 .context-facts dt {
@@ -975,7 +989,15 @@
 }
 
 @media (max-width: 960px) {
-  .context-facts {
+  .context-panel {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .context-text,
+  .context-facts > div:nth-child(1),
+  .context-facts > div:nth-child(2),
+  .context-facts > div:nth-child(3) {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
