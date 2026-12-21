@@ -9,7 +9,20 @@ type Module = components["schemas"]["DiseaseBiologyModule"];
  * A chip is lit only where Open Targets' own therapeutic areas place the
  * disease there, and every lit chip says which area lit it and links to it. */
 export function BodySystemStrip({ module }: { module: Module }) {
-  const reading = readBodySystems(module.therapeutic_area_terms);
+  // An API that predates `therapeutic_area_terms` sends none at all. That is not
+  // the same as a disease Open Targets files nowhere, so it is said differently.
+  const terms = module.therapeutic_area_terms;
+  const names = module.therapeutic_areas ?? [];
+  if (!terms) {
+    return (
+      <p className="muted">
+        This API does not report the IDs of Open Targets' therapeutic areas, so no system can be linked to its source.
+        {names.length > 0 ? ` Open Targets files this disease under: ${names.map(categoryLabel).join(", ")}.` : ""}
+      </p>
+    );
+  }
+
+  const reading = readBodySystems(terms);
 
   if (reading.lit.length === 0 && reading.otherAreas.length === 0) {
     return <p className="muted">Open Targets files this term under no therapeutic area, so no body system is shown.</p>;
@@ -72,6 +85,7 @@ export function BodySystemStrip({ module }: { module: Module }) {
 
 /** The lit systems alone, for the compact biology panel on the overview. */
 export function BodySystemChips({ module }: { module: Module }) {
+  if (!module.therapeutic_area_terms) return null;
   const reading = readBodySystems(module.therapeutic_area_terms);
   if (reading.lit.length === 0) return null;
   return (

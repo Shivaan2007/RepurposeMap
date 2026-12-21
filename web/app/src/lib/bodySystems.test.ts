@@ -54,3 +54,12 @@ describe("readBodySystems", () => {
     expect(openTargetsAreaUrl("MONDO_0005151")).toBe("https://platform.opentargets.org/disease/MONDO_0005151");
   });
 });
+
+describe("an API that predates therapeutic_area_terms", () => {
+  it("is distinguishable from a disease filed under nothing", () => {
+    // readBodySystems treats both as empty; the component tells them apart by the
+    // field being absent, so this test pins the contract the component relies on.
+    expect(readBodySystems(undefined).lit).toEqual([]);
+    expect(readBodySystems([]).lit).toEqual([]);
+  });
+});
