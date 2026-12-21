@@ -31,7 +31,7 @@ RepurposeMap is **not** a treatment recommendation system. It does not:
 
 ### The workflow
 
-Home (search) -> Overview -> Candidates (each with its Open Targets disease context: clinical stage for this disease and the drug's targets' association with it) -> Biology (an "About this disease" panel from Open Targets, the body systems it files the disease under, explanation-path chains, all associated genes) -> Targets -> Evidence (literature, trials, safety labels, source status) -> Compare -> Notebook -> Research brief (preview and Markdown download), with a Provenance page showing which artifact each number came from.
+Home (search) -> Overview -> Candidates (each with its Open Targets disease context: clinical stage for this disease and the drug's targets' association with it) -> Biology (an "About this disease" panel from Open Targets, the body systems it files the disease under, Reactome's own pathway figure for the selected candidate, explanation-path chains, all associated genes) -> Targets -> Evidence (literature, trials, safety labels, source status) -> Compare -> Notebook -> Research brief (preview and Markdown download), with a Provenance page showing which artifact each number came from.
 
 | | |
 |---|---|

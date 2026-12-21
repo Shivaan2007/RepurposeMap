@@ -1010,3 +1010,28 @@
     grid-row: auto;
   }
 }
+
+/* ---------- Reactome pathway figure ---------- */
+.reactome-figure {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 52rem;
+  margin: 0;
+}
+
+.reactome-figure img {
+  width: 100%;
+  height: auto;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.reactome-figure figcaption {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.figure-title {
+  font-weight: 600;
+}

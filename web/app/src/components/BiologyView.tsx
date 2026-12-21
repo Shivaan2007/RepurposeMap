@@ -11,6 +11,7 @@ import { intermediates } from "../lib/pathModel.js";
 import type { CandidateDrug, QueryState, SelectedCandidate } from "../lib/types.js";
 import { AllGenes } from "./AllGenes.js";
 import { BodySystemStrip } from "./BodySystems.js";
+import { ReactomeFigure } from "./ReactomeFigure.js";
 import { DiseaseContext } from "./DiseaseContext.js";
 import { PathChain } from "./PathChain.js";
 import { EmptyState, Flag, Notice, PageHead, ScoreBar, Section, Skeleton, describeLookupFailure } from "./ui.js";
@@ -81,6 +82,17 @@ export function BiologyView({ disease, ranking, selected, candidate, onOpenTarge
       <Section title="Explanation paths" id="paths-heading" aside={selected ? <Flag>{selected.drugName}</Flag> : null}>
         <Paths ranking={ranking} selected={selected} candidate={candidate} disease={disease} onOpenTarget={onOpenTarget} onSelectRank={onSelectRank} />
       </Section>
+
+      {selected && candidate && (
+        <Section title="Pathway figure" id="pathway-figure-heading" aside={<span>Source: Reactome</span>}>
+          <ReactomeFigure
+            drugName={selected.drugName}
+            pathGenes={intermediates(candidate.explanation_paths ?? [])
+              .filter((node) => node.type.toLowerCase().includes("gene"))
+              .map((node) => node.name)}
+          />
+        </Section>
+      )}
 
       <Section title="Genes associated with the disease" id="genes-heading">
         <form className="lookup-form" onSubmit={submit}>
