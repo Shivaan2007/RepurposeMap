@@ -25,7 +25,8 @@ const HUMAN_TAXON = "9606";
 /** Pathways about how the body takes up, moves or breaks down a drug. They are
  * real Reactome pathways, but they do not show how the drug acts, so they are
  * not used as the figure for a candidate. */
-const ADME_PATTERN = /\bADME\b|absorption|metabolism of|transport of|biotransformation|excretion|disposition/i;
+const ADME_PATTERN =
+  /\bADME\b|absorption|metabolism of|transport of|biotransformation|excretion|disposition|functionalization of compounds|biological oxidations|\bphase (i|ii)\b|conjugation of/i;
 
 export interface ReactomeEntry {
   stId: string;
@@ -37,6 +38,9 @@ export interface ReactomeEntry {
 export interface ReactomePathway {
   stId: string;
   name: string;
+  /** Whether Reactome holds a diagram for it. One without a diagram exports as
+   * an empty image, so it is not used as the figure. */
+  hasDiagram: boolean;
 }
 
 export type FigureSource =
@@ -53,14 +57,13 @@ export function pathwayBrowserUrl(stId: string): string {
   return `https://reactome.org/PathwayBrowser/#/${encodeURIComponent(stId)}`;
 }
 
-/** Reactome's own PNG of a pathway diagram. `select` highlights an entity in
- * it; `flag` flags entities by identifier (a gene symbol, for the target
- * route), which is how Reactome's own browser marks them. */
-export function diagramUrl(stId: string, { select, flag }: { select?: string | null; flag?: string[] } = {}): string {
-  const params = new URLSearchParams({ quality: "7", diagramProfile: "Standard" });
-  if (select) params.set("sel", select);
-  if (flag && flag.length > 0) params.set("flg", flag.join(","));
-  return `${CONTENT}/exporter/diagram/${encodeURIComponent(stId)}.png?${params.toString()}`;
+/** Reactome's own PNG of a pathway diagram.
+ *
+ * No `sel` or `flg`: against the live exporter `sel` washed the whole diagram
+ * in the selection colour, and `flg` changed nothing (byte-identical images),
+ * so neither is asked for and nothing claims an entity is marked. */
+export function diagramUrl(stId: string): string {
+  return `${CONTENT}/exporter/diagram/${encodeURIComponent(stId)}.png?quality=5`;
 }
 
 /** True when a pathway describes a drug's handling by the body rather than how
@@ -76,16 +79,24 @@ export function exactNameMatch(entries: ReactomeEntry[], drugName: string): Reac
   return entries.find((entry) => entry.name.trim().toLowerCase() === wanted) ?? null;
 }
 
-/** The pathway to show for a drug: the first that is not about how the body
- * handles the drug, keeping Reactome's own order. */
+/** The pathway to show for a drug: the first that Reactome has a diagram for
+ * and that is not about how the body handles the drug, keeping Reactome's own
+ * order. */
 export function pickDrugPathway(pathways: ReactomePathway[]): ReactomePathway | null {
-  return pathways.find((pathway) => !isAdmePathway(pathway.name)) ?? null;
+  return pathways.find((pathway) => pathway.hasDiagram && !isAdmePathway(pathway.name)) ?? null;
 }
 
 async function getJson(url: string, signal?: AbortSignal): Promise<unknown> {
   const response = await fetch(url, { headers: { accept: "application/json" }, signal });
   if (!response.ok) throw new Error(`Reactome returned HTTP ${response.status}`);
   return response.json();
+}
+
+/** Reactome's search marks the matched words with HTML, e.g.
+ * `<span class="highlighting">meloxicam</span>`. The tags are stripped before
+ * the name is compared, or no name would ever match exactly. */
+export function plainName(name: string): string {
+  return name.replace(/<[^>]*>/g, "").trim();
 }
 
 function asEntries(payload: unknown): ReactomeEntry[] {
@@ -97,7 +108,7 @@ function asEntries(payload: unknown): ReactomeEntry[] {
       const entry = raw as { stId?: string; id?: string; name?: string; exactType?: string; typeName?: string };
       const stId = entry.stId ?? entry.id;
       if (!stId || !entry.name) continue;
-      entries.push({ stId, name: entry.name, typeName: entry.exactType ?? entry.typeName ?? "" });
+      entries.push({ stId, name: plainName(entry.name), typeName: entry.exactType ?? entry.typeName ?? "" });
     }
   }
   return entries;
@@ -106,7 +117,9 @@ function asEntries(payload: unknown): ReactomeEntry[] {
 /** Reactome's record of the drug itself, or null when it has none under that
  * exact name. */
 export async function findDrug(drugName: string, signal?: AbortSignal): Promise<ReactomeEntry | null> {
-  const params = new URLSearchParams({ query: drugName, species: "Homo sapiens", cluster: "true" });
+  // types=Drug is what surfaces a drug's own record: without it the search
+  // answers with the reactions that mention the drug instead.
+  const params = new URLSearchParams({ query: drugName, species: "Homo sapiens", cluster: "true", types: "Drug" });
   let payload: unknown;
   try {
     payload = await getJson(`${CONTENT}/search/query?${params.toString()}`, signal);
@@ -131,9 +144,9 @@ export async function pathwaysForEntity(stId: string, signal?: AbortSignal): Pro
   }
   const rows = Array.isArray(payload) ? payload : [];
   return rows
-    .map((raw) => raw as { stId?: string; displayName?: string; name?: string })
-    .filter((row): row is { stId: string; displayName?: string; name?: string } => typeof row.stId === "string")
-    .map((row) => ({ stId: row.stId, name: row.displayName ?? row.name ?? row.stId }));
+    .map((raw) => raw as { stId?: string; displayName?: string; name?: string; hasDiagram?: boolean })
+    .filter((row): row is { stId: string; displayName?: string; name?: string; hasDiagram?: boolean } => typeof row.stId === "string")
+    .map((row) => ({ stId: row.stId, name: row.displayName ?? row.name ?? row.stId, hasDiagram: row.hasDiagram === true }));
 }
 
 export interface EnrichedPathway extends ReactomePathway {
@@ -155,7 +168,7 @@ export async function topEnrichedPathway(genes: string[], signal?: AbortSignal):
   const payload = (await response.json()) as { pathways?: { stId?: string; name?: string; entities?: { pValue?: number } }[] };
   const first = (payload.pathways ?? [])[0];
   if (!first?.stId) return null;
-  return { stId: first.stId, name: first.name ?? first.stId, pValue: typeof first.entities?.pValue === "number" ? first.entities.pValue : null };
+  return { stId: first.stId, name: first.name ?? first.stId, hasDiagram: true, pValue: typeof first.entities?.pValue === "number" ? first.entities.pValue : null };
 }
 
 /** Reactome's current release number, for the credit line. Null when it cannot
@@ -183,5 +196,5 @@ export async function figureFor(drugName: string, pathGenes: string[], signal?: 
 
   const enriched = await topEnrichedPathway(pathGenes, signal);
   if (!enriched) return null;
-  return { pathway: { stId: enriched.stId, name: enriched.name }, source: { kind: "targets", genes: pathGenes, pValue: enriched.pValue } };
+  return { pathway: { stId: enriched.stId, name: enriched.name, hasDiagram: true }, source: { kind: "targets", genes: pathGenes, pValue: enriched.pValue } };
 }

@@ -1015,8 +1015,11 @@
 .reactome-figure {
   display: grid;
   gap: var(--space-3);
-  max-width: 52rem;
   margin: 0;
+}
+
+.reactome-figure figcaption {
+  max-width: 52rem;
 }
 
 .reactome-figure img {

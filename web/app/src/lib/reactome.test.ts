@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { diagramUrl, exactNameMatch, isAdmePathway, pathwayBrowserUrl, pickDrugPathway } from "./reactome.js";
+import { diagramUrl, exactNameMatch, isAdmePathway, pathwayBrowserUrl, pickDrugPathway, plainName } from "./reactome.js";
 
 const entries = [
   { stId: "R-ALL-9000001", name: "Meloxicam acetate", typeName: "Chemical Compound" },
@@ -22,33 +22,47 @@ describe("exactNameMatch", () => {
   });
 });
 
+describe("plainName", () => {
+  it("strips the markup Reactome's search wraps around a match", () => {
+    expect(plainName('<span class="highlighting" >meloxicam</span>')).toBe("meloxicam");
+  });
+});
+
 describe("pickDrugPathway", () => {
   it("skips pathways about how the body handles the drug", () => {
     const picked = pickDrugPathway([
-      { stId: "R-HSA-1", name: "Aspirin ADME" },
-      { stId: "R-HSA-2", name: "Metabolism of Angiotensinogen to Angiotensins" },
-      { stId: "R-HSA-3", name: "Synthesis of Prostaglandins (PG) and Thromboxanes (TX)" },
+      { stId: "R-HSA-1", name: "Aspirin ADME", hasDiagram: true },
+      { stId: "R-HSA-2", name: "Phase I - Functionalization of compounds", hasDiagram: true },
+      { stId: "R-HSA-3", name: "Synthesis of Prostaglandins (PG) and Thromboxanes (TX)", hasDiagram: true },
     ]);
     expect(picked?.stId).toBe("R-HSA-3");
   });
 
+  it("skips a pathway Reactome has no diagram for, since it would export empty", () => {
+    const picked = pickDrugPathway([
+      { stId: "R-HSA-1236382", name: "Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants", hasDiagram: false },
+      { stId: "R-HSA-9664565", name: "Signaling by ERBB2 KD Mutants", hasDiagram: true },
+    ]);
+    expect(picked?.stId).toBe("R-HSA-9664565");
+  });
+
   it("keeps Reactome's own order among the pathways it does use", () => {
     const picked = pickDrugPathway([
-      { stId: "R-HSA-10", name: "TNF signaling" },
-      { stId: "R-HSA-11", name: "Interleukin-10 signaling" },
+      { stId: "R-HSA-10", name: "TNF signaling", hasDiagram: true },
+      { stId: "R-HSA-11", name: "Interleukin-10 signaling", hasDiagram: true },
     ]);
     expect(picked?.stId).toBe("R-HSA-10");
   });
 
   it("is null when every pathway is about handling the drug", () => {
-    expect(pickDrugPathway([{ stId: "R-HSA-1", name: "Transport of small molecules" }])).toBeNull();
+    expect(pickDrugPathway([{ stId: "R-HSA-1", name: "Transport of small molecules", hasDiagram: true }])).toBeNull();
     expect(pickDrugPathway([])).toBeNull();
   });
 });
 
 describe("isAdmePathway", () => {
   it("recognises the handling pathways by name", () => {
-    for (const name of ["Aspirin ADME", "Metabolism of vitamins", "Transport of bile salts", "Drug excretion"]) {
+    for (const name of ["Aspirin ADME", "Metabolism of vitamins", "Transport of bile salts", "Drug excretion", "Phase I - Functionalization of compounds", "Biological oxidations"]) {
       expect(isAdmePathway(name)).toBe(true);
     }
   });
@@ -61,14 +75,9 @@ describe("isAdmePathway", () => {
 });
 
 describe("Reactome URLs", () => {
-  it("asks for the diagram with the drug highlighted", () => {
-    const url = diagramUrl("R-HSA-2162123", { select: "R-ALL-9000002" });
-    expect(url.startsWith("https://reactome.org/ContentService/exporter/diagram/R-HSA-2162123.png?")).toBe(true);
-    expect(url).toContain("sel=R-ALL-9000002");
-  });
-
-  it("flags genes when the figure came from the target route", () => {
-    expect(diagramUrl("R-HSA-1", { flag: ["RRM1", "EEF2"] })).toContain("flg=RRM1%2CEEF2");
+  it("asks Reactome's exporter for the diagram, with no selection parameters", () => {
+    const url = diagramUrl("R-HSA-2162123");
+    expect(url).toBe("https://reactome.org/ContentService/exporter/diagram/R-HSA-2162123.png?quality=5");
   });
 
   it("links the pathway in Reactome's own browser", () => {

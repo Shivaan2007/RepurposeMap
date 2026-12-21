@@ -62,10 +62,7 @@ export function ReactomeFigure({ drugName, pathGenes }: { drugName: string; path
   }
 
   const { pathway, source } = state.figure;
-  const src =
-    source.kind === "drug"
-      ? diagramUrl(pathway.stId, { select: source.entity.stId })
-      : diagramUrl(pathway.stId, { flag: source.genes.slice(0, 10) });
+  const src = diagramUrl(pathway.stId);
 
   return (
     <figure className="reactome-figure">
@@ -78,12 +75,9 @@ export function ReactomeFigure({ drugName, pathGenes }: { drugName: string; path
           .
         </p>
       ) : (
-        <img
-          src={src}
-          alt={`Reactome diagram of ${pathway.name}, with ${source.kind === "drug" ? drugName : "the candidate's target genes"} highlighted`}
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-        />
+        <a href={pathwayBrowserUrl(pathway.stId)} target="_blank" rel="noreferrer" title="Open this diagram in Reactome, where it can be zoomed and explored">
+          <img src={src} alt={`Reactome's curated diagram of ${pathway.name}`} loading="lazy" onError={() => setImageFailed(true)} />
+        </a>
       )}
       <figcaption>
         <p className="figure-title">
@@ -94,17 +88,20 @@ export function ReactomeFigure({ drugName, pathGenes }: { drugName: string; path
         </p>
         <p className="table-note">
           {source.kind === "drug" ? (
-            <>Reactome places {drugName} in this pathway and it is highlighted in the diagram. Pathways describing how the body absorbs, moves or breaks a drug down are skipped, because they do not show how it acts.</>
+            <>
+              Reactome places {drugName} in this pathway (as <span className="mono">{source.entity.stId}</span>). Pathways describing how the body absorbs, moves or breaks a drug down are skipped,
+              because they do not show how it acts. Nothing in the diagram is marked for this drug: open it in Reactome to find it.
+            </>
           ) : (
             <>
               Reactome curates no pathway for {drugName}, so this is the pathway most enriched for the genes on its explanation paths ({source.genes.slice(0, 5).join(", ")}
-              {source.genes.length > 5 ? `, +${source.genes.length - 5} more` : ""}), which are flagged in the diagram
-              {source.pValue !== null ? `, p = ${source.pValue.toExponential(1)}` : ""}. Enrichment over a gene list is not evidence that the drug acts here.
+              {source.genes.length > 5 ? `, +${source.genes.length - 5} more` : ""})
+              {source.pValue !== null ? `, p = ${source.pValue.toExponential(1)}` : ""}. Enrichment over a gene list is not evidence that the drug acts here, and nothing in the diagram is marked for those genes.
             </>
           )}
         </p>
         <p className="table-note">
-          Diagram: Reactome{release ? `, release ${release}` : ""}, used under{" "}
+          The diagram is shown whole and is too small to read here: open it in Reactome to zoom and follow it. Diagram: Reactome{release ? `, release ${release}` : ""}, used under{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
             CC BY 4.0
           </a>
