@@ -44,6 +44,25 @@ describe("research brief", () => {
     expect(markdown).toContain("source commit not recorded");
     expect(markdown).not.toContain("No explanation paths were exported");
   });
+  it("adds Open Targets context with its source when it was loaded, and only then", () => {
+    const withContext = briefToMarkdown(
+      buildBriefDoc({
+        ...base,
+        openTargets: {
+          diseaseId: "MONDO_X",
+          diseaseName: "disease X",
+          retrievedAt: "2026-12-10T00:00:00Z",
+          candidates: [{ drug_name: "drugA", chembl_id: "CHEMBL1", clinical_stage: "PHASE_2", targets: [{ approved_symbol: "GENE1", disease_association_score: 0.5 }, { approved_symbol: "GENE2", disease_association_score: null }] }],
+        },
+      }),
+    );
+    expect(withContext).toContain("Open Targets context");
+    expect(withContext).toContain("Phase 2 for this disease; targets GENE1 0.50");
+    expect(withContext).not.toContain("GENE2");
+    expect(withContext).toContain("disease X (MONDO_X)");
+    expect(briefToMarkdown(buildBriefDoc(base))).not.toContain("Open Targets context");
+  });
+
   it("never invents a ranking when none is available", () => {
     const markdown = briefToMarkdown(buildBriefDoc({ ...base, ranking: null, selected: null }));
     expect(markdown).toContain("No drug ranking is available");

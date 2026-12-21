@@ -20,7 +20,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from repurposemap.biology import DiseaseBiologyModule, DiseaseGeneList, DiseaseMatch, TargetMatch, TargetScorecard
+from repurposemap.biology import CandidateContextSet, DiseaseBiologyModule, DiseaseGeneList, DiseaseMatch, TargetMatch, TargetScorecard
 from repurposemap.evidence import EvidenceBundle, EvidenceSource
 
 # --------------------------------------------------------------------------
@@ -342,3 +342,31 @@ class TargetScorecardResponse(BaseModel):
     scorecard: TargetScorecard
     resolved_from: list[TargetMatch] | None = None
     disclaimer: str = "Research evidence integration from Open Targets. Tractability is not a guarantee a drug can be developed."
+
+
+# --------------------------------------------------------------------------
+# Live today: /api/v1/candidate-context
+# --------------------------------------------------------------------------
+
+
+class CandidateContextQuery(BaseModel):
+    """A request for Open Targets disease context on a list of ranked drugs.
+    Exactly one of ``disease_name``/``disease_id`` should be given, resolved
+    the same way as ``DiseaseBiologyQuery``."""
+
+    disease_name: str | None = None
+    disease_id: str | None = None
+    drug_names: list[str] = Field(min_length=1, max_length=50)
+
+
+class CandidateContextResponse(BaseModel):
+    """What ``POST /api/v1/candidate-context`` returns. ``resolved_from`` is
+    set only when ``disease_name`` was given and had to be resolved first, so
+    a caller can show which Open Targets disease the context is about."""
+
+    context: CandidateContextSet
+    resolved_from: list[DiseaseMatch] | None = None
+    disclaimer: str = (
+        "Research context from Open Targets. A clinical record or a target association "
+        "is a lead for review, not evidence that the drug works for the disease."
+    )

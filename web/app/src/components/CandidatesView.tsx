@@ -4,6 +4,8 @@ import { fixed } from "../lib/format.js";
 import { scoreOf } from "../lib/types.js";
 import type { CandidateDrug, Pin, QueryState } from "../lib/types.js";
 import type { View } from "../hooks/useHashView.js";
+import { CandidateContextCell, CandidateContextSource } from "./CandidateContext.js";
+import type { CandidateContextState, CandidateDiseaseContext } from "./CandidateContext.js";
 import { EmptyState, Flag, Notice, PageHead, ScoreBar, Skeleton } from "./ui.js";
 
 type SortKey = "rank" | "name";
@@ -15,12 +17,14 @@ interface CandidatesViewProps {
   pins: Pin[];
   maxPins: number;
   onSelect: (candidate: CandidateDrug, rank: number) => void;
+  contextState: CandidateContextState;
+  contextOf: (drugName: string) => CandidateDiseaseContext | null;
   onTogglePin: (pin: Pin) => void;
   onEvidence: (drugName: string) => void;
   onView: (view: View) => void;
 }
 
-export function CandidatesView({ disease, state, selectedId, pins, maxPins, onSelect, onTogglePin, onEvidence, onView }: CandidatesViewProps) {
+export function CandidatesView({ disease, state, selectedId, pins, maxPins, onSelect, contextState, contextOf, onTogglePin, onEvidence, onView }: CandidatesViewProps) {
   const [sort, setSort] = useState<SortKey>("rank");
   const [withPathsOnly, setWithPathsOnly] = useState(false);
 
@@ -105,6 +109,7 @@ export function CandidatesView({ disease, state, selectedId, pins, maxPins, onSe
                       Model score
                     </th>
                     <th scope="col">Explanation</th>
+                    <th scope="col">Open Targets context</th>
                     <th scope="col" className="col-actions">
                       <span className="visually-hidden">Actions</span>
                     </th>
@@ -133,20 +138,31 @@ export function CandidatesView({ disease, state, selectedId, pins, maxPins, onSe
                           </span>
                         </td>
                         <td>{paths > 0 ? <Flag tone="neutral">{paths} graph {paths === 1 ? "path" : "paths"}</Flag> : <span className="muted">No path recorded</span>}</td>
+                        <td className="col-context">
+                          {contextState.phase === "loading" ? (
+                            <span className="muted">Loading...</span>
+                          ) : contextState.phase === "done" ? (
+                            <CandidateContextCell context={contextOf(candidate.drug_name)} />
+                          ) : (
+                            <span className="muted">Unavailable</span>
+                          )}
+                        </td>
                         <td className="col-actions">
-                          <button type="button" className="button button-small" onClick={() => onEvidence(candidate.drug_name)}>
-                            Evidence
-                          </button>
-                          <button
-                            type="button"
-                            className="button button-small"
-                            aria-pressed={pinned}
-                            onClick={() => onTogglePin(pin)}
-                            disabled={!pinned && pins.length >= maxPins}
-                            title={!pinned && pins.length >= maxPins ? `You can compare up to ${maxPins} candidates` : undefined}
-                          >
-                            {pinned ? "In compare" : "Compare"}
-                          </button>
+                          <div className="row-actions">
+                            <button type="button" className="button button-small" onClick={() => onEvidence(candidate.drug_name)}>
+                              Evidence
+                            </button>
+                            <button
+                              type="button"
+                              className="button button-small"
+                              aria-pressed={pinned}
+                              onClick={() => onTogglePin(pin)}
+                              disabled={!pinned && pins.length >= maxPins}
+                              title={!pinned && pins.length >= maxPins ? `You can compare up to ${maxPins} candidates` : undefined}
+                            >
+                              {pinned ? "In compare" : "Compare"}
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     );
@@ -154,6 +170,7 @@ export function CandidatesView({ disease, state, selectedId, pins, maxPins, onSe
                 </tbody>
               </table>
             </div>
+            <CandidateContextSource state={contextState} disease={disease} />
             {rows.length === 0 && <Notice>No candidate in this list has an explanation path. Clear the filter to see all.</Notice>}
           </>
         )}

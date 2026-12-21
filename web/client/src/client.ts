@@ -6,6 +6,8 @@
 
 import type { components } from "./types.js";
 
+type CandidateContextQuery = components["schemas"]["CandidateContextQuery"];
+type CandidateContextResponse = components["schemas"]["CandidateContextResponse"];
 type DiseaseBiologyQuery = components["schemas"]["DiseaseBiologyQuery"];
 type DiseaseBiologyResponse = components["schemas"]["DiseaseBiologyResponse"];
 type DiseaseGenesQuery = components["schemas"]["DiseaseGenesQuery"];
@@ -141,6 +143,20 @@ export class RepurposeMapClient {
    */
   lookupTargetScorecard(query: TargetScorecardQuery): Promise<TargetScorecardResponse> {
     return this.request<TargetScorecardResponse>("/api/v1/target-scorecard", {
+      method: "POST",
+      body: JSON.stringify(query),
+    });
+  }
+
+  /**
+   * Open Targets disease context for each ranked drug: its clinical stage
+   * for the disease (if Open Targets records one), the proteins it acts on,
+   * and how strongly each is associated with the disease. Same error-shape
+   * convention as `lookupDiseaseBiology`. A drug with no exact Open Targets
+   * match comes back with `chembl_id: null`, which is an answer, not an error.
+   */
+  lookupCandidateContext(query: CandidateContextQuery): Promise<CandidateContextResponse> {
+    return this.request<CandidateContextResponse>("/api/v1/candidate-context", {
       method: "POST",
       body: JSON.stringify(query),
     });

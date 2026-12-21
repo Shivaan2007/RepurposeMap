@@ -14,7 +14,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding-bottom: var(--space-5);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
   border-bottom: 1px solid var(--rule-strong);
 }
 
@@ -46,7 +46,7 @@
 }
 
 .section {
-  margin-top: var(--space-6);
+  margin-top: var(--space-7);
 }
 
 .section-head {
@@ -55,7 +55,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .section-title {
@@ -99,6 +99,9 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
   gap: var(--space-5);
+  /* Each panel is as tall as its own content: stretching them to the tallest
+     in the row left the short ones mostly empty. */
+  align-items: start;
 }
 
 .panel-title {
@@ -643,9 +646,11 @@
 
 /* ---------- Brief ---------- */
 .brief-preview {
-  max-width: 52rem;
+  max-width: 58rem;
   min-width: 0;
-  overflow-wrap: anywhere;
+  /* break-word, not anywhere: anywhere lets a table column shrink below its
+     longest word, which split drug names mid-word in the ranking table. */
+  overflow-wrap: break-word;
   padding: var(--space-6);
   margin-top: var(--space-4);
   background: var(--raised);
@@ -657,6 +662,13 @@
   font-family: var(--font-display);
   font-size: 1.75rem;
   margin-bottom: var(--space-1);
+}
+
+/* Prose keeps a readable measure even though the card is wide enough for the
+   ranking table. */
+.brief-section > p,
+.brief-section > ul {
+  max-width: 46rem;
 }
 
 .brief-section {
@@ -930,17 +942,37 @@
 .contours { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .06; pointer-events: none; color: var(--ink); }
 
 /* Disease context panel */
+/* One row of columns: the description beside the facts, each as wide as it
+   needs. A two-column split left a tall gap under a short description, which
+   read as a panel that had failed to load. */
 .context-panel {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-5);
   align-items: start;
 }
 
+/* The facts' blocks are the panel's own cells, so a short description does not
+   leave a column of empty space beside a tall list. The description holds the
+   first column, the two short lists stack in the second, and the pathway list,
+   which is the long one, takes the third. */
 .context-facts {
-  display: grid;
-  gap: var(--space-4);
-  margin: 0;
+  display: contents;
+}
+
+.context-text {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.context-facts > div:nth-child(1),
+.context-facts > div:nth-child(2) {
+  grid-column: 2;
+}
+
+.context-facts > div:nth-child(3) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
 }
 
 .context-facts dt {
@@ -969,4 +1001,40 @@
   .context-panel {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .context-text,
+  .context-facts > div:nth-child(1),
+  .context-facts > div:nth-child(2),
+  .context-facts > div:nth-child(3) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* ---------- Reactome pathway figure ---------- */
+.reactome-figure {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.reactome-figure figcaption {
+  max-width: 52rem;
+}
+
+.reactome-figure img {
+  width: 100%;
+  height: auto;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.reactome-figure figcaption {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.figure-title {
+  font-weight: 600;
 }

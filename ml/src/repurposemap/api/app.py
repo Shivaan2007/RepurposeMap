@@ -15,6 +15,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
+from repurposemap.api.candidate_context import router as candidate_context_router
 from repurposemap.api.cors import get_allowed_origins
 from repurposemap.api.disease_biology import router as disease_biology_router
 from repurposemap.api.disease_genes import router as disease_genes_router
@@ -50,6 +51,7 @@ def create_app() -> FastAPI:
     app.include_router(disease_biology_router)
     app.include_router(disease_genes_router)
     app.include_router(target_scorecard_router)
+    app.include_router(candidate_context_router)
     return app
 
 

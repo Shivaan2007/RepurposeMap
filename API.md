@@ -8,10 +8,10 @@ Python research engine -> FastAPI + Pydantic -> OpenAPI
     -> generated TypeScript client -> future React research workspace
 ```
 
-Seven real endpoints exist today: `/health`, `/api/v1/system/info`,
+Eight real endpoints exist today: `/health`, `/api/v1/system/info`,
 `POST /api/v1/evidence`, `POST /api/v1/disease-biology`,
-`POST /api/v1/target-scorecard`, `POST /api/v1/rank`, and
-`GET /api/v1/rank/diseases`. `POST /api/v1/rank` is backed by the
+`POST /api/v1/candidate-context`, `POST /api/v1/target-scorecard`,
+`POST /api/v1/rank`, and `GET /api/v1/rank/diseases`. `POST /api/v1/rank` is backed by the
 precomputed serving mechanism (`repurposemap.serving`) rather than live
 model inference -- see "Precomputed ranking serving" below. `data/serving/`
 holds precomputed R-GCN rankings for 105 diseases, which this endpoint serves
@@ -166,7 +166,12 @@ see what else the name could have meant, not just the one picked. Unlike
 normal case), this endpoint has one source: a resolution/lookup failure
 raises a real HTTP error (`404` for an unresolvable name or unknown ID,
 `502` for an Open Targets failure) rather than returning `200` with an
-empty module. **This call is synchronous** for the same reason
+empty module. The module reports Open Targets' therapeutic areas twice:
+`therapeutic_areas` keeps their names as before, and
+`therapeutic_area_terms` adds each area's own Open Targets ID, which the
+frontend's body-system strip uses to light a system and link it back to
+the area that lit it. An area Open Targets reports without an ID is named
+in the first list and left out of the second, because it cannot be linked. **This call is synchronous** for the same reason
 `/api/v1/evidence` is -- see that section above. The frontend's
 `BiologyView` (`web/app/src/components/BiologyView.tsx`)
 is a thin, synchronous caller of the same endpoint.
@@ -185,6 +190,29 @@ failure). Also synchronous, for the same reason. The frontend's
 `TargetsView`
 (`web/app/src/components/TargetsView.tsx`) is a thin,
 synchronous caller.
+
+**Disease context for a ranking's candidates**: for one disease and a
+list of ranked drug names, what Open Targets records about each drug *in
+that disease*: its highest clinical stage there (`APPROVAL`, `PHASE_2`,
+... or none), the proteins the drug acts on (ChEMBL-curated
+mechanism-of-action targets) and Open Targets' own 0-1 association score
+between each of those proteins and the disease.
+
+`POST /api/v1/candidate-context` takes exactly one of `disease_name` /
+`disease_id` plus `drug_names` (1 to 50, answered in the order given),
+with the same `resolved_from` and `404`/`502` convention as
+`/api/v1/disease-biology`, and the same synchronous reasoning. A drug is
+matched to an Open Targets drug only when one of the hits from Open
+Targets' own ID mapping carries exactly that name (case aside): a near
+miss such as a related salt or ester is never substituted, and an
+unmatched drug comes back with `chembl_id: null`, which is a real answer
+and stays distinct from a failure. `total_clinical_candidates` is how
+many drugs Open Targets records in clinical development for the disease
+overall, so a reader can see how crowded it already is. At most three
+GraphQL round trips, whatever the number of drugs. The frontend's
+`CandidatesView` column, the candidate pane and the research brief all
+read this one response
+(`web/app/src/components/CandidateContext.tsx`).
 
 `repurposemap.hypothesis.RepurposingHypothesis` shows how a model score,
 explanation paths, an evidence bundle, safety flags and provenance will

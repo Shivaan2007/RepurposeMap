@@ -8,6 +8,7 @@ import { fixed } from "../lib/format.js";
 import { freshness, snapshotDate } from "../lib/evidenceModel.js";
 import { scoreOf } from "../lib/types.js";
 import type { EvidenceMeta, QueryState, SelectedCandidate } from "../lib/types.js";
+import { BodySystemChips } from "./BodySystems.js";
 import { EmptyState, Flag, PageHead, ScoreBar, Skeleton } from "./ui.js";
 
 type DiseaseBiologyResponse = components["schemas"]["DiseaseBiologyResponse"];
@@ -126,6 +127,7 @@ export function OverviewView({ disease, state, examples, selected, evidence, onS
                 <span>{biology.result.module.total_associated_targets.toLocaleString()} associated genes</span>
                 <span className="meta-text">Open Targets, {freshness(biology.result.module.retrieved_at)}</span>
               </p>
+              <BodySystemChips module={biology.result.module} />
               <ul className="mini-table">
                 {(biology.result.module.targets ?? []).slice(0, 5).map((target) => (
                   <li key={target.ensembl_id}>

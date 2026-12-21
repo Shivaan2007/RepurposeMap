@@ -351,6 +351,8 @@ select:disabled {
 
 .data-table th,
 .data-table td {
+  /* Horizontal padding stays at space-3: space-4 pushed the candidates table
+     past the frame when the candidate pane is open. */
   padding: var(--space-3) var(--space-3);
   border-bottom: 1px solid var(--rule);
   text-align: left;
@@ -392,20 +394,27 @@ select:disabled {
 }
 
 .col-actions {
-  white-space: nowrap;
   text-align: right !important;
 }
 
-.col-actions .button + .button {
-  margin-left: var(--space-2);
+/* The row's buttons sit side by side, and stack instead of being pushed out
+   of view when the table is narrowed (e.g. with the candidate pane open). */
+.col-actions .row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
 }
 
-.cell-candidate {
-  display: grid;
-  gap: 2px;
+/* A grid here would make the cell a grid container, so its own bottom border
+   stopped under the text instead of running along the row. */
+.cell-candidate .row-select,
+.cell-candidate .cell-id {
+  display: block;
 }
 
 .cell-id {
+  margin-top: 2px;
   font-size: 0.75rem;
   color: var(--ink-3);
 }
@@ -606,4 +615,73 @@ select:disabled {
   margin-top: var(--space-5);
   font-size: 0.8125rem;
   color: var(--ink-3);
+}
+
+/* Open Targets disease context on each candidate */
+.col-context {
+  min-width: 12rem;
+}
+
+.ot-cell {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  font-size: 0.8125rem;
+}
+
+.ot-targets {
+  color: var(--ink-2);
+}
+
+.ot-source {
+  flex-basis: 100%;
+  margin-top: var(--space-3);
+  max-width: 72ch;
+}
+
+.table-note.is-caution {
+  color: var(--caution);
+}
+
+/* Body systems: which organ systems Open Targets files a disease under. */
+.body-systems {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.body-systems-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+  margin: 0;
+}
+
+.system-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.system-chip {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  background: transparent;
+}
+
+.system-chip.is-lit {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-wash);
+  font-weight: 600;
+}
+
+.system-sources {
+  margin: 0;
 }

@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/v1/candidate-context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lookup Candidate Context */
+        post: operations["lookup_candidate_context_api_v1_candidate_context_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/disease-biology": {
         parameters: {
             query?: never;
@@ -162,6 +179,80 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /**
+         * CandidateContextQuery
+         * @description A request for Open Targets disease context on a list of ranked drugs.
+         *     Exactly one of ``disease_name``/``disease_id`` should be given, resolved
+         *     the same way as ``DiseaseBiologyQuery``.
+         */
+        CandidateContextQuery: {
+            /** Disease Id */
+            disease_id?: string | null;
+            /** Disease Name */
+            disease_name?: string | null;
+            /** Drug Names */
+            drug_names: string[];
+        };
+        /**
+         * CandidateContextResponse
+         * @description What ``POST /api/v1/candidate-context`` returns. ``resolved_from`` is
+         *     set only when ``disease_name`` was given and had to be resolved first, so
+         *     a caller can show which Open Targets disease the context is about.
+         */
+        CandidateContextResponse: {
+            context: components["schemas"]["CandidateContextSet"];
+            /**
+             * Disclaimer
+             * @default Research context from Open Targets. A clinical record or a target association is a lead for review, not evidence that the drug works for the disease.
+             */
+            disclaimer: string;
+            /** Resolved From */
+            resolved_from?: components["schemas"]["DiseaseMatch"][] | null;
+        };
+        /**
+         * CandidateContextSet
+         * @description Open Targets disease context for a list of ranked drugs, in the order
+         *     they were asked for. ``total_clinical_candidates`` is how many drugs Open
+         *     Targets records as approved or in clinical development for the disease
+         *     overall, so a reader can see how crowded the disease already is.
+         */
+        CandidateContextSet: {
+            /** Candidates */
+            candidates?: components["schemas"]["CandidateDiseaseContext"][];
+            /** Disease Id */
+            disease_id: string;
+            /** Disease Name */
+            disease_name: string;
+            /** Retrieved At */
+            retrieved_at: string;
+            /** Total Clinical Candidates */
+            total_clinical_candidates: number;
+        };
+        /**
+         * CandidateDiseaseContext
+         * @description What Open Targets records about one ranked drug in the context of the
+         *     ranked disease. ``chembl_id`` is ``None`` when the drug's name did not map
+         *     exactly (case aside) to an Open Targets drug; every other field is then
+         *     empty, because nothing was looked up for it. ``clinical_stage`` is Open
+         *     Targets' own highest clinical stage for this drug *for this disease*
+         *     (``APPROVAL``, ``PHASE_3``, ...), or ``None`` when Open Targets has no
+         *     clinical record pairing them.
+         */
+        CandidateDiseaseContext: {
+            /** Chembl Id */
+            chembl_id?: string | null;
+            /**
+             * Clinical Stage
+             * @description Open Targets' highest clinical stage for this drug and disease, e.g. APPROVAL or PHASE_2
+             */
+            clinical_stage?: string | null;
+            /** Drug Name */
+            drug_name: string;
+            /** Open Targets Name */
+            open_targets_name?: string | null;
+            /** Targets */
+            targets?: components["schemas"]["CandidateTarget"][];
+        };
+        /**
          * CandidateDrug
          * @description One ranked candidate drug for a ``DiseaseQuery``.
          */
@@ -195,6 +286,30 @@ export interface components {
             rank?: number | null;
             /** Value */
             value: number;
+        };
+        /**
+         * CandidateTarget
+         * @description One protein a candidate drug acts on, by Open Targets' (ChEMBL-curated)
+         *     mechanism-of-action records, with how strongly Open Targets associates
+         *     that protein with the disease being ranked. ``disease_association_score``
+         *     is ``None`` when Open Targets reports no association between this target
+         *     and the disease -- never defaulted to 0, which would read as a scored
+         *     "weak association" rather than "none recorded".
+         */
+        CandidateTarget: {
+            /** Action Type */
+            action_type?: string | null;
+            /** Approved Symbol */
+            approved_symbol: string;
+            /**
+             * Disease Association Score
+             * @description Open Targets' overall association score (0-1) for this target and the disease, if any
+             */
+            disease_association_score?: number | null;
+            /** Ensembl Id */
+            ensembl_id: string;
+            /** Mechanism Of Action */
+            mechanism_of_action: string;
         };
         /** ClinicalTrialEvidence */
         ClinicalTrialEvidence: {
@@ -280,6 +395,11 @@ export interface components {
             retrieved_at: string;
             /** Targets */
             targets?: components["schemas"]["TargetAssociation"][];
+            /**
+             * Therapeutic Area Terms
+             * @description the same categories with their Open Targets IDs; empty when Open Targets reports none
+             */
+            therapeutic_area_terms?: components["schemas"]["TherapeuticArea"][];
             /**
              * Therapeutic Areas
              * @description Open Targets' own broad categories for the disease, as reported
@@ -1009,6 +1129,18 @@ export interface components {
             scorecard: components["schemas"]["TargetScorecard"];
         };
         /**
+         * TherapeuticArea
+         * @description One Open Targets therapeutic area a disease is filed under, with the
+         *     ontology ID Open Targets itself uses for it (EFO, MONDO or OTAR), so a
+         *     reader can open that area in Open Targets rather than trust the name.
+         */
+        TherapeuticArea: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /**
          * TissueExpression
          * @description The target's expression level in one tissue, from Open Targets'
          *     baseline expression data (Expression Atlas / HPA / GTEx, as Open
@@ -1063,6 +1195,39 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    lookup_candidate_context_api_v1_candidate_context_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CandidateContextQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidateContextResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     lookup_disease_biology_api_v1_disease_biology_post: {
         parameters: {
             query?: never;
