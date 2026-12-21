@@ -14,7 +14,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding-bottom: var(--space-5);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
   border-bottom: 1px solid var(--rule-strong);
 }
 
@@ -46,7 +46,7 @@
 }
 
 .section {
-  margin-top: var(--space-6);
+  margin-top: var(--space-7);
 }
 
 .section-head {
@@ -55,7 +55,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .section-title {
@@ -646,9 +646,11 @@
 
 /* ---------- Brief ---------- */
 .brief-preview {
-  max-width: 52rem;
+  max-width: 58rem;
   min-width: 0;
-  overflow-wrap: anywhere;
+  /* break-word, not anywhere: anywhere lets a table column shrink below its
+     longest word, which split drug names mid-word in the ranking table. */
+  overflow-wrap: break-word;
   padding: var(--space-6);
   margin-top: var(--space-4);
   background: var(--raised);
@@ -660,6 +662,13 @@
   font-family: var(--font-display);
   font-size: 1.75rem;
   margin-bottom: var(--space-1);
+}
+
+/* Prose keeps a readable measure even though the card is wide enough for the
+   ranking table. */
+.brief-section > p,
+.brief-section > ul {
+  max-width: 46rem;
 }
 
 .brief-section {
