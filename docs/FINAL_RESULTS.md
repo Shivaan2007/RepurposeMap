@@ -15,9 +15,7 @@ pairs); this does not establish clinical efficacy for any candidate.
 
 ## 2. Locked-test comparison table
 
-Same four candidate rankers already in `README.md`'s "Final TransE result
-(locked test)" table, extended with the R-GCN row and a macro AP column once
-it's computed. The path/popularity/TransE values below are **copied
+The TransE locked-test comparison, extended with the R-GCN row and AP columns. The path/popularity/TransE values below are **copied
 verbatim** from the existing locked-test table -- no new locked-test
 evaluation is run to produce this file.
 

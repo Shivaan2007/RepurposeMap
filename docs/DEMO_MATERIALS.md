@@ -14,13 +14,13 @@ validated benchmark. Update this file, `docs/DEMO_SCRIPT.md` and `docs/PORTFOLIO
 
 ## Screenshots
 
-Retaken on 2026-12-10, after the frontend rebuild, from the live deployment in a real browser (1440 px wide at 2x, light mode), with real data in every
+Files 02 to 06 and 11 to 13 were retaken on 2026-12-21 and the rest earlier in December 2026, from the running app in a real browser (1440 px wide at 2x, light mode), with real data in every
 field. Nothing is mocked or edited.
 
 | File | What it shows |
 |---|---|
 | [`01-home.png`](screenshots/01-home.png) | Home page: plain-language intro, search box, example diseases with a ranking, the research-only notice. |
-| [`02-overview.png`](screenshots/02-overview.png) | Overview for breast neoplasm: ranking status and artifact, top candidates, top genes, evidence-source status. |
+| [`02-overview.png`](screenshots/02-overview.png) | Overview for breast cancer: ranking status and artifact, top candidates, top genes, evidence-source status. |
 | [`03-ranked-candidates.png`](screenshots/03-ranked-candidates.png) | Full candidate list, with raw scores, explanation-path counts and the context pane for the selected candidate. |
 | [`04-evidence-lookup.png`](screenshots/04-evidence-lookup.png) | Evidence lookup (PubMed, ClinicalTrials.gov, openFDA, DailyMed) with per-source status. |
 | [`05-compare.png`](screenshots/05-compare.png) | Compare matrix (Ranking / Biology / Live evidence / Research context), bars from zero, "Not looked up" and "Unavailable" shown explicitly. |
@@ -30,6 +30,8 @@ field. Nothing is mocked or edited.
 | [`09-target-scorecard.png`](screenshots/09-target-scorecard.png) | Target scorecard from Open Targets, linked to the selected candidate's paths. |
 | [`10-how-well-does-it-work.png`](screenshots/10-how-well-does-it-work.png) | About page: results and limits in plain language. |
 | [`11-provenance.png`](screenshots/11-provenance.png) | Provenance page: source experiment, candidate universe, serving mode, and fields "Not recorded" in the artifact. |
+| [`12-explanation-paths.png`](screenshots/12-explanation-paths.png) | Explanation paths for Gefitinib and breast cancer: 2- and 3-hop routes with their heuristic quality. |
+| [`13-reactome-pathway.png`](screenshots/13-reactome-pathway.png) | Reactome's own pathway figure for the selected candidate, with licence and source. |
 
 Not captured: the Markdown file the brief button downloads (its structure is covered by unit tests).
 

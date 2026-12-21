@@ -21,32 +21,30 @@ laptop or a Kaggle/Colab GPU session -- and produces artifacts under
 `ml/experiments/*.json`, never inside a live API request.
 
 **Provenance** (`ml/src/repurposemap/provenance`). Reads `ml/experiments/*.json`
-to answer "is a real model available right now?" honestly. This is the only
-thing that connects the offline research engine to the live API today --
+to answer "is a model configured for live inference right now?" honestly.
 `GET /api/v1/system/info` calls it to report `model.available` /
-`inference_eligible`, and it currently always resolves to `False` because no
-final-training experiment record + configured checkpoint exists yet.
+`inference_eligible`. Both are `False` on the deployed service: the final
+R-GCN experiment record exists, but no checkpoint is configured, because
+rankings are served from precomputed files rather than computed live.
 
-**Live API** (`ml/src/repurposemap/api`, served by FastAPI/uvicorn). Seven
-real routes: `/health`, `/api/v1/system/info`, `/api/v1/evidence`,
-`/api/v1/disease-biology`, `/api/v1/target-scorecard`, `/api/v1/rank`, and
-`/api/v1/rank/diseases`. **None of these ever loads PrimeKG or computes its
+**Live API** (`ml/src/repurposemap/api`, served by FastAPI/uvicorn). Ten
+routes: `/health`, `/ready`, `/api/v1/system/info`, `/api/v1/rank`,
+`/api/v1/rank/diseases`, `/api/v1/evidence`, `/api/v1/disease-biology`,
+`/api/v1/disease-genes`, `/api/v1/target-scorecard` and
+`/api/v1/candidate-context`. **None of these loads PrimeKG or computes its
 file fingerprint** (`ml/tests/test_api_no_graph_load.py` asserts this for
-health/system-info directly; evidence/biology/scorecard call external APIs,
-not the graph; rank/rank-diseases read only `data/serving/*.json`). This
-matters for deployment: the live service today has no 4M-edge graph to hold
-in memory and no multi-GB data file to ship with the container -- see
-`docs/DEPLOYMENT.md`.
+health and system-info directly; evidence and biology routes call external
+APIs, and the ranking routes read only `data/serving/*.json`). The live
+service therefore holds no graph in memory and ships no multi-GB data file.
 
-**Serving** (`ml/src/repurposemap/serving`). The mechanism that lets
-`/api/v1/rank` answer with a real precomputed ranking instead of a
-hardcoded stub, once one exists. `schemas.py` defines
-`CandidateRankingBundle` (the on-disk contract); `loader.py` reads and
-validates bundles from `data/serving/*.json`; `export_rankings.py` is the
-offline CLI that builds one from an already-ranked, already-approved
-candidate list. This package never computes or fabricates a ranking --
-`data/serving/` holds 5 bundles exported from the final R-GCN checkpoint
-(see "What 'ranking' means today vs. later" below).
+**Serving** (`ml/src/repurposemap/serving`). Lets `/api/v1/rank` answer with a
+precomputed ranking. `schemas.py` defines `CandidateRankingBundle` (the
+on-disk contract); `loader.py` reads and validates bundles from
+`data/serving/*.json`; `explanation_paths.py` attaches graph paths to already
+ranked candidates; `export_rankings.py` is the offline CLI that writes a
+bundle from an approved candidate list. This package never computes a
+ranking. `data/serving/` holds 105 bundles exported from the final R-GCN
+checkpoint, 70 of them with explanation paths.
 
 **Evidence/safety domain** (`ml/src/repurposemap/evidence`). Four live
 adapters (PubMed, ClinicalTrials.gov, openFDA, DailyMed), each raising its own
@@ -55,45 +53,28 @@ queries all four synchronously, on the request thread -- see API.md for why,
 and the plan to move this to a background job once that infrastructure exists.
 
 **Disease biology domain** (`ml/src/repurposemap/biology`). One live adapter
-(Open Targets), backing researcher-workflow steps 1 and 2 (`/api/v1/disease-biology`,
-`/api/v1/target-scorecard`). Also synchronous, same reason.
+(Open Targets), backing disease biology, the full gene list, the target
+scorecard and per-candidate disease context. Also synchronous, same reason.
 
-**Frontend** (`web/app`). A Vite/React app, one panel per workflow step, each
-a thin synchronous caller of its own endpoint via the generated
-`RepurposeMapClient` (`web/client`). Panels share the disease name typed into
-the main query (see `App.tsx`'s `sharedDiseaseName`) so a researcher doesn't
-retype it per panel, but each panel's field stays independently editable --
-there is deliberately no forced single source of truth across panels, since a
-researcher may want to look up evidence for a different disease than the one
-they ranked.
+**Frontend** (`web/app`). A Vite/React app with one view per workflow step, each
+calling its own endpoint through the generated `RepurposeMapClient`
+(`web/client`). The selected disease and candidate are shared across views
+(`App.tsx`), and the notebook is kept in the browser's local storage. Reactome
+pathway figures are requested by the browser directly from reactome.org.
 
-## What "ranking" means today vs. later
+## How rankings are served
 
-`POST /api/v1/rank` is real wire-format end-to-end (the full
-`RankingResponse` schema -- candidates, scores, explanation paths, safety
-flags -- is part of the committed OpenAPI schema) and is now backed by a
-real serving mechanism (`repurposemap.serving`, see above), not a hardcoded
-stub. It now serves real rankings: `data/serving/` holds 5 bundles exported from the final
-R-GCN checkpoint (see `docs/FINAL_RESULTS.md` and `docs/POST_RGCN_COMMANDS.md`), and any other
-disease still returns `model_status: "not_available"` with zero candidates. The served
-bundles carry scores but no explanation paths. Wiring a real model in from here is a *data*
-step, not a *code* step: run `repurposemap.serving.export_rankings` against
-the model's approved ranking output for each deployed demo disease. The
-frontend rendering (`CandidatesView.tsx`, `Rail.tsx`) and
-`RepurposingHypothesis` assembly point are already shaped to consume a real
-bundle once one lands.
+`POST /api/v1/rank` returns precomputed R-GCN rankings, never live inference:
 
-**Offline research/evaluation vs. online serving/demo:** the serving
-*mechanism* now exists as two genuinely separate code paths -- the offline
-exporter (`export_rankings.py`) and the online reader (`loader.py` +
-`api/ranking.py`) -- but there is still nothing real flowing through either
-path, because every committed experiment artifact (`ml/experiments/*.json`)
-holds aggregate metrics only, never a per-disease ranked candidate list.
-Once a model is trained and locked-test-evaluated, the exporter is the tool
-that turns its approved output into something `/api/v1/rank` can actually
-serve for a chosen set of demo diseases -- see `docs/DEPLOYMENT.md`'s
-"Serving strategy" section for why a precomputed bundle is the right default
-for a cheap V1 host over live inference.
+1. **Offline**, `ml/scripts/export_model_rankings.py` scores all 7,957 drugs for a
+   disease with the final checkpoint and writes the top 10 to `data/serving/`.
+2. **Online**, `loader.py` and `api/ranking.py` read those files. A disease with a
+   bundle returns `model_status: "ready"` and `serving_mode: "precomputed"`.
+   Any other disease returns `model_status: "not_available"` and no candidates.
+
+Adding a disease is a data step, not a code change: see
+[EXPAND_RANKINGS.md](EXPAND_RANKINGS.md). Results and their limits are in
+[FINAL_RESULTS.md](FINAL_RESULTS.md).
 
 ## Directory map
 
@@ -111,12 +92,12 @@ ml/src/repurposemap/
 ├── provenance/        # experiment-record-backed "is a model really available" service
 ├── ranking/           # path-count drug ranking (used by the path baseline, not the API)
 ├── scoring/           # path-quality / hub / promiscuity heuristics
-└── serving/           # CandidateRankingBundle schema, loader, offline exporter -- see above
+└── serving/           # CandidateRankingBundle schema, loader, offline exporter
 
 data/
 ├── raw/               # large raw datasets (PrimeKG), gitignored, never committed
 ├── sample/            # small committed samples for tests/dev
-└── serving/           # precomputed CandidateRankingBundle files, one per disease (empty today)
+└── serving/           # precomputed CandidateRankingBundle files, one per disease (105)
 
 web/
 ├── app/               # React research workspace (what a researcher opens)
