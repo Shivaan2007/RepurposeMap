@@ -16,6 +16,7 @@ from repurposemap.biology.models import (
     TargetAssociation,
     TargetMatch,
     TargetScorecard,
+    TherapeuticArea,
     TissueExpression,
     TractabilityAssessment,
 )
@@ -45,6 +46,7 @@ __all__ = [
     "TargetAssociation",
     "TargetMatch",
     "TargetScorecard",
+    "TherapeuticArea",
     "TissueExpression",
     "TractabilityAssessment",
 ]

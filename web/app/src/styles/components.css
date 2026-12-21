@@ -392,12 +392,16 @@ select:disabled {
 }
 
 .col-actions {
-  white-space: nowrap;
   text-align: right !important;
 }
 
-.col-actions .button + .button {
-  margin-left: var(--space-2);
+/* The row's buttons sit side by side, and stack instead of being pushed out
+   of view when the table is narrowed (e.g. with the candidate pane open). */
+.col-actions .row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
 }
 
 .cell-candidate {
@@ -632,4 +636,47 @@ select:disabled {
 
 .table-note.is-caution {
   color: var(--caution);
+}
+
+/* Body systems: which organ systems Open Targets files a disease under. */
+.body-systems {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.body-systems-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+  margin: 0;
+}
+
+.system-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.system-chip {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  background: transparent;
+}
+
+.system-chip.is-lit {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-wash);
+  font-weight: 600;
+}
+
+.system-sources {
+  margin: 0;
 }

@@ -50,6 +50,15 @@ class TargetAssociation(BaseModel):
     pathways: list[Pathway] = Field(default_factory=list)
 
 
+class TherapeuticArea(BaseModel):
+    """One Open Targets therapeutic area a disease is filed under, with the
+    ontology ID Open Targets itself uses for it (EFO, MONDO or OTAR), so a
+    reader can open that area in Open Targets rather than trust the name."""
+
+    id: str
+    name: str
+
+
 class Phenotype(BaseModel):
     """One Human Phenotype Ontology term Open Targets links to a disease."""
 
@@ -68,6 +77,10 @@ class DiseaseBiologyModule(BaseModel):
     disease_description: str | None = None
     therapeutic_areas: list[str] = Field(
         default_factory=list, description="Open Targets' own broad categories for the disease, as reported"
+    )
+    therapeutic_area_terms: list[TherapeuticArea] = Field(
+        default_factory=list,
+        description="the same categories with their Open Targets IDs; empty when Open Targets reports none",
     )
     total_phenotypes: int | None = Field(
         default=None, description="how many HPO phenotypes Open Targets links to this exact term; null if not reported"

@@ -5,6 +5,8 @@ import { apiClient } from "../api.js";
 import { peekLookup, storeLookup } from "../hooks/useLookup.js";
 import { freshness } from "../lib/evidenceModel.js";
 import { fixed } from "../lib/format.js";
+import { associatedTargets, stageLabel, stageTone } from "../lib/candidateContext.js";
+import type { CandidateContextLike } from "../lib/candidateContext.js";
 import { intermediates } from "../lib/pathModel.js";
 import { evidenceKey, summariseEvidence } from "../lib/types.js";
 import type { CandidateDrug, EvidenceLookupResponse, EvidenceMeta, Pin } from "../lib/types.js";
@@ -22,6 +24,8 @@ interface CompareViewProps {
   pins: Pin[];
   maxPins: number;
   candidateFor: (drugId: string) => CandidateDrug | null;
+  /** Open Targets context for one drug in the ranked disease, when it was fetched. */
+  contextOf: (drugName: string) => CandidateContextLike | null;
   universeSize: number | null;
   notebookFor: (drugName: string) => HypothesisEntry | null;
   onUnpin: (drugId: string) => void;
@@ -31,7 +35,7 @@ interface CompareViewProps {
   onOpenTarget: (gene: string) => void;
 }
 
-export function CompareView({ disease, pins, maxPins, candidateFor, universeSize, notebookFor, onUnpin, onAddByName, onEvidence, onResult, onOpenTarget }: CompareViewProps) {
+export function CompareView({ disease, pins, maxPins, candidateFor, contextOf, universeSize, notebookFor, onUnpin, onAddByName, onEvidence, onResult, onOpenTarget }: CompareViewProps) {
   const [columns, setColumns] = useState<Record<string, Column>>({});
   const [draft, setDraft] = useState("");
   const [running, setRunning] = useState(false);
@@ -182,6 +186,45 @@ export function CompareView({ disease, pins, maxPins, candidateFor, universeSize
                   })}
                 </tr>
                 <tr>
+                  <th scope="row">Clinical stage for this disease</th>
+                  {pins.map((pin) => {
+                    const context = contextOf(pin.drugName);
+                    if (!context) return <td key={pin.drugId} className="muted">Not looked up</td>;
+                    if (!context.chembl_id) return <td key={pin.drugId} className="muted">Not in Open Targets</td>;
+                    if (!context.clinical_stage) return <td key={pin.drugId} className="muted">No clinical record</td>;
+                    return (
+                      <td key={pin.drugId}>
+                        <Flag tone={stageTone(context.clinical_stage)}>{stageLabel(context.clinical_stage)}</Flag>
+                      </td>
+                    );
+                  })}
+                </tr>
+                <tr>
+                  <th scope="row">Acts on (disease association)</th>
+                  {pins.map((pin) => {
+                    const context = contextOf(pin.drugName);
+                    if (!context) return <td key={pin.drugId} className="muted">Not looked up</td>;
+                    const { associated, other } = associatedTargets(context.targets);
+                    if (associated.length === 0 && other.length === 0) return <td key={pin.drugId} className="muted">No mechanism recorded</td>;
+                    return (
+                      <td key={pin.drugId}>
+                        <ul className="plain-list">
+                          {associated.slice(0, 3).map((target) => (
+                            <li key={target.approved_symbol}>
+                              <span className="mono">{target.approved_symbol}</span> <span className="muted">{fixed(target.disease_association_score ?? 0, 2)}</span>
+                            </li>
+                          ))}
+                          {associated.length === 0 && (
+                            <li className="muted">
+                              <span className="mono">{other.slice(0, 3).map((target) => target.approved_symbol).join(", ")}</span>: no association recorded
+                            </li>
+                          )}
+                        </ul>
+                      </td>
+                    );
+                  })}
+                </tr>
+                <tr>
                   <th scope="row">Genes on its paths</th>
                   {pins.map((pin) => {
                     const candidate = candidateFor(pin.drugId);
@@ -246,6 +289,7 @@ export function CompareView({ disease, pins, maxPins, candidateFor, universeSize
               </tbody>
             </table>
           </div>
+          <p className="table-note">Clinical stage and targets are what Open Targets records for the drug in this disease; drugs are matched by exact name, and a target with no recorded association is said to have none rather than scored zero.</p>
           <p className="table-note">Counts are records returned, up to {RECORD_CAP} per source, so they show whether records exist, not how much evidence there is. "Unavailable" means a source did not answer; zero means it answered with nothing.</p>
         </>
       )}

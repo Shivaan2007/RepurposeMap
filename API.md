@@ -166,7 +166,12 @@ see what else the name could have meant, not just the one picked. Unlike
 normal case), this endpoint has one source: a resolution/lookup failure
 raises a real HTTP error (`404` for an unresolvable name or unknown ID,
 `502` for an Open Targets failure) rather than returning `200` with an
-empty module. **This call is synchronous** for the same reason
+empty module. The module reports Open Targets' therapeutic areas twice:
+`therapeutic_areas` keeps their names as before, and
+`therapeutic_area_terms` adds each area's own Open Targets ID, which the
+frontend's body-system strip uses to light a system and link it back to
+the area that lit it. An area Open Targets reports without an ID is named
+in the first list and left out of the second, because it cannot be linked. **This call is synchronous** for the same reason
 `/api/v1/evidence` is -- see that section above. The frontend's
 `BiologyView` (`web/app/src/components/BiologyView.tsx`)
 is a thin, synchronous caller of the same endpoint.

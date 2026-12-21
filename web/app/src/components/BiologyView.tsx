@@ -10,6 +10,7 @@ import { freshness } from "../lib/evidenceModel.js";
 import { intermediates } from "../lib/pathModel.js";
 import type { CandidateDrug, QueryState, SelectedCandidate } from "../lib/types.js";
 import { AllGenes } from "./AllGenes.js";
+import { BodySystemStrip } from "./BodySystems.js";
 import { DiseaseContext } from "./DiseaseContext.js";
 import { PathChain } from "./PathChain.js";
 import { EmptyState, Flag, Notice, PageHead, ScoreBar, Section, Skeleton, describeLookupFailure } from "./ui.js";
@@ -63,7 +64,14 @@ export function BiologyView({ disease, ranking, selected, candidate, onOpenTarge
         lede="What the knowledge graph connects between a candidate and the disease, and which genes Open Targets associates with the disease. A connection is a research signal, not a causal claim."
       />
 
-      {state.phase === "done" && <DiseaseContext module={state.result.module} />}
+      {state.phase === "done" && (
+        <>
+          <DiseaseContext module={state.result.module} />
+          <Section title="Body systems Open Targets files this under" id="body-systems-heading">
+            <BodySystemStrip module={state.result.module} />
+          </Section>
+        </>
+      )}
       {state.phase === "loading" && (
         <Section title="About this disease" id="disease-context-loading">
           <Skeleton rows={3} label="Loading the disease description from Open Targets" />

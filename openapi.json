@@ -494,6 +494,14 @@
             "title": "Targets",
             "type": "array"
           },
+          "therapeutic_area_terms": {
+            "description": "the same categories with their Open Targets IDs; empty when Open Targets reports none",
+            "items": {
+              "$ref": "#/components/schemas/TherapeuticArea"
+            },
+            "title": "Therapeutic Area Terms",
+            "type": "array"
+          },
           "therapeutic_areas": {
             "description": "Open Targets' own broad categories for the disease, as reported",
             "items": {
@@ -1904,6 +1912,25 @@
           "scorecard"
         ],
         "title": "TargetScorecardResponse",
+        "type": "object"
+      },
+      "TherapeuticArea": {
+        "description": "One Open Targets therapeutic area a disease is filed under, with the\nontology ID Open Targets itself uses for it (EFO, MONDO or OTAR), so a\nreader can open that area in Open Targets rather than trust the name.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "TherapeuticArea",
         "type": "object"
       },
       "TissueExpression": {

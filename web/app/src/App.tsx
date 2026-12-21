@@ -309,6 +309,7 @@ export function App() {
                 pins={pins}
                 maxPins={MAX_PINS}
                 candidateFor={(drugId) => candidates.find((candidate) => candidate.drug_id === drugId) ?? null}
+                contextOf={(drugName) => contextFor(contexts, drugName)}
                 universeSize={ranking?.artifact?.candidate_universe_size ?? null}
                 notebookFor={(drugName) => notebook.entries.find((entry) => entry.drugName.toLowerCase() === drugName.toLowerCase() && entry.diseaseName.toLowerCase() === disease.toLowerCase()) ?? null}
                 onUnpin={(drugId) => setPins((current) => current.filter((pin) => pin.drugId !== drugId))}

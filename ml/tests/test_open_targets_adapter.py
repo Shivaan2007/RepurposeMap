@@ -52,7 +52,7 @@ def demo_disease_response(rows, *, disease_id="MONDO_0000001", count=None):
                 "id": disease_id,
                 "name": "demo disease",
                 "description": "A demo disease.",
-                "therapeuticAreas": [{"name": "demo area"}],
+                "therapeuticAreas": [{"id": "OTAR_0000001", "name": "demo area"}, {"name": "unidentified area"}],
                 "phenotypes": {"count": 40, "rows": [{"phenotypeHPO": {"id": "HP_1", "name": "demo phenotype"}}]},
                 "associatedTargets": {"count": len(rows) if count is None else count, "rows": rows},
             }
@@ -294,12 +294,15 @@ def test_get_target_scorecard_raises_not_found_for_a_missing_target():
 
 def test_disease_context_fields_are_parsed_and_missing_ones_stay_missing():
     full = make_adapter(lambda *a, **k: demo_disease_response([demo_target("ENSG1")])).get_disease_biology("MONDO_0000001")
-    assert full.therapeutic_areas == ["demo area"]
+    assert full.therapeutic_areas == ["demo area", "unidentified area"]
+    # An area without an ID is still named, but cannot be linked, so it is left out of the ID'd list.
+    assert [(a.id, a.name) for a in full.therapeutic_area_terms] == [("OTAR_0000001", "demo area")]
     assert full.total_phenotypes == 40
     assert [(p.hpo_id, p.name) for p in full.phenotypes] == [("HP_1", "demo phenotype")]
 
     bare = graphql_response({"disease": {"id": "X", "name": "x", "description": None, "associatedTargets": {"count": 0, "rows": []}}})
     module = make_adapter(lambda *a, **k: bare).get_disease_biology("X")
     assert module.therapeutic_areas == []
+    assert module.therapeutic_area_terms == []
     assert module.total_phenotypes is None  # not reported is not the same as zero
     assert module.phenotypes == []

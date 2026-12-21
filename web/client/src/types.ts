@@ -396,6 +396,11 @@ export interface components {
             /** Targets */
             targets?: components["schemas"]["TargetAssociation"][];
             /**
+             * Therapeutic Area Terms
+             * @description the same categories with their Open Targets IDs; empty when Open Targets reports none
+             */
+            therapeutic_area_terms?: components["schemas"]["TherapeuticArea"][];
+            /**
              * Therapeutic Areas
              * @description Open Targets' own broad categories for the disease, as reported
              */
@@ -1122,6 +1127,18 @@ export interface components {
             /** Resolved From */
             resolved_from?: components["schemas"]["TargetMatch"][] | null;
             scorecard: components["schemas"]["TargetScorecard"];
+        };
+        /**
+         * TherapeuticArea
+         * @description One Open Targets therapeutic area a disease is filed under, with the
+         *     ontology ID Open Targets itself uses for it (EFO, MONDO or OTAR), so a
+         *     reader can open that area in Open Targets rather than trust the name.
+         */
+        TherapeuticArea: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
         };
         /**
          * TissueExpression

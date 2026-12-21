@@ -31,7 +31,7 @@ RepurposeMap is **not** a treatment recommendation system. It does not:
 
 ### The workflow
 
-Home (search) -> Overview -> Candidates (each with its Open Targets disease context: clinical stage for this disease and the drug's targets' association with it) -> Biology (an "About this disease" panel from Open Targets, explanation-path chains, all associated genes) -> Targets -> Evidence (literature, trials, safety labels, source status) -> Compare -> Notebook -> Research brief (preview and Markdown download), with a Provenance page showing which artifact each number came from.
+Home (search) -> Overview -> Candidates (each with its Open Targets disease context: clinical stage for this disease and the drug's targets' association with it) -> Biology (an "About this disease" panel from Open Targets, the body systems it files the disease under, explanation-path chains, all associated genes) -> Targets -> Evidence (literature, trials, safety labels, source status) -> Compare -> Notebook -> Research brief (preview and Markdown download), with a Provenance page showing which artifact each number came from.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ Home (search) -> Overview -> Candidates (each with its Open Targets disease cont
 | ![Disease biology](docs/screenshots/08-disease-biology.png) | ![Target scorecard](docs/screenshots/09-target-scorecard.png) |
 | ![Provenance](docs/screenshots/11-provenance.png) | ![How well does it work](docs/screenshots/10-how-well-does-it-work.png) |
 
-All captured from the live site on 2026-12-10 (1440 px wide, light mode), nothing mocked. Details: [docs/DEMO_MATERIALS.md](docs/DEMO_MATERIALS.md). Which diseases to try, and what each one shows: [docs/DEMO_DISEASES.md](docs/DEMO_DISEASES.md). How the ranked-disease list was widened to 105 (needs the trained checkpoint): [docs/EXPAND_RANKINGS.md](docs/EXPAND_RANKINGS.md).
+All captured at 1440 px wide in light mode, nothing mocked: the overview, candidates, compare and biology shots on 2026-12-21 from the app run locally against the live Open Targets API and the same precomputed rankings the site serves, the rest from the live site on 2026-12-10 (they are unchanged since). Details: [docs/DEMO_MATERIALS.md](docs/DEMO_MATERIALS.md). Which diseases to try, and what each one shows: [docs/DEMO_DISEASES.md](docs/DEMO_DISEASES.md). How the ranked-disease list was widened to 105 (needs the trained checkpoint): [docs/EXPAND_RANKINGS.md](docs/EXPAND_RANKINGS.md).
 
 ### Headline results and limits
 

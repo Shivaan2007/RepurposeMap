@@ -60,6 +60,7 @@ from repurposemap.biology.models import (
     TargetAssociation,
     TargetMatch,
     TargetScorecard,
+    TherapeuticArea,
     TissueExpression,
     TractabilityAssessment,
 )
@@ -105,7 +106,7 @@ query DiseaseBiology($efoId: String!, $size: Int!) {
     id
     name
     description
-    therapeuticAreas { name }
+    therapeuticAreas { id name }
     phenotypes(page: {index: 0, size: 12}) { count rows { phenotypeHPO { id name } } }
     associatedTargets(page: {index: 0, size: $size}, orderByScore: "genetic_association desc") {
       count
@@ -310,6 +311,11 @@ class OpenTargetsAdapter:
             disease_name=disease["name"],
             disease_description=disease.get("description"),
             therapeutic_areas=[a["name"] for a in (disease.get("therapeuticAreas") or []) if a.get("name")],
+            therapeutic_area_terms=[
+                TherapeuticArea(id=a["id"], name=a["name"])
+                for a in (disease.get("therapeuticAreas") or [])
+                if a.get("id") and a.get("name")
+            ],
             total_phenotypes=phenotype_count,
             phenotypes=phenotypes,
             total_associated_targets=total_associated_targets,

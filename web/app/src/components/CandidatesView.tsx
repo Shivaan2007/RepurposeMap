@@ -148,19 +148,21 @@ export function CandidatesView({ disease, state, selectedId, pins, maxPins, onSe
                           )}
                         </td>
                         <td className="col-actions">
-                          <button type="button" className="button button-small" onClick={() => onEvidence(candidate.drug_name)}>
-                            Evidence
-                          </button>
-                          <button
-                            type="button"
-                            className="button button-small"
-                            aria-pressed={pinned}
-                            onClick={() => onTogglePin(pin)}
-                            disabled={!pinned && pins.length >= maxPins}
-                            title={!pinned && pins.length >= maxPins ? `You can compare up to ${maxPins} candidates` : undefined}
-                          >
-                            {pinned ? "In compare" : "Compare"}
-                          </button>
+                          <div className="row-actions">
+                            <button type="button" className="button button-small" onClick={() => onEvidence(candidate.drug_name)}>
+                              Evidence
+                            </button>
+                            <button
+                              type="button"
+                              className="button button-small"
+                              aria-pressed={pinned}
+                              onClick={() => onTogglePin(pin)}
+                              disabled={!pinned && pins.length >= maxPins}
+                              title={!pinned && pins.length >= maxPins ? `You can compare up to ${maxPins} candidates` : undefined}
+                            >
+                              {pinned ? "In compare" : "Compare"}
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     );
