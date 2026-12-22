@@ -7,7 +7,7 @@ live evidence/biology sources, and local-only researcher-workflow state.
 
 ## Prerequisites
 
-- Python 3.12+ and `pip install -e ".[api]"` from `ml/` (installs FastAPI,
+- Python 3.12+ and `pip install -e ".[api]"` from the repository root (installs FastAPI,
   Pydantic, and this package).
 - Node.js 20+ and `npm install` in both `web/client` and `web/app`.
 - No API keys or secrets are required to run the demo -- see "Secrets and
@@ -19,8 +19,7 @@ live evidence/biology sources, and local-only researcher-workflow state.
 ## Backend
 
 ```bash
-cd ml
-pip install -e ".[api]"
+pip install -e ".[api]"   # from the repository root
 uvicorn repurposemap.api.app:app --reload
 ```
 
@@ -57,7 +56,7 @@ regardless of configured origins. See
 In a second terminal:
 
 ```bash
-cd web/client && npm install && npm run build
+cd web/client && npm install
 cd ../app && npm install
 npm run dev
 ```
