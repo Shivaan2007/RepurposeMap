@@ -1,92 +1,33 @@
-# Demo script (current V1 state)
+# Guided demo
 
-This walks through what's real and runnable **today**. It is not PLAN.md's
-eventual 2-minute demo video script (that one assumes a trained ranking
-model and published results, neither of which exist yet) -- this is the
-honest version for right now. Update it once ranking is wired in.
+A five-minute walkthrough of the [live site](https://repurposemap.vercel.app). To run it on your own machine instead, follow [DEMO.md](../DEMO.md).
 
-Setup: follow `DEMO.md` to get both services running locally
-(`localhost:8000` backend, `localhost:5173` frontend).
+Open the site a minute early. The API sleeps when idle, so its first response can take 30 to 60 seconds.
 
-## 1. The problem, in one line
+| Step | Do | Point out |
+|:---:|---|---|
+| **1** | On the home page, choose **Browse all 105 diseases with a ranking** and pick **breast cancer** | The site says up front which diseases it can rank |
+| **2** | Open **Candidates** | Ten drugs from a universe of 7,957, with raw model scores. A score is not a probability |
+| **3** | Select **Gefitinib** | Its clinical stage for this disease and its targets, from Open Targets |
+| **4** | Open **Biology** and scroll to **Explanation paths** | Gefitinib targets EGFR, which PrimeKG associates with breast cancer. The path describes the graph, not the model's reasoning |
+| **5** | Continue to **Pathway figure** | Reactome's own diagram, not one drawn for this project |
+| **6** | Open **Targets** | Tractability, tissue expression and prioritisation factors |
+| **7** | Open **Evidence** and look up the pair | Four live sources, each reporting whether it answered. A paper or a trial is not proof that a drug works |
+| **8** | Add a second drug and open **Compare** | Facts side by side, with no winner chosen |
+| **9** | Save a note, then open **Research brief** | The brief downloads as Markdown, with limitations and provenance |
+| **10** | Search **psoriasis** | No ranking exists, and the site says so instead of guessing |
+| **11** | Open **How well does it work?** and **Provenance** | The test result in plain language, and the artifact behind each ranking |
 
-"RepurposeMap helps a researcher find existing drugs that might treat a
-disease with no approved treatment, and -- more importantly right now --
-never pretends to have an answer it doesn't have."
+## What to say about the results
 
-## 2. System status tells the truth
+- On 100 held-out diseases, evaluated once, R-GCN reached Hits@10 0.062 and MRR 0.033, against 0.016 and 0.010 for TransE.
+- That is weak in absolute terms: about 6 in 100 known treatments reach the top 10.
+- A separate forward-looking test found no evidence of a difference between R-GCN and a popularity baseline.
 
-Open the app. Point at the system block in the left rail (`GET /api/v1/system/info`) --
-it reports whether a ranking model is actually available. Today it
-reports `False`, honestly, because no R-GCN/TransE checkpoint is wired in
-yet. Say this is deliberate: "this never fakes a model being ready."
+Check these against [FINAL_RESULTS.md](FINAL_RESULTS.md) and [TIME_TRAVEL_RESULTS.md](TIME_TRAVEL_RESULTS.md) before presenting.
 
-## 3. Search a disease
+## What not to say
 
-Type a disease into the main query (e.g. "pulmonary arterial
-hypertension") and submit. The result panel explains, plainly, that
-ranked candidates are not available for this disease in the current
-deployed dataset -- not an empty table with no explanation. Point out
-the list of diseases with a deployed ranking bundle shown above the
-query box (empty today, via `GET /api/v1/rank/diseases`) -- the UI
-tells you in advance what it can actually answer, rather than making
-you find out by a failed query. [DEMO DISEASE]: once a real model's
-approved ranking output is exported for a chosen demo disease, this
-step becomes the actual candidate-list walkthrough -- see
-`docs/DEPLOYMENT.md`'s "Serving strategy."
-
-## 4. Disease biology (real, live data)
-
-Scroll to "Disease biology." The same disease name is already filled in
-(carried over from the main query). Submit it -- this calls Open Targets
-live and shows the genes most strongly associated with the disease, ranked
-by genetic evidence, with their pathways. Point out `resolved_from`: if the
-disease name was ambiguous, the other candidates Open Targets considered
-are shown too, not hidden.
-
-## 5. Target scorecard (real, live data)
-
-Pick one of the genes just shown (e.g. its approved symbol) and look it up
-in "Target prioritization" -- tractability per drug modality, Open
-Targets' own prioritisation factors kept under their original names, and
-its top-expressing tissues.
-
-## 6. Evidence lookup + exportable brief (real, live data)
-
-Scroll to "Evidence lookup." Disease name is pre-filled; type a candidate
-drug (e.g. "sildenafil"). Submit -- this queries PubMed, ClinicalTrials.gov,
-openFDA and DailyMed live, in parallel-looking but actually sequential
-per-source calls, and shows which sources succeeded. Click "Download brief
-(Markdown)" -- this produces a real, shareable one-page evidence brief from
-the data just fetched, with no server round-trip for the export itself.
-
-## 7. Candidate comparison (real, live data, no fabricated ranking)
-
-Scroll to "Candidate comparison." Add 2-3 drug names for the same disease.
-Submit -- each column shows evidence-lookup counts side by side. Point out
-the "Model score" and "Explanation paths" rows explicitly say "not
-available (no trained model yet)" rather than being left blank or guessed.
-
-## 8. Hypothesis notebook (local, honest about scope)
-
-Add one of the candidates just compared as a tracked hypothesis, set its
-status to "Reviewing," add a note. Mention this is deliberately
-browser-local (no backend, no database) -- say so if asked, don't let it
-be mistaken for a shared/multi-device feature.
-
-## 9. Close on R-GCN status
-
-"The missing piece is ranking data itself -- an R-GCN validation search
-is actively running on Kaggle right now [give current config/status from
-`V1_RELEASE_CHECKLIST.md`]. The serving mechanism that will carry a real
-model's output into this exact UI is already built and tested
-(`repurposemap.serving`); what's missing is [FINAL MODEL]'s approved
-ranking output to export into it."
-
-## What NOT to demo yet
-
-- Ranked candidates with scores (no precomputed bundle exists yet, will show "not available").
-- A results/KPI page (doesn't exist -- no model results to publish).
-- PDF/BibTeX/RIS export (only Markdown export exists).
-- Masked case-study replay as a finished result (harness infrastructure
-  exists; not yet run against a trained model).
+- That any drug works, or is recommended, for a disease.
+- That rankings are computed live. They are precomputed; the evidence and biology lookups are live.
+- That R-GCN beats the path baseline. The two rank different candidate sets.

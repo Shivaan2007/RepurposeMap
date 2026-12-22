@@ -1,247 +1,93 @@
-# Running a local RepurposeMap demo
+# Running RepurposeMap locally
 
-A reproducible way to run the current V1 backend and frontend together,
-plus an honest audit of what would block a real deployment. This
-describes the system as it exists today: no trained ranking model, four
-live evidence/biology sources, and local-only researcher-workflow state.
+Runs the API and the web app together. No API keys, GPU or PrimeKG download are needed: the 105 precomputed rankings are in the repository.
 
 ## Prerequisites
 
-- Python 3.12+ and `pip install -e ".[api]"` from the repository root (installs FastAPI,
-  Pydantic, and this package).
-- Node.js 20+ and `npm install` in both `web/client` and `web/app`.
-- No API keys or secrets are required to run the demo -- see "Secrets and
-  environment variables" below.
-- No PrimeKG download, no GPU, no Kaggle account. The ranking endpoint is
-  a stub (see "Known limitations"), so none of the real graph/model data
-  this repo also contains is needed to run the demo.
+- Python 3.12+
+- Node.js 22
 
 ## Backend
 
+From the repository root:
+
 ```bash
-pip install -e ".[api]"   # from the repository root
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[api]"
 uvicorn repurposemap.api.app:app --reload
 ```
 
-Runs on **port 8000**. Check it with `curl localhost:8000/health` or open
-`localhost:8000/docs` for the interactive Swagger UI.
+It runs on port 8000. Interactive API docs are at `localhost:8000/docs`.
 
-**Production start command** (no `--reload`, binds to the platform's port):
+Production start command, using the port the host provides:
 
 ```bash
 uvicorn repurposemap.api.app:app --host 0.0.0.0 --port "${PORT:-8000}"
 ```
 
-`uvicorn` reads the port from its own `--port` flag, not an environment
-variable it parses itself -- `${PORT:-8000}` is a shell expansion that
-uses the hosting platform's `PORT` (Render, Heroku, etc. all set one) and
-falls back to 8000 locally. No code change was needed for this.
-
-**CORS**: set `REPURPOSEMAP_CORS_ORIGINS` to a comma-separated list of the
-origin(s) allowed to call this API cross-origin, e.g.
-
-```bash
-REPURPOSEMAP_CORS_ORIGINS=https://app.example.com,https://staging.example.com
-```
-
-Unset, it defaults to the Vite dev server's own origins
-(`http://localhost:5173`, `http://127.0.0.1:5173`) so local development
-needs no configuration. `*` is never combined with credentialed requests
--- this API sends no cookies, so `allow_credentials` is always `False`
-regardless of configured origins. See
-`ml/src/repurposemap/api/cors.py`.
-
 ## Frontend
 
-In a second terminal:
+In a second terminal, from the repository root:
 
 ```bash
-cd web/client && npm install
-cd ../app && npm install
+(cd web/client && npm ci)
+cd web/app
+npm ci
 npm run dev
 ```
 
-Runs on **port 5173** (Vite's default). `web/app/vite.config.ts` proxies
-`/api` and `/health` to `http://localhost:8000`, so the backend must
-already be running on port 8000 for the frontend to work in dev mode (no
-`VITE_API_BASE_URL` needed locally).
+It runs on port 5173 and forwards `/api` and `/health` to port 8000, so start the backend first.
 
-**Production build**: point the build at a separately deployed backend
-with `VITE_API_BASE_URL` (see `web/app/.env.example`):
+To build against a separately hosted API:
 
 ```bash
 VITE_API_BASE_URL=https://api.example.com npm run build
 ```
 
-Output goes to `web/app/dist/` -- deploy that directory to any static
-host. With `VITE_API_BASE_URL` unset, the build falls back to `""`
-(same-origin), matching local dev's same-origin assumption.
+The output in `web/app/dist/` can go on any static host.
 
-**Example split-deployment configuration:**
+## Environment variables
 
-```
-Frontend:
-https://<frontend-domain>
+| Variable | Where | Purpose | Default |
+|---|---|---|---|
+| `REPURPOSEMAP_CORS_ORIGINS` | Backend | Comma-separated origins allowed to call the API | The Vite dev server |
+| `VITE_API_BASE_URL` | Frontend, build time | API address | Same origin |
+| `VITE_PLAUSIBLE_DOMAIN` | Frontend, build time | Optional page analytics | Off |
 
-Backend:
-https://<backend-domain>
+No secrets are needed.
 
+### Example split-deployment configuration
+
+```text
 REPURPOSEMAP_CORS_ORIGINS=https://<frontend-domain>
 VITE_API_BASE_URL=https://<backend-domain>
 ```
 
-No real domains or secrets are committed anywhere in this repo -- the
-above is illustrative only.
+The hosted version is described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-**Ready-made blueprint files** (no domains or secrets, generic on
-purpose): `render.yaml` at the repo root for the backend, and
-`web/app/vercel.json` for the frontend. Point Render/Vercel at this repo
-and connect them to each other via `REPURPOSEMAP_CORS_ORIGINS` /
-`VITE_API_BASE_URL` as above. Neither file has been exercised against a
-real Render/Vercel account from this environment -- only inspected for
-correctness against the commands and env vars documented here.
+## Smoke test
 
-## What you can actually do in the demo
-
-- **Evidence lookup**: enter a real drug and disease/condition name --
-  this makes live calls to PubMed, ClinicalTrials.gov, openFDA and
-  DailyMed and shows real literature, trial and safety records (or an
-  honest per-source failure/empty state).
-- **Disease biology** / **Target scorecard**: enter a real disease name or
-  gene symbol -- live calls to the Open Targets Platform API.
-- **Candidate comparison**: compare 2-4 real drug names for one disease
-  using the same live evidence lookups, side by side.
-- **Hypothesis notebook**: track drug/disease ideas locally (this
-  browser's `localStorage` only -- never sent to the server, lost if site
-  data is cleared, not shared across devices).
-- **Ranking** (the top query form): backed by a real precomputed-serving
-  mechanism (`repurposemap.serving`), but `data/serving/` holds no real
-  bundles yet, so every query still returns `model_status:
-  "not_available"` with an empty candidate list. This is correct, current
-  behavior -- see "Known limitations" and `API.md`'s "Precomputed ranking
-  serving" section.
-
-## Known limitations
-
-- **Rankings exist for 105 diseases only, and are precomputed.** `POST /api/v1/rank`
-  serves real R-GCN rankings from `data/serving/` for those 105; any other disease
-  honestly reports `not_available`. Some bundles carry explanation paths, the rest scores
-  only, and nothing is computed live -- see API.md's "Precomputed ranking serving" section.
-- **The evidence/biology endpoints are synchronous.** Each request calls
-  up to four external APIs in-process on the request thread, so a slow or
-  rate-limited source adds directly to response latency. PLAN.md calls
-  for moving this to a background job (Redis + RQ) once that
-  infrastructure exists in this repo -- it does not yet.
-- **The hypothesis notebook has no server-side persistence.** It is a
-  deliberate, documented limitation (see `useNotebook.ts`),
-  not an oversight.
-- **The R-GCN result is modest.** The frozen R-GCN was evaluated once on the locked test:
-  Hits@10 0.0622 and MRR 0.0334, above TransE (0.0161 / 0.0100) but below the path baseline's
-  Hits@10 (0.0863), which ranks a smaller candidate set. See `docs/FINAL_RESULTS.md`; nothing
-  here establishes that any candidate drug works.
-
-## Deployment readiness audit (audit only -- nothing below was deployed)
-
-**Deploy-ready now:**
-- The FastAPI service has no required secrets and starts cleanly with
-  zero environment configuration (CORS falls back to dev-only origins).
-- CORS is configurable via `REPURPOSEMAP_CORS_ORIGINS`
-  (`ml/src/repurposemap/api/cors.py`), never combining `*` with
-  credentials.
-- The frontend's API base URL is configurable via `VITE_API_BASE_URL`
-  (`web/app/src/api.ts`), falling back to same-origin when unset.
-- The frontend is a static Vite build with no server-side rendering,
-  deployable to any static host once `VITE_API_BASE_URL` points at the
-  real backend.
-- `ml/scripts/export_openapi.py` -> `web/client`'s generated types gives a
-  deterministic, reproducible contract between the two, which a CI step
-  could enforce before any deploy.
-- Confirmed locally with a real cross-origin request (backend on port
-  8000, simulated frontend origin `http://localhost:5173`) -- see
-  "Local cross-origin smoke test" below.
-
-**Remaining blockers for a real split deployment (e.g. frontend on
-Vercel, API on Render):**
-- **No production reverse-proxy/static-file config exists yet.** Both
-  ends now support being configured for a split deployment, but nothing
-  in this repo yet runs them that way continuously (e.g. a Render
-  `render.yaml` / Vercel project config) -- that's an actual hosting
-  setup task, not a code gap.
-- **No rate-limiting or abuse protection** on the evidence/biology
-  endpoints, which proxy to external APIs on every request -- fine for a
-  demo, a real concern before public traffic.
-
-**Environment variables for a split deployment:**
-- `REPURPOSEMAP_CORS_ORIGINS` (backend) -- comma-separated list of
-  frontend origin(s) allowed to call the API cross-origin. Defaults to
-  the Vite dev server's origins if unset.
-- `VITE_API_BASE_URL` (frontend, build-time) -- the deployed backend's
-  base URL. Falls back to same-origin (`""`) if unset.
-- `PORT` (backend, platform-provided) -- read via shell expansion in the
-  production start command, not parsed by application code.
-- Optionally, `PUBMED_API_KEY` / `OPENFDA_API_KEY` -- both adapters
-  already accept an optional API key in their constructors
-  (`PubMedEUtilsAdapter(api_key=...)`, `OpenFDALabelAdapter(api_key=...)`)
-  to raise their public rate limits, but nothing currently reads these
-  from the environment; the API routers always construct the adapters
-  with no key. Not required to function, only to raise throughput.
-
-**Secrets currently assumed locally:** none. No `.env` file is committed
-(`.env.example` documents the one optional frontend variable), no
-hardcoded credential, no required API key for any of the four
-evidence/safety sources or Open Targets.
-
-**CORS/API base URL summary:** both fixed this round. A split deployment
-is now technically possible; what remains is hosting configuration
-(actually standing up two services pointed at each other), not missing
-application code.
-
-## V1 smoke test
-
-`scripts/smoke_test.sh [base_url]` (default `http://localhost:8000`) checks,
-against a real running backend: `/health` and `/api/v1/system/info` answer,
-`/openapi.json` is servable, CORS headers are present for an allowed origin
-and absent for a disallowed one, `GET /api/v1/rank/diseases` answers (an
-empty list is fine), `POST /api/v1/rank` reports `model_status:
-"not_available"` honestly when no precomputed bundle exists rather than a
-fabricated ranking, the evidence/disease-biology endpoints fail honestly
-rather than crashing, and no secret-shaped field leaks from the two static
-metadata responses. Run it any time after starting the backend (see
-"Backend" above):
+With the backend running:
 
 ```bash
 ./scripts/smoke_test.sh
 ```
 
-## Local cross-origin smoke test
-
-Reproduces what a browser sends when the frontend and API are on
-different origins. With two real terminals and local port binding
-available, run:
+For a hosted API, pass its address and the allowed frontend origin:
 
 ```bash
-REPURPOSEMAP_CORS_ORIGINS=http://localhost:5173 \
-  uvicorn repurposemap.api.app:app --port 8000 &
-
-curl -s -D - -o /dev/null \
-  -H "Origin: http://localhost:5173" http://localhost:8000/health \
-  | grep -i access-control-allow-origin
-curl -s -D - -o /dev/null \
-  -H "Origin: http://evil.example.com" http://localhost:8000/health \
-  | grep -i access-control-allow-origin
+./scripts/smoke_test.sh https://repurposemap-api.onrender.com https://repurposemap.vercel.app
 ```
 
-Expected: the allowed origin's request returns
-`access-control-allow-origin: http://localhost:5173`; the disallowed
-origin's request has no `access-control-allow-origin` header at all, so a
-real browser would block the response from being read even though the
-server itself still returns `200`.
+It checks health, CORS, the API schema, honest "not available" responses, and that no secret-shaped values are exposed.
 
-`ml/tests/test_api_cors.py` runs the equivalent check in-process (via
-FastAPI's `TestClient`, no real socket) for `/health` and, separately,
-for `POST /api/v1/evidence` with its adapters stubbed -- confirming CORS
-headers are present on a real API route, not just the liveness check.
-This is the version actually exercised in this repo's own development
-sandbox, which blocks binding real local ports; the `curl` form above is
-for anyone running this on a normal machine who wants to see it with real
-HTTP requests across two live processes.
+## Known limitations
+
+- Rankings exist for 105 diseases and are precomputed. Any other disease returns `not_available`.
+- 70 of the 105 rankings include explanation paths. The rest have scores only.
+- Evidence and biology lookups run during the request, so a slow source slows the response. Results are not cached.
+- The API has no rate limiting.
+- The notebook is stored in the browser and is lost if site data is cleared.
+
+For a guided tour, see [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
