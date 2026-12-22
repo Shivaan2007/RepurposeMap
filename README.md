@@ -482,7 +482,7 @@ The knowledge graph is PrimeKG:
 
 > Chandak P, Huang K, Zitnik M. Building a knowledge graph to enable precision medicine. *Scientific Data* 10, 67 (2023). https://doi.org/10.1038/s41597-023-01960-3
 
-Model methods: [R-GCN](https://arxiv.org/abs/1703.06103) (Schlichtkrull et al.), [DistMult](https://arxiv.org/abs/1412.6575) (Yang et al.) and [TransE](https://papers.nips.cc/paper/5071-translating-embeddings-for-modeling-multi-relational-data) (Bordes et al.).
+Model methods: [R-GCN](https://arxiv.org/abs/1703.06103) (Schlichtkrull et al.), [DistMult](https://arxiv.org/abs/1412.6575) (Yang et al.) and [TransE](https://proceedings.neurips.cc/paper/2013/file/1cecc7a77928ca8133fa24680a88d2f9-Paper.pdf) (Bordes et al.).
 
 Evidence comes from PubMed, ClinicalTrials.gov, openFDA, DailyMed and Open Targets. Reactome diagrams are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). PrimeKG and the resources it integrates carry their own terms; check them before redistributing any data.
 

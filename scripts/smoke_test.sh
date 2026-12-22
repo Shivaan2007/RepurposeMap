@@ -122,7 +122,7 @@ fi
 
 # 11. No secret-shaped values leak in the two static metadata responses.
 #    This is a cheap pattern check, not a substitute for the repo-level
-#    secrets audit in V1_RELEASE_CHECKLIST.md.
+#    secrets audit.
 for route in "/api/v1/system/info" "/openapi.json"; do
   body=$(curl -s "$BASE_URL$route")
   if echo "$body" | grep -qiE '"(api_key|secret|password|access_token)"\s*:\s*"[^"]'; then

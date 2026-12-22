@@ -33,8 +33,8 @@ ml = [
     "torch>=2.2",
 ]
 # Non-GPU test surface only: pytest + the graph/scoring deps it exercises,
-# deliberately without torch (see V1_RELEASE_CHECKLIST.md's "Known
-# blockers" section for why GPU/torch-importing tests are out of scope
+# deliberately without torch (see V1_RELEASE_CHECKLIST.md's "Test
+# scope" section for why GPU/torch-importing tests are out of scope
 # here).
 dev = [
     "opentelemetry-api<1.46",
