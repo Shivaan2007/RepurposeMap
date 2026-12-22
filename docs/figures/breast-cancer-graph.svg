@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 960" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<title id="t">Knowledge-graph paths behind the breast cancer ranking</title>
+<desc id="d">10 ranked drugs connect to breast cancer through 33 proteins and 61 PrimeKG relations.</desc>
+<rect width="1240" height="960" rx="14" fill="#fbfaf6"/>
+<path d="M563.0 912.7Q568.8 872.4 574.5 832.2" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M574.5 832.2Q613.2 783.4 651.9 734.7" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M651.9 734.7Q635.9 617.4 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M574.5 832.2Q579.2 803.3 583.9 774.5" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M583.9 774.5Q602.0 637.2 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M574.5 832.2Q550.1 778.3 525.7 724.4" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M525.7 724.4Q572.9 612.2 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M78.0 543.4Q216.9 580.7 355.9 618.0" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M355.9 618.0Q487.9 559.0 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M78.0 543.4Q199.8 546.2 321.7 549.1" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M321.7 549.1Q470.8 524.5 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M78.0 543.4Q131.8 530.4 185.6 517.5" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M185.6 517.5Q250.3 508.7 315.0 500.0" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M315.0 500.0Q467.5 500.0 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M984.7 191.6Q917.8 243.2 850.9 294.9" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M850.9 294.9Q735.4 397.4 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M850.9 294.9Q869.2 233.8 772.5 295.6" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M772.5 295.6Q696.2 397.8 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M850.9 294.9Q930.4 276.5 866.8 361.3" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M866.8 361.3Q743.4 430.6 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M620.0 85.0Q597.3 126.4 574.5 167.8" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M574.5 167.8Q565.6 218.5 556.6 269.2" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M556.6 269.2Q588.3 384.6 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M620.0 224.0Q661.2 170.6 683.4 269.2" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M683.4 269.2Q651.7 384.6 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M215.0 777.7Q285.4 697.8 355.9 618.0" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M215.0 777.7Q327.9 734.3 440.7 690.9" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M440.7 690.9Q530.4 595.5 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M215.0 777.7Q289.3 731.2 363.6 684.7" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M363.6 684.7Q491.8 592.3 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M125.6 325.4Q227.7 376.3 329.9 427.1" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M329.9 427.1Q475.0 463.5 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M125.6 325.4Q158.0 386.6 190.4 447.8" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M190.4 447.8Q252.7 473.9 315.0 500.0" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M125.6 325.4Q174.2 370.0 222.8 414.7" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M222.8 414.7Q268.9 457.3 315.0 500.0" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M255.3 191.6Q314.3 276.4 373.2 361.3" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M373.2 361.3Q496.6 430.6 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M255.3 191.6Q322.2 243.2 389.1 294.9" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M389.1 294.9Q504.6 397.4 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M255.3 191.6Q361.4 243.6 467.5 295.6" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M467.5 295.6Q543.8 397.8 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M1138.3 371.8Q1086.0 384.3 1033.7 396.8" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M1033.7 396.8Q971.9 411.9 910.1 427.1" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M910.1 427.1Q765.0 463.5 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M1153.1 586.3Q1055.3 571.8 957.5 557.4" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M957.5 557.4Q788.7 528.7 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M1153.1 586.3Q1102.9 560.6 1052.6 534.9" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M1052.6 534.9Q988.8 517.5 925.0 500.0" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M925.0 500.0Q772.5 500.0 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M957.5 557.4Q1020.5 599.7 898.6 596.0" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M898.6 596.0Q759.3 548.0 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M940.3 835.7Q893.5 746.8 846.7 657.9" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M846.7 657.9Q733.3 579.0 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M940.3 835.7Q881.6 779.5 822.8 723.3" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M822.8 723.3Q721.4 611.6 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M940.3 835.7Q888.9 812.5 837.5 789.3" fill="none" stroke="#d98a68" stroke-width="1.6"/>
+<path d="M837.5 789.3Q790.8 752.4 744.1 715.6" fill="none" stroke="#2f6fc4" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M744.1 715.6Q682.0 607.8 620.0 500.0" fill="none" stroke="#a9b4c2" stroke-width="1.6"/>
+<path d="M620.0 85.0Q620.0 154.5 620.0 224.0" fill="none" stroke="#c1440e" stroke-width="4"/>
+<path d="M620.0 224.0Q620.0 362.0 620.0 500.0" fill="none" stroke="#c1440e" stroke-width="4"/>
+<rect x="525.9" y="255.7" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="556.6" y="274.1" font-size="14" text-anchor="middle" fill="#1f2328">GSDMB</text>
+<rect x="593.6" y="210.5" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#c1440e" stroke-width="3"/><text x="620.0" y="228.9" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="600">EGFR</text>
+<rect x="652.7" y="255.7" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="683.4" y="274.1" font-size="14" text-anchor="middle" fill="#1f2328">RAPH1</text>
+<rect x="733.1" y="282.1" width="78.8" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="772.5" y="300.5" font-size="14" text-anchor="middle" fill="#1f2328">LRRFIP1</text>
+<rect x="828.8" y="281.4" width="44.0" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="850.9" y="299.8" font-size="14" text-anchor="middle" fill="#1f2328">TNF</text>
+<rect x="831.7" y="347.8" width="70.1" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="866.8" y="366.2" font-size="14" text-anchor="middle" fill="#1f2328">POU2F1</text>
+<rect x="879.4" y="413.6" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="910.1" y="432.0" font-size="14" text-anchor="middle" fill="#1f2328">PARP1</text>
+<rect x="894.3" y="486.5" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="925.0" y="504.9" font-size="14" text-anchor="middle" fill="#1f2328">VEGFC</text>
+<rect x="931.1" y="543.9" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="957.5" y="562.3" font-size="14" text-anchor="middle" fill="#1f2328">FLT1</text>
+<rect x="867.9" y="582.5" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="898.6" y="600.9" font-size="14" text-anchor="middle" fill="#1f2328">VEGFB</text>
+<rect x="811.6" y="644.4" width="70.1" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="846.7" y="662.8" font-size="14" text-anchor="middle" fill="#1f2328">GRIN2D</text>
+<rect x="796.4" y="709.8" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="822.8" y="728.2" font-size="14" text-anchor="middle" fill="#1f2328">ACHE</text>
+<rect x="717.7" y="702.1" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="744.1" y="720.5" font-size="14" text-anchor="middle" fill="#1f2328">ARF1</text>
+<rect x="625.5" y="721.2" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="651.9" y="739.6" font-size="14" text-anchor="middle" fill="#1f2328">EEF2</text>
+<rect x="557.6" y="761.0" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="583.9" y="779.4" font-size="14" text-anchor="middle" fill="#1f2328">MDM2</text>
+<rect x="499.4" y="710.9" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="525.7" y="729.3" font-size="14" text-anchor="middle" fill="#1f2328">RIF1</text>
+<rect x="405.7" y="677.4" width="70.1" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="440.7" y="695.8" font-size="14" text-anchor="middle" fill="#1f2328">CYP2D6</text>
+<rect x="328.6" y="671.2" width="70.1" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="363.6" y="689.6" font-size="14" text-anchor="middle" fill="#1f2328">CYP3A4</text>
+<rect x="325.2" y="604.5" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="355.9" y="622.9" font-size="14" text-anchor="middle" fill="#1f2328">PTGS1</text>
+<rect x="291.0" y="535.6" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="321.7" y="554.0" font-size="14" text-anchor="middle" fill="#1f2328">PTGS2</text>
+<rect x="284.3" y="486.5" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="315.0" y="504.9" font-size="14" text-anchor="middle" fill="#1f2328">PDZK1</text>
+<rect x="290.5" y="413.6" width="78.8" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="329.9" y="432.0" font-size="14" text-anchor="middle" fill="#1f2328">SLCO1B1</text>
+<rect x="333.9" y="347.8" width="78.8" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="373.2" y="366.2" font-size="14" text-anchor="middle" fill="#1f2328">CYP17A1</text>
+<rect x="354.1" y="281.4" width="70.1" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="389.1" y="299.8" font-size="14" text-anchor="middle" fill="#1f2328">CYP1B1</text>
+<rect x="428.1" y="282.1" width="78.8" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="467.5" y="300.5" font-size="14" text-anchor="middle" fill="#1f2328">CYP19A1</text>
+<rect x="548.2" y="818.7" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="574.5" y="837.1" font-size="14" text-anchor="middle" fill="#1f2328">RRM1</text>
+<rect x="154.9" y="504.0" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="185.6" y="522.4" font-size="14" text-anchor="middle" fill="#1f2328">ABCC4</text>
+<rect x="548.2" y="154.3" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="574.5" y="172.7" font-size="14" text-anchor="middle" fill="#1f2328">ORM1</text>
+<rect x="151.0" y="434.3" width="78.8" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="190.4" y="452.7" font-size="14" text-anchor="middle" fill="#1f2328">SLCO1A2</text>
+<rect x="183.4" y="401.2" width="78.8" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="222.8" y="419.6" font-size="14" text-anchor="middle" fill="#1f2328">SLC22A5</text>
+<rect x="1007.3" y="383.3" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="1033.7" y="401.7" font-size="14" text-anchor="middle" fill="#1f2328">CD86</text>
+<rect x="1026.3" y="521.4" width="52.7" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="1052.6" y="539.8" font-size="14" text-anchor="middle" fill="#1f2328">FLT4</text>
+<rect x="806.8" y="775.8" width="61.4" height="27" rx="13.5" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="837.5" y="794.2" font-size="14" text-anchor="middle" fill="#1f2328">HTR2A</text>
+<rect x="480.3" y="897.7" width="165.6" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="563.0" y="918.7" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">1  Hydroxyurea</text>
+<rect x="5.7" y="528.4" width="144.5" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="78.0" y="549.3" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">2  Meloxicam</text>
+<rect x="907.2" y="176.6" width="155.0" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="984.7" y="197.5" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">3  Adalimumab</text>
+<rect x="547.8" y="70.0" width="144.5" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="3"/><text x="620.0" y="91.0" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">4  Gefitinib</text>
+<rect x="132.2" y="762.7" width="165.6" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="215.0" y="783.6" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">5  Trabectedin</text>
+<rect x="63.9" y="310.4" width="123.4" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="125.6" y="331.4" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">6  Quinine</text>
+<rect x="167.3" y="176.6" width="176.1" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="255.3" y="197.5" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">7  Ketoconazole</text>
+<rect x="1066.1" y="356.8" width="144.5" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="1138.3" y="377.7" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">8  Abatacept</text>
+<rect x="1080.9" y="571.3" width="144.5" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="1153.1" y="592.2" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">9  Pazopanib</text>
+<rect x="862.8" y="820.7" width="155.0" height="30" rx="15.0" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="940.3" y="841.7" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="600">10  Donepezil</text>
+<rect x="522.3" y="482.5" width="195.3" height="35" rx="17.5" fill="#1d7f4a" stroke="#1d7f4a" stroke-width="1.6"/><text x="620.0" y="507.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="600">breast cancer</text>
+<rect x="28" y="22" width="26" height="16" rx="8" fill="#c1440e" stroke="#c1440e" stroke-width="1.6"/><text x="62" y="35" font-size="15" fill="#59636e">Drug, with model rank</text>
+<rect x="252" y="22" width="26" height="16" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.6"/><text x="286" y="35" font-size="15" fill="#59636e">Protein</text>
+<rect x="364" y="22" width="26" height="16" rx="8" fill="#1d7f4a" stroke="#1d7f4a" stroke-width="1.6"/><text x="398" y="35" font-size="15" fill="#59636e">Disease</text>
+<path d="M1008 30h30" stroke="#d98a68" stroke-width="2.5" stroke-dasharray=""/><text x="1046" y="35" font-size="15" fill="#59636e">Drug acts on protein</text>
+<path d="M1008 53h30" stroke="#2f6fc4" stroke-width="2.5" stroke-dasharray="5 4"/><text x="1046" y="58" font-size="15" fill="#59636e">Protein interaction</text>
+<path d="M1008 76h30" stroke="#a9b4c2" stroke-width="2.5" stroke-dasharray=""/><text x="1046" y="81" font-size="15" fill="#59636e">Associated with disease</text>
+</svg>

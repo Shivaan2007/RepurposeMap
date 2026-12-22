@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Shivaan2007/RepurposeMap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Shivaan2007/RepurposeMap/actions/workflows/ci.yml)
 
-[**Live demo**](https://repurposemap.vercel.app) · [Results](#2-results) · [Architecture](#architecture) · [Case studies](#4-case-studies) · [Documentation](#documentation)
+[**Live demo**](https://repurposemap.vercel.app) · [Results](#2-results) · [Architecture](#architecture) · [Graph](#the-graph-behind-a-ranking) · [Case studies](#4-case-studies) · [Documentation](#documentation)
 
 </div>
 
@@ -16,6 +16,12 @@ RepurposeMap ranks existing drugs for a disease with a relational graph model tr
 > Research decision-support prototype. Not medical advice or a clinical treatment recommendation.
 
 ![Ranked drug candidates for breast cancer, with Gefitinib selected: model scores, explanation-path counts and Open Targets clinical stage](docs/screenshots/03-ranked-candidates.png)
+
+### The graph behind a ranking
+
+![Network graph: ten ranked drugs around the outside connect through 33 proteins to breast cancer at the centre. The path from Gefitinib through EGFR is highlighted](docs/figures/breast-cancer-graph.svg)
+
+Every explanation path served for breast cancer: 10 ranked drugs, 33 proteins and 61 PrimeKG relations. The highlighted path reads *Gefitinib targets EGFR, which is associated with breast cancer*. A connection is a research signal, not evidence that a drug works.
 
 ### At a glance
 
